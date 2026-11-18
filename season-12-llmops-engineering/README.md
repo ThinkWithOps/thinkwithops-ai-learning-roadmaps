@@ -4,10 +4,10 @@
 
 | | |
 |---|---|
-| **Modules** | 5 |
-| **Episodes** | 18 (S12E01–S12E18) |
-| **Topics (video chapters)** | 65 |
-| **Subtopics** | 174 |
+| **Modules** | 6 |
+| **Episodes** | 23 (S12E01–S12E23) |
+| **Topics (video chapters)** | 85 |
+| **Subtopics** | 234 |
 | **Level** | Advanced |
 | **Full reference** | [roadmap.md](roadmap.md) |
 
@@ -24,6 +24,7 @@ Teach how LLM-based systems are versioned, evaluated, observed, secured, optimiz
 | 3 | [Observability and Quality Monitoring](roadmap.md#s12-module-3) | S12E08–S12E10 | 3 |
 | 4 | [Gateways, Safety, and Compliance](roadmap.md#s12-module-4) | S12E11–S12E14 | 4 |
 | 5 | [Optimization and Delivery](roadmap.md#s12-module-5) | S12E15–S12E18 | 4 |
+| 6 | [Projects](roadmap.md#s12-module-6) | S12E19–S12E23 | 5 |
 
 ## Learning Outcomes
 
@@ -34,6 +35,7 @@ One outcome per module, taken from the closing episode of that module. Every epi
 - **Module 3 — Observability and Quality Monitoring** (closing episode S12E10, Quality Monitoring and Drift for LLM Applications): Set up monitoring that detects LLM quality regression and triggers a response.
 - **Module 4 — Gateways, Safety, and Compliance** (closing episode S12E14, Privacy, PII, and Compliance for LLM Applications): Map and control sensitive data flows in an LLM application.
 - **Module 5 — Optimization and Delivery** (closing episode S12E18, LLMOps Reference Architecture and an Incident Walkthrough): Present an LLMOps architecture and walk a hypothetical incident through detection, diagnosis and prevention.
+- **Module 6 — Projects** (closing episode S12E23, Cutting LLM Cost Safely: A Semantic Caching and Prompt Compression Project): Deliver measured cost savings with regression evidence that quality was preserved.
 
 ## Prerequisites
 
@@ -58,6 +60,7 @@ Work through the modules in order; episodes inside each module build on one anot
 3. [Observability and Quality Monitoring](roadmap.md#s12-module-3) — S12E08–S12E10
 4. [Gateways, Safety, and Compliance](roadmap.md#s12-module-4) — S12E11–S12E14
 5. [Optimization and Delivery](roadmap.md#s12-module-5) — S12E15–S12E18
+6. [Projects](roadmap.md#s12-module-6) — S12E19–S12E23
 
 ## Season Roadmap Video
 

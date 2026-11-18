@@ -4,10 +4,10 @@
 
 | | |
 |---|---|
-| **Modules** | 5 |
-| **Episodes** | 18 (S02E01–S02E18) |
-| **Topics (video chapters)** | 68 |
-| **Subtopics** | 184 |
+| **Modules** | 6 |
+| **Episodes** | 19 (S02E01–S02E19) |
+| **Topics (video chapters)** | 72 |
+| **Subtopics** | 196 |
 | **Level** | Foundational → Intermediate |
 | **Full reference** | [roadmap.md](roadmap.md) |
 
@@ -24,6 +24,7 @@ Teach only the mathematics that later seasons use, visually and with code, alway
 | 3 | [Probability: Reasoning Under Uncertainty](roadmap.md#s02-module-3) | S02E10–S02E13 | 4 |
 | 4 | [Statistics: Evidence and Experiments](roadmap.md#s02-module-4) | S02E14–S02E16 | 3 |
 | 5 | [Information Theory and Numerical Computing](roadmap.md#s02-module-5) | S02E17–S02E18 | 2 |
+| 6 | [Projects](roadmap.md#s02-module-6) | S02E19 | 1 |
 
 ## Learning Outcomes
 
@@ -34,12 +35,13 @@ One outcome per module, taken from the closing episode of that module. Every epi
 - **Module 3 — Probability: Reasoning Under Uncertainty** (closing episode S02E13, Maximum Likelihood and Why Loss Functions Look the Way They Do): Justify the loss function for a given prediction task from its noise assumptions.
 - **Module 4 — Statistics: Evidence and Experiments** (closing episode S02E16, Correlation, Causation, Bias, and Statistical Traps): Spot confounding and selection effects in an ML dataset.
 - **Module 5 — Information Theory and Numerical Computing** (closing episode S02E18, Numerical Precision: Floating Point, Overflow, and Stable Softmax): Explain and fix a NaN-from-softmax failure and choose precisions with understanding.
+- **Module 6 — Projects** (closing episode S02E19, Finding Patterns Before Modeling: An Exploratory Data Analysis Project): Produce an evidence-based EDA report that separates supported patterns from noise and sets up later modeling.
 
 ## Prerequisites
 
 Episodes in this season build on earlier seasons:
 
-- [Season 1 — Python for AI & ML Engineering](../season-01-python-for-ai-ml/README.md): S01E06
+- [Season 1 — Python for AI & ML Engineering](../season-01-python-for-ai-ml/README.md): S01E06, S01E07, S01E09
 
 Per-episode prerequisites are shown in the [roadmap](roadmap.md).
 
@@ -52,6 +54,7 @@ Work through the modules in order; episodes inside each module build on one anot
 3. [Probability: Reasoning Under Uncertainty](roadmap.md#s02-module-3) — S02E10–S02E13
 4. [Statistics: Evidence and Experiments](roadmap.md#s02-module-4) — S02E14–S02E16
 5. [Information Theory and Numerical Computing](roadmap.md#s02-module-5) — S02E17–S02E18
+6. [Projects](roadmap.md#s02-module-6) — S02E19
 
 ## Season Roadmap Video
 

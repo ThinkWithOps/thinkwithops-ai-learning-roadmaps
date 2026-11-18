@@ -4,10 +4,10 @@
 
 | | |
 |---|---|
-| **Modules** | 5 |
-| **Episodes** | 21 (S07E01–S07E21) |
-| **Topics (video chapters)** | 93 |
-| **Subtopics** | 233 |
+| **Modules** | 6 |
+| **Episodes** | 25 (S07E01–S07E25) |
+| **Topics (video chapters)** | 109 |
+| **Subtopics** | 281 |
 | **Level** | Intermediate |
 | **Full reference** | [roadmap.md](roadmap.md) |
 
@@ -24,6 +24,7 @@ Teach how to build dependable applications on top of LLMs: API mechanics, prompt
 | 3 | [Multimodal, Customization, and Model Choice](roadmap.md#s07-module-3) | S07E11–S07E16 | 6 |
 | 4 | [Generative Media Engineering](roadmap.md#s07-module-4) | S07E17–S07E18 | 2 |
 | 5 | [Quality, Safety, and Productization](roadmap.md#s07-module-5) | S07E19–S07E21 | 3 |
+| 6 | [Projects](roadmap.md#s07-module-6) | S07E22–S07E25 | 4 |
 
 ## Learning Outcomes
 
@@ -34,6 +35,7 @@ One outcome per module, taken from the closing episode of that module. Every epi
 - **Module 3 — Multimodal, Customization, and Model Choice** (closing episode S07E16, Foundation Model Providers and Their APIs: OpenAI, Anthropic, Google, and Open-Weight Families): Select models and providers for a use case from capability and constraint evidence, and design an application-side integration layer that can route, fall back and control cost without rewriting application code.
 - **Module 4 — Generative Media Engineering** (closing episode S07E18, Video and Audio Generation Engineering): Choose and integrate video or audio generation capabilities with realistic cost, latency, quality and policy controls.
 - **Module 5 — Quality, Safety, and Productization** (closing episode S07E21, Building a Production GenAI Service: End-to-End Blueprint): Produce a launch-ready design for a GenAI feature and defend its trade-offs.
+- **Module 6 — Projects** (closing episode S07E25, Learning from Failures: A User Feedback and Failure Capture Project): Deliver feedback capture and a replay dataset that lets the team reproduce and measure fixes.
 
 ## Prerequisites
 
@@ -54,6 +56,7 @@ Work through the modules in order; episodes inside each module build on one anot
 3. [Multimodal, Customization, and Model Choice](roadmap.md#s07-module-3) — S07E11–S07E16
 4. [Generative Media Engineering](roadmap.md#s07-module-4) — S07E17–S07E18
 5. [Quality, Safety, and Productization](roadmap.md#s07-module-5) — S07E19–S07E21
+6. [Projects](roadmap.md#s07-module-6) — S07E22–S07E25
 
 ## Season Roadmap Video
 

@@ -2,7 +2,7 @@
 
 [← Season 14 overview](README.md) · [All seasons](../README.md)
 
-**4 modules · 20 episodes · 77 topics · 218 subtopics · Level: Advanced**
+**5 modules · 24 episodes · 93 topics · 266 subtopics · Level: Advanced**
 
 ## Table of Contents
 
@@ -14,6 +14,7 @@
 - [Module 2 — AI Security and Privacy](#s14-module-2)
 - [Module 3 — Responsible AI, Governance, and Risk](#s14-module-3)
 - [Module 4 — Operations, Economics, and Enterprise Architecture](#s14-module-4)
+- [Module 5 — Projects](#s14-module-5)
 - [How the Modules Connect](#how-the-modules-connect)
 - [How This Season Fits the 15-Season Curriculum](#how-this-season-fits-the-15-season-curriculum)
 
@@ -49,17 +50,21 @@ What each episode sets out to teach, in curriculum order:
 | S14E18 | Apply the curriculum to one realistic design problem — a permission-aware knowledge assistant — and defend the architecture, evaluation, governance and operating choices. |
 | S14E19 | Apply data, feature, serving, release and monitoring design to a real-time prediction system such as fraud or personalization, and justify the trade-offs. |
 | S14E20 | Apply telemetry, anomaly detection, LLM assistance and safe automation to an operations use case, with explicit autonomy tiers and measurable value. |
+| S14E21 | Move slow AI work behind a queue with workers, retries and backpressure so bursts of requests do not overwhelm the service. |
+| S14E22 | Build a layer that finds personal data in LLM requests and responses and blocks, redacts or tokenizes it according to policy. |
+| S14E23 | Produce the evidence that links each AI release to its model, data policy, evaluation and approver, so an audit can be answered quickly. |
+| S14E24 | Build a shared gateway for models, embeddings and agents that applies identity, quotas and discovery through one contract. |
 
 ## Prerequisites and Expected Knowledge
 
 - **Season 4 — [Advanced Machine Learning Engineering](../season-04-advanced-ml-engineering/roadmap.md)**: S04E12, S04E14, S04E15, S04E21
 - **Season 5 — [Deep Learning & Neural Networks](../season-05-deep-learning/roadmap.md)**: S05E08
-- **Season 7 — [Generative AI Application Engineering](../season-07-generative-ai-engineering/roadmap.md)**: S07E04, S07E08
+- **Season 7 — [Generative AI Application Engineering](../season-07-generative-ai-engineering/roadmap.md)**: S07E04, S07E07, S07E08
 - **Season 8 — [RAG Engineering](../season-08-rag-engineering/roadmap.md)**: S08E19
 - **Season 9 — [AI Agents, Tool Calling & MCP](../season-09-ai-agents-and-mcp/roadmap.md)**: S09E12, S09E18
 - **Season 10 — [Advanced Agentic AI](../season-10-advanced-agentic-ai/roadmap.md)**: S10E04, S10E12, S10E15
 - **Season 11 — [MLOps Engineering](../season-11-mlops-engineering/roadmap.md)**: S11E04, S11E20, S11E23, S11E24, S11E27
-- **Season 12 — [LLMOps Engineering](../season-12-llmops-engineering/roadmap.md)**: S12E12, S12E14, S12E16, S12E18
+- **Season 12 — [LLMOps Engineering](../season-12-llmops-engineering/roadmap.md)**: S12E11, S12E12, S12E14, S12E16, S12E18
 - **Season 13 — [AI Infrastructure & Cloud Engineering](../season-13-ai-infrastructure/roadmap.md)**: S13E14, S13E15, S13E20, S13E21
 
 Episode-level prerequisites are listed with every episode below.
@@ -72,6 +77,7 @@ Episode-level prerequisites are listed with every episode below.
 | 2 | [AI Security and Privacy](#s14-module-2) | S14E05–S14E09 | 5 | 4 Advanced, 1 Intermediate |
 | 3 | [Responsible AI, Governance, and Risk](#s14-module-3) | S14E10–S14E13 | 4 | 2 Intermediate, 2 Advanced |
 | 4 | [Operations, Economics, and Enterprise Architecture](#s14-module-4) | S14E14–S14E20 | 7 | 6 Advanced, 1 Intermediate |
+| 5 | [Projects](#s14-module-5) | S14E21–S14E24 | 4 | 4 Advanced |
 
 <a id="s14-module-1"></a>
 
@@ -918,6 +924,186 @@ Episode-level prerequisites are listed with every episode below.
 - *Commands / APIs / Code:* Design document with autonomy-tier table and remediation policy gates (clearly labeled hypothetical)
 - *Mechanisms & failure scenarios:* Auto-remediation acting on a wrong diagnosis, alert suppression hiding real incidents, correlation mistaken for causation, agent permissions drifting wider, untracked value.
 
+<a id="s14-module-5"></a>
+
+## Module 5 — Projects
+
+**4 episodes (S14E21–S14E24) · 16 topics.** This module covers: Absorbing Bursts; Keeping Private Data Out of Models; Proving a Release Was Authorized; One Governed Entry Point.
+
+| ID | Episode | Depth |
+|---|---|---|
+| S14E21 | Absorbing Bursts: A Queue-Based AI Processing Project | Advanced |
+| S14E22 | Keeping Private Data Out of Models: A PII Detection and Redaction Project | Advanced |
+| S14E23 | Proving a Release Was Authorized: A Model Cards and Decision Records Project | Advanced |
+| S14E24 | One Governed Entry Point: An Enterprise AI Gateway Project | Advanced |
+
+### S14E21 — Absorbing Bursts: A Queue-Based AI Processing Project
+
+**Depth:** Advanced  
+**Learning objective:** Move slow AI work behind a queue with workers, retries and backpressure so bursts of requests do not overwhelm the service.  
+**Prerequisites:** S07E07, S14E03, S14E04  
+**Expected outcome:** Deliver a queue-based processing system with measured behavior under a burst.
+
+<details>
+<summary>Topics and subtopics (4 topics)</summary>
+
+**Topic 1 — Why a Queue**
+
+- A burst that overwhelms a synchronous API
+- Accepting work now and finishing it later
+- Job status and result retrieval
+
+**Topic 2 — Workers and Retries**
+
+- Workers that process jobs from the queue
+- Retries with delays and a retry limit
+- A dead-letter queue for jobs that keep failing
+
+**Topic 3 — Backpressure and Limits**
+
+- Limiting queue length and rejecting honestly when full
+- Limiting concurrency to protect the model and its costs
+- Prioritizing important jobs
+
+**Topic 4 — Load Testing and Reporting**
+
+- Generating a burst and watching queue depth and latency
+- Finding the point where the system degrades
+- Documenting capacity and safe limits
+
+</details>
+
+**Important concepts**
+
+- *Commands / APIs / Code:* Celery or Dramatiq with Redis (illustrative), job status API, dead-letter handling, a load test script
+- *Mechanisms & failure scenarios:* A job processed twice after a retry, an unbounded queue consuming memory, workers all blocked on one slow call, users never told that their job failed.
+
+
+### S14E22 — Keeping Private Data Out of Models: A PII Detection and Redaction Project
+
+**Depth:** Advanced  
+**Learning objective:** Build a layer that finds personal data in LLM requests and responses and blocks, redacts or tokenizes it according to policy.  
+**Prerequisites:** S12E14, S14E09  
+**Expected outcome:** Deliver a PII layer with measured detection quality, policy actions and a clean audit trail.
+
+<details>
+<summary>Topics and subtopics (4 topics)</summary>
+
+**Topic 1 — Policy and Data Types**
+
+- Which kinds of personal data are covered
+- Actions per type: allow, redact, tokenize or block
+- Who may see original values
+
+**Topic 2 — Detection**
+
+- Pattern and model based detection of identifiers
+- Measuring false positives and misses on a labeled sample
+- Detection in both requests and responses
+
+**Topic 3 — Redaction and Tokenization**
+
+- Replacing values while keeping the text useful
+- Reversible tokens with strict access control
+- Redacting logs and stored traces too
+
+**Topic 4 — Audit and Testing**
+
+- Logging what was detected without storing the value
+- Tests with tricky formats and obfuscated data
+- Reporting residual risk
+
+</details>
+
+**Important concepts**
+
+- *Commands / APIs / Code:* Microsoft Presidio analyzer and anonymizer (illustrative), regex rules, a tokenization store, audit log
+- *Mechanisms & failure scenarios:* A phone number written in words slipping through, redaction removing the information the task needed, reversible tokens stored next to the data they protect, personal data surviving in logs.
+
+
+### S14E23 — Proving a Release Was Authorized: A Model Cards and Decision Records Project
+
+**Depth:** Advanced  
+**Learning objective:** Produce the evidence that links each AI release to its model, data policy, evaluation and approver, so an audit can be answered quickly.  
+**Prerequisites:** S11E24, S14E12  
+**Expected outcome:** Deliver an evidence trail that reconstructs who approved which release and why.
+
+<details>
+<summary>Topics and subtopics (4 topics)</summary>
+
+**Topic 1 — What Auditors Ask**
+
+- Which model, which data, which tests, which approver
+- Mapping each question to a stored record
+- Choosing a minimal but complete record set
+
+**Topic 2 — Model and System Cards**
+
+- Writing a card from registry and evaluation data
+- Intended use, limits and known risks
+- Generating cards automatically where possible
+
+**Topic 3 — Decision Records and Approval**
+
+- An approval workflow with named approvers
+- Recording the decision and reasons
+- Linking records to the release version
+
+**Topic 4 — Reconstructing a Release**
+
+- Answering an audit question from the stored evidence
+- Finding gaps in the records
+- Retention and tamper protection
+
+</details>
+
+**Important concepts**
+
+- *Commands / APIs / Code:* Model registry metadata, Markdown cards generated by script (illustrative), an append-only audit store, approval workflow
+- *Mechanisms & failure scenarios:* A card that describes a model different from the one deployed, approvals recorded after the fact, evidence stored in places that can be edited, a record that cannot be found when asked for.
+
+
+### S14E24 — One Governed Entry Point: An Enterprise AI Gateway Project
+
+**Depth:** Advanced  
+**Learning objective:** Build a shared gateway for models, embeddings and agents that applies identity, quotas and discovery through one contract.  
+**Prerequisites:** S12E11, S14E17  
+**Expected outcome:** Deliver a governed gateway with identity, quotas, discovery and tests for each control.
+
+<details>
+<summary>Topics and subtopics (4 topics)</summary>
+
+**Topic 1 — Contract and Architecture**
+
+- One API contract for several kinds of AI service
+- Where the gateway sits relative to teams and providers
+- What belongs in the gateway and what does not
+
+**Topic 2 — Identity and Quotas**
+
+- Authenticating callers with OAuth or OIDC
+- Per-team quotas and rate limits
+- Attributing usage and cost to teams
+
+**Topic 3 — Discovery and Routing**
+
+- A catalog of available services and versions
+- Routing requests by service type
+- Health checks and graceful degradation
+
+**Topic 4 — Testing and Operating**
+
+- Tests for identity, quota and routing rules
+- Observability across all services
+- Change management for the shared contract
+
+</details>
+
+**Important concepts**
+
+- *Commands / APIs / Code:* Gateway API, LiteLLM integration, OAuth/OIDC token validation, service catalog, quota store (illustrative)
+- *Mechanisms & failure scenarios:* A token accepted for the wrong audience, a team exceeding its quota through a second route, a catalog entry pointing to a retired service, one noisy team degrading all others.
+
 ## How the Modules Connect
 
 Derived from the episode prerequisites: a module depends on another when one of its episodes lists an episode of that module as a prerequisite.
@@ -928,10 +1114,11 @@ Derived from the episode prerequisites: a module depends on another when one of 
 | [Module 2](#s14-module-2) | [Module 1](#s14-module-1) (S14E01) |
 | [Module 3](#s14-module-3) | Within-module sequence only |
 | [Module 4](#s14-module-4) | [Module 1](#s14-module-1) (S14E02); [Module 3](#s14-module-3) (S14E13) |
+| [Module 5](#s14-module-5) | [Module 1](#s14-module-1) (S14E03, S14E04); [Module 2](#s14-module-2) (S14E09); [Module 3](#s14-module-3) (S14E12); [Module 4](#s14-module-4) (S14E17) |
 
 ## How This Season Fits the 15-Season Curriculum
 
 - **Previous:** [Season 13 — AI Infrastructure & Cloud Engineering](../season-13-ai-infrastructure/roadmap.md)
 - **Next:** [Season 15 — AI for DevOps & Intelligent Operations](../season-15-ai-for-devops/roadmap.md)
-- **Draws on:** [Season 4](../season-04-advanced-ml-engineering/roadmap.md) (S04E12, S04E14, S04E15, S04E21); [Season 5](../season-05-deep-learning/roadmap.md) (S05E08); [Season 7](../season-07-generative-ai-engineering/roadmap.md) (S07E04, S07E08); [Season 8](../season-08-rag-engineering/roadmap.md) (S08E19); [Season 9](../season-09-ai-agents-and-mcp/roadmap.md) (S09E12, S09E18); [Season 10](../season-10-advanced-agentic-ai/roadmap.md) (S10E04, S10E12, S10E15); [Season 11](../season-11-mlops-engineering/roadmap.md) (S11E04, S11E20, S11E23, S11E24, S11E27); [Season 12](../season-12-llmops-engineering/roadmap.md) (S12E12, S12E14, S12E16, S12E18); [Season 13](../season-13-ai-infrastructure/roadmap.md) (S13E14, S13E15, S13E20, S13E21)
-- **Required by:** [Season 15](../season-15-ai-for-devops/roadmap.md) (via S14E02, S14E08, S14E13, S14E14, S14E16, S14E17)
+- **Draws on:** [Season 4](../season-04-advanced-ml-engineering/roadmap.md) (S04E12, S04E14, S04E15, S04E21); [Season 5](../season-05-deep-learning/roadmap.md) (S05E08); [Season 7](../season-07-generative-ai-engineering/roadmap.md) (S07E04, S07E07, S07E08); [Season 8](../season-08-rag-engineering/roadmap.md) (S08E19); [Season 9](../season-09-ai-agents-and-mcp/roadmap.md) (S09E12, S09E18); [Season 10](../season-10-advanced-agentic-ai/roadmap.md) (S10E04, S10E12, S10E15); [Season 11](../season-11-mlops-engineering/roadmap.md) (S11E04, S11E20, S11E23, S11E24, S11E27); [Season 12](../season-12-llmops-engineering/roadmap.md) (S12E11, S12E12, S12E14, S12E16, S12E18); [Season 13](../season-13-ai-infrastructure/roadmap.md) (S13E14, S13E15, S13E20, S13E21)
+- **Required by:** [Season 15](../season-15-ai-for-devops/roadmap.md) (via S14E02, S14E08, S14E13, S14E14, S14E15, S14E16, S14E17)

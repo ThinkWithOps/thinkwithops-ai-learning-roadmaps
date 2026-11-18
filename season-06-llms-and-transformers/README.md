@@ -4,10 +4,10 @@
 
 | | |
 |---|---|
-| **Modules** | 4 |
-| **Episodes** | 24 (S06E01–S06E24) |
-| **Topics (video chapters)** | 101 |
-| **Subtopics** | 257 |
+| **Modules** | 5 |
+| **Episodes** | 26 (S06E01–S06E26) |
+| **Topics (video chapters)** | 109 |
+| **Subtopics** | 281 |
 | **Level** | Intermediate → Advanced |
 | **Full reference** | [roadmap.md](roadmap.md) |
 
@@ -23,6 +23,7 @@ Make large language models legible: what a transformer computes, how models are 
 | 2 | [Training and Adapting LLMs](roadmap.md#s06-module-2) | S06E09–S06E13 | 5 |
 | 3 | [Inference and Efficiency](roadmap.md#s06-module-3) | S06E14–S06E19 | 6 |
 | 4 | [Model Behavior and Selection](roadmap.md#s06-module-4) | S06E20–S06E24 | 5 |
+| 5 | [Projects](roadmap.md#s06-module-5) | S06E25–S06E26 | 2 |
 
 ## Learning Outcomes
 
@@ -32,6 +33,7 @@ One outcome per module, taken from the closing episode of that module. Every epi
 - **Module 2 — Training and Adapting LLMs** (closing episode S06E13, Parameter-Efficient Fine-Tuning: LoRA and QLoRA): Configure a LoRA/QLoRA run conceptually and justify fine-tuning versus alternatives.
 - **Module 3 — Inference and Efficiency** (closing episode S06E19, Mixture of Experts and Alternatives to Dense Transformers): Explain how MoE and state-space models differ from dense transformers and reason about their serving implications.
 - **Module 4 — Model Behavior and Selection** (closing episode S06E24, Multimodal LLMs: Vision-Language and Audio Models): Describe how a multimodal model ingests images and when pipelines beat native models.
+- **Module 5 — Projects** (closing episode S06E26, Fine-Tuning an Open LLM with LoRA and QLoRA): Deliver a LoRA or QLoRA adapter with a before-and-after evaluation against the prompting baseline.
 
 ## Prerequisites
 
@@ -51,6 +53,7 @@ Work through the modules in order; episodes inside each module build on one anot
 2. [Training and Adapting LLMs](roadmap.md#s06-module-2) — S06E09–S06E13
 3. [Inference and Efficiency](roadmap.md#s06-module-3) — S06E14–S06E19
 4. [Model Behavior and Selection](roadmap.md#s06-module-4) — S06E20–S06E24
+5. [Projects](roadmap.md#s06-module-5) — S06E25–S06E26
 
 ## Season Roadmap Video
 

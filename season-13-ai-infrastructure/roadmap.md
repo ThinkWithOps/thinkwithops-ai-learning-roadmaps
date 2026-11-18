@@ -2,7 +2,7 @@
 
 [← Season 13 overview](README.md) · [All seasons](../README.md)
 
-**5 modules · 22 episodes · 86 topics · 227 subtopics · Level: Advanced**
+**6 modules · 26 episodes · 102 topics · 275 subtopics · Level: Advanced**
 
 ## Table of Contents
 
@@ -15,6 +15,7 @@
 - [Module 3 — Distributed Training Infrastructure](#s13-module-3)
 - [Module 4 — Inference Infrastructure](#s13-module-4)
 - [Module 5 — Cloud, Platform, and Operations](#s13-module-5)
+- [Module 6 — Projects](#s13-module-6)
 - [How the Modules Connect](#how-the-modules-connect)
 - [How This Season Fits the 15-Season Curriculum](#how-this-season-fits-the-15-season-curriculum)
 
@@ -52,6 +53,10 @@ What each episode sets out to teach, in curriculum order:
 | S13E20 | Turn infrastructure into a platform that many teams can use safely. |
 | S13E21 | Understand and reduce the cost of AI infrastructure without harming delivery. |
 | S13E22 | Monitor the health and efficiency of AI infrastructure and diagnose bottlenecks. |
+| S13E23 | Understand how an AI Kubernetes cluster is attacked and hardened, and how to measure its security posture with benchmarks and authorized testing. |
+| S13E24 | Make a Kubernetes cluster advertise its GPUs and let workloads request and be isolated on them predictably. |
+| S13E25 | Route requests across several model versions and runtimes by capability, tenant and rollout policy. |
+| S13E26 | Combine cluster, identity, storage, GPU, capacity and security controls into one foundation that isolates CPU and GPU tenants. |
 
 ## Prerequisites and Expected Knowledge
 
@@ -62,7 +67,7 @@ What each episode sets out to teach, in curriculum order:
 - **Season 8 — [RAG Engineering](../season-08-rag-engineering/roadmap.md)**: S08E19
 - **Season 10 — [Advanced Agentic AI](../season-10-advanced-agentic-ai/roadmap.md)**: S10E12
 - **Season 11 — [MLOps Engineering](../season-11-mlops-engineering/roadmap.md)**: S11E04, S11E05, S11E17, S11E20, S11E25, S11E26
-- **Season 12 — [LLMOps Engineering](../season-12-llmops-engineering/roadmap.md)**: S12E09, S12E12
+- **Season 12 — [LLMOps Engineering](../season-12-llmops-engineering/roadmap.md)**: S12E09, S12E11, S12E12
 
 Episode-level prerequisites are listed with every episode below.
 
@@ -74,7 +79,8 @@ Episode-level prerequisites are listed with every episode below.
 | 2 | [Containers and Kubernetes for AI](#s13-module-2) | S13E05–S13E08 | 4 | 1 Intermediate, 3 Advanced |
 | 3 | [Distributed Training Infrastructure](#s13-module-3) | S13E09–S13E11 | 3 | 3 Advanced |
 | 4 | [Inference Infrastructure](#s13-module-4) | S13E12–S13E15 | 4 | 3 Advanced, 1 Intermediate |
-| 5 | [Cloud, Platform, and Operations](#s13-module-5) | S13E16–S13E22 | 7 | 4 Intermediate, 3 Advanced |
+| 5 | [Cloud, Platform, and Operations](#s13-module-5) | S13E16–S13E23 | 8 | 4 Intermediate, 4 Advanced |
+| 6 | [Projects](#s13-module-6) | S13E24–S13E26 | 3 | 3 Advanced |
 
 <a id="s13-module-1"></a>
 
@@ -708,7 +714,7 @@ Episode-level prerequisites are listed with every episode below.
 
 ## Module 5 — Cloud, Platform, and Operations
 
-**7 episodes (S13E16–S13E22) · 28 topics.** This module covers: Cloud AI Services Landscape; Managed Generative AI Platforms; Cloud Networking and Identity for AI Workloads; Infrastructure as Code for AI Platforms; AI Platform Engineering; AI FinOps; Observability for AI Infrastructure.
+**8 episodes (S13E16–S13E23) · 32 topics.** This module covers: Cloud AI Services Landscape; Managed Generative AI Platforms; Cloud Networking and Identity for AI Workloads; Infrastructure as Code for AI Platforms; AI Platform Engineering; AI FinOps; Observability for AI Infrastructure; Securing and Benchmarking AI Kubernetes Clusters.
 
 | ID | Episode | Depth |
 |---|---|---|
@@ -719,6 +725,7 @@ Episode-level prerequisites are listed with every episode below.
 | S13E20 | AI Platform Engineering: Multi-Tenancy, Self-Service, and Golden Paths | Advanced |
 | S13E21 | AI FinOps: GPU Cost, Utilization, and Capacity Economics | Intermediate |
 | S13E22 | Observability for AI Infrastructure: GPU, Cluster, and Serving Metrics | Intermediate |
+| S13E23 | Securing and Benchmarking AI Kubernetes Clusters: Hardening, CIS Benchmarks, and Authorized Testing | Advanced |
 
 ### S13E16 — Cloud AI Services Landscape: Managed Models, Platforms, and Their Trade-offs
 
@@ -1002,6 +1009,184 @@ Episode-level prerequisites are listed with every episode below.
 - *Commands / APIs / Code:* GPU metrics exporter query examples (illustrative), PromQL for queue depth (concept)
 - *Mechanisms & failure scenarios:* High "utilization" with useless work, silent GPU errors, alerts on resource use instead of user impact.
 
+### S13E23 — Securing and Benchmarking AI Kubernetes Clusters: Hardening, CIS Benchmarks, and Authorized Testing
+
+**Depth:** Advanced  
+**Learning objective:** Understand how an AI Kubernetes cluster is attacked and hardened, and how to measure its security posture with benchmarks and authorized testing.  
+**Prerequisites:** S13E06, S13E18  
+**Expected outcome:** Assess an AI cluster against a benchmark, prioritize hardening work and plan authorized testing safely.
+
+<details>
+<summary>Topics and subtopics (4 topics)</summary>
+
+**Topic 1 — Attack Surface of an AI Cluster**
+
+- API server, kubelet, etcd, container runtime and node access
+- Workload risks: privileged GPU pods, host mounts, exposed model endpoints and notebooks
+- Credentials and secrets reachable from AI workloads
+
+**Topic 2 — Hardening Controls**
+
+- RBAC least privilege and service-account scoping
+- Pod security standards, network policies and namespace isolation
+- Image provenance, admission control and secret delivery
+
+**Topic 3 — Benchmarking Posture**
+
+- The CIS Kubernetes Benchmark idea: checks, scoring and remediation
+- Running a benchmark scanner against a cluster and reading its findings
+- Turning findings into prioritized, tracked fixes
+
+**Topic 4 — Authorized Security Testing**
+
+- Scope, authorization and rules of engagement before any test
+- Testing in a lab or staging cluster, never an unauthorized target
+- Reporting results and re-testing after fixes
+
+</details>
+
+**Important concepts**
+
+- *Commands / APIs / Code:* RBAC and NetworkPolicy manifests (illustrative), pod security labels, benchmark scanner run and report (for example kube-bench), `kubectl auth can-i`
+- *Mechanisms & failure scenarios:* A privileged GPU pod escaping to the node, over-broad service accounts, default-allow networking between tenants, a benchmark pass mistaken for real security, testing performed without authorization or in production.
+
+<a id="s13-module-6"></a>
+
+## Module 6 — Projects
+
+**3 episodes (S13E24–S13E26) · 12 topics.** This module covers: Preparing GPUs for Kubernetes; Routing Many Models; A Secure Foundation for AI Workloads.
+
+| ID | Episode | Depth |
+|---|---|---|
+| S13E24 | Preparing GPUs for Kubernetes: A GPU-Ready Cluster Project | Advanced |
+| S13E25 | Routing Many Models: A Version-Aware Traffic Management Project | Advanced |
+| S13E26 | A Secure Foundation for AI Workloads: An Infrastructure Capstone Project | Advanced |
+
+### S13E24 — Preparing GPUs for Kubernetes: A GPU-Ready Cluster Project
+
+**Depth:** Advanced  
+**Learning objective:** Make a Kubernetes cluster advertise its GPUs and let workloads request and be isolated on them predictably.  
+**Prerequisites:** S13E05, S13E06, S13E07  
+**Expected outcome:** Deliver a GPU-ready cluster section with scheduling rules, a verified test job and notes for users.
+
+<details>
+<summary>Topics and subtopics (4 topics)</summary>
+
+**Topic 1 — GPU Nodes and Drivers**
+
+- Node requirements for GPUs
+- Installing the GPU operator and device plugin
+- Confirming that nodes advertise GPU resources
+
+**Topic 2 — Scheduling GPU Workloads**
+
+- Requesting GPUs in a pod spec
+- Node pools, labels, taints and tolerations for GPU nodes
+- Seeing a pod stay pending and why
+
+**Topic 3 — Isolation and Sharing**
+
+- One workload per GPU and why it is the default
+- Concepts for partitioning such as MIG
+- Preventing non-GPU pods from taking GPU nodes
+
+**Topic 4 — Verifying and Documenting**
+
+- Running a small test job that uses the GPU
+- Checking utilization and fixing common failures
+- Documenting the setup for platform users
+
+</details>
+
+**Important concepts**
+
+- *Commands / APIs / Code:* `kubectl`, NVIDIA GPU Operator and device plugin manifests (illustrative), taints and tolerations, a GPU test pod
+- *Mechanisms & failure scenarios:* Pods pending because no node advertises GPUs, a driver and runtime mismatch, a CPU job occupying a GPU node, one pod holding a GPU while idle.
+
+
+### S13E25 — Routing Many Models: A Version-Aware Traffic Management Project
+
+**Depth:** Advanced  
+**Learning objective:** Route requests across several model versions and runtimes by capability, tenant and rollout policy.  
+**Prerequisites:** S12E11, S13E13  
+**Expected outcome:** Deliver a routing setup with weighted rollout, per-version metrics and tests for the routing rules.
+
+<details>
+<summary>Topics and subtopics (4 topics)</summary>
+
+**Topic 1 — Routing Requirements**
+
+- Several models and versions behind one endpoint
+- Rules by tenant, capability and rollout stage
+- What must never be routed to an unapproved model
+
+**Topic 2 — Implementing Routing**
+
+- Gateway or serving layer rules
+- Weighted routing between versions
+- Header or metadata based routing for testing
+
+**Topic 3 — Safe Rollout**
+
+- Sending a small share of traffic to a new version
+- Watching errors and latency by version
+- Rolling back by changing a weight
+
+**Topic 4 — Testing the Policy**
+
+- Requests from different tenants and expected targets
+- Failure of one version and the response
+- Documenting routes and ownership
+
+</details>
+
+**Important concepts**
+
+- *Commands / APIs / Code:* Gateway API routes and KServe InferenceService (illustrative), weighted traffic split, per-version metrics
+- *Mechanisms & failure scenarios:* A tenant routed to a version it is not allowed to use, a weight change that is not applied everywhere, metrics that merge versions so a bad one is hidden, rollback that needs a redeploy.
+
+
+### S13E26 — A Secure Foundation for AI Workloads: An Infrastructure Capstone Project
+
+**Depth:** Advanced  
+**Learning objective:** Combine cluster, identity, storage, GPU, capacity and security controls into one foundation that isolates CPU and GPU tenants.  
+**Prerequisites:** S13E19, S13E22, S13E23  
+**Expected outcome:** Deliver an infrastructure foundation defined in code with tested tenant isolation and a runbook.
+
+<details>
+<summary>Topics and subtopics (4 topics)</summary>
+
+**Topic 1 — Defining the Foundation**
+
+- Tenants, workloads and the isolation each needs
+- What infrastructure as code will create
+- Naming, tagging and ownership
+
+**Topic 2 — Building It as Code**
+
+- Cluster and network definition in code
+- Identity, secrets and storage for tenants
+- GitOps deployment of platform components
+
+**Topic 3 — Capacity and Security Controls**
+
+- Quotas, priorities and GPU scheduling for tenants
+- Policy checks and a benchmark scan of the cluster
+- Observability for GPU and cluster metrics
+
+**Topic 4 — Proving Isolation and Operating It**
+
+- Tests that one tenant cannot affect or read another
+- Cost and capacity reports per tenant
+- A runbook for common failures
+
+</details>
+
+**Important concepts**
+
+- *Commands / APIs / Code:* Terraform modules, GitOps manifests, quota and policy manifests, a benchmark scanner run (illustrative), tenant test jobs
+- *Mechanisms & failure scenarios:* A tenant able to read another tenant's secrets, GPU quota bypass, infrastructure drift between code and cluster, a benchmark pass mistaken for real security.
+
 ## How the Modules Connect
 
 Derived from the episode prerequisites: a module depends on another when one of its episodes lists an episode of that module as a prerequisite.
@@ -1013,10 +1198,11 @@ Derived from the episode prerequisites: a module depends on another when one of 
 | [Module 3](#s13-module-3) | [Module 1](#s13-module-1) (S13E03) |
 | [Module 4](#s13-module-4) | [Module 1](#s13-module-1) (S13E02); [Module 2](#s13-module-2) (S13E06); [Module 3](#s13-module-3) (S13E09) |
 | [Module 5](#s13-module-5) | [Module 2](#s13-module-2) (S13E06, S13E08); [Module 4](#s13-module-4) (S13E12) |
+| [Module 6](#s13-module-6) | [Module 2](#s13-module-2) (S13E05, S13E06, S13E07); [Module 4](#s13-module-4) (S13E13); [Module 5](#s13-module-5) (S13E19, S13E22, S13E23) |
 
 ## How This Season Fits the 15-Season Curriculum
 
 - **Previous:** [Season 12 — LLMOps Engineering](../season-12-llmops-engineering/roadmap.md)
 - **Next:** [Season 14 — Production AI Systems, Security & Governance](../season-14-production-ai-systems/roadmap.md)
-- **Draws on:** [Season 3](../season-03-machine-learning/roadmap.md) (S03E06, S03E11); [Season 5](../season-05-deep-learning/roadmap.md) (S05E26, S05E27); [Season 6](../season-06-llms-and-transformers/roadmap.md) (S06E06, S06E10, S06E14, S06E15, S06E19, S06E23); [Season 7](../season-07-generative-ai-engineering/roadmap.md) (S07E06); [Season 8](../season-08-rag-engineering/roadmap.md) (S08E19); [Season 10](../season-10-advanced-agentic-ai/roadmap.md) (S10E12); [Season 11](../season-11-mlops-engineering/roadmap.md) (S11E04, S11E05, S11E17, S11E20, S11E25, S11E26); [Season 12](../season-12-llmops-engineering/roadmap.md) (S12E09, S12E12)
-- **Required by:** [Season 14](../season-14-production-ai-systems/roadmap.md) (via S13E14, S13E15, S13E20, S13E21); [Season 15](../season-15-ai-for-devops/roadmap.md) (via S13E06, S13E19, S13E21)
+- **Draws on:** [Season 3](../season-03-machine-learning/roadmap.md) (S03E06, S03E11); [Season 5](../season-05-deep-learning/roadmap.md) (S05E26, S05E27); [Season 6](../season-06-llms-and-transformers/roadmap.md) (S06E06, S06E10, S06E14, S06E15, S06E19, S06E23); [Season 7](../season-07-generative-ai-engineering/roadmap.md) (S07E06); [Season 8](../season-08-rag-engineering/roadmap.md) (S08E19); [Season 10](../season-10-advanced-agentic-ai/roadmap.md) (S10E12); [Season 11](../season-11-mlops-engineering/roadmap.md) (S11E04, S11E05, S11E17, S11E20, S11E25, S11E26); [Season 12](../season-12-llmops-engineering/roadmap.md) (S12E09, S12E11, S12E12)
+- **Required by:** [Season 14](../season-14-production-ai-systems/roadmap.md) (via S13E14, S13E15, S13E20, S13E21); [Season 15](../season-15-ai-for-devops/roadmap.md) (via S13E06, S13E19, S13E21, S13E22)

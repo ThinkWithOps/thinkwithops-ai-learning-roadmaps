@@ -2,7 +2,7 @@
 
 [← Season 12 overview](README.md) · [All seasons](../README.md)
 
-**5 modules · 18 episodes · 65 topics · 174 subtopics · Level: Advanced**
+**6 modules · 23 episodes · 85 topics · 234 subtopics · Level: Advanced**
 
 ## Table of Contents
 
@@ -15,6 +15,7 @@
 - [Module 3 — Observability and Quality Monitoring](#s12-module-3)
 - [Module 4 — Gateways, Safety, and Compliance](#s12-module-4)
 - [Module 5 — Optimization and Delivery](#s12-module-5)
+- [Module 6 — Projects](#s12-module-6)
 - [How the Modules Connect](#how-the-modules-connect)
 - [How This Season Fits the 15-Season Curriculum](#how-this-season-fits-the-15-season-curriculum)
 
@@ -48,6 +49,11 @@ What each episode sets out to teach, in curriculum order:
 | S12E16 | Reduce cost and latency across hosted and self-hosted LLMs without losing quality. |
 | S12E17 | Ship changes to prompts, models, retrieval and tools with the same safety as code. |
 | S12E18 | See the whole LLMOps stack operating, including how a real class of incident is detected, diagnosed and prevented. |
+| S12E19 | Store prompts as versioned, reproducible configurations so any response can be traced to the exact prompt and settings that produced it. |
+| S12E20 | Build a representative, reviewable evaluation dataset from real failures and use it to catch regressions. |
+| S12E21 | Define and monitor service-level objectives that keep quality, cost and latency in balance for an LLM application. |
+| S12E22 | Build a gateway that gives applications one interface to several providers while enforcing approved models and policy. |
+| S12E23 | Reduce LLM spend with caching and prompt compression, and prove with regression tests that quality did not drop. |
 
 ## Prerequisites and Expected Knowledge
 
@@ -70,6 +76,7 @@ Episode-level prerequisites are listed with every episode below.
 | 3 | [Observability and Quality Monitoring](#s12-module-3) | S12E08–S12E10 | 3 | 2 Intermediate, 1 Advanced |
 | 4 | [Gateways, Safety, and Compliance](#s12-module-4) | S12E11–S12E14 | 4 | 3 Advanced, 1 Intermediate |
 | 5 | [Optimization and Delivery](#s12-module-5) | S12E15–S12E18 | 4 | 4 Advanced |
+| 6 | [Projects](#s12-module-6) | S12E19–S12E23 | 5 | 2 Intermediate, 3 Advanced |
 
 <a id="s12-module-1"></a>
 
@@ -809,6 +816,229 @@ Episode-level prerequisites are listed with every episode below.
 - *Commands / APIs / Code:* architecture diagram, incident timeline (clearly labeled hypothetical)
 - *Mechanisms & failure scenarios:* Overbuilt tooling nobody maintains, observability gaps masking the real cause, incident learnings not fed back into evaluation.
 
+<a id="s12-module-6"></a>
+
+## Module 6 — Projects
+
+**5 episodes (S12E19–S12E23) · 20 topics.** This module covers: Prompts as Release Artifacts; Measuring What Matters; Balancing Quality, Cost and Latency; One Door for Many Models; Cutting LLM Cost Safely.
+
+| ID | Episode | Depth |
+|---|---|---|
+| S12E19 | Prompts as Release Artifacts: A Versioned Prompt Registry Project | Intermediate |
+| S12E20 | Measuring What Matters: A Golden Evaluation Dataset Project | Intermediate |
+| S12E21 | Balancing Quality, Cost and Latency: An LLM Service-Level Objectives Project | Advanced |
+| S12E22 | One Door for Many Models: A Multi-Provider LLM Gateway Project | Advanced |
+| S12E23 | Cutting LLM Cost Safely: A Semantic Caching and Prompt Compression Project | Advanced |
+
+### S12E19 — Prompts as Release Artifacts: A Versioned Prompt Registry Project
+
+**Depth:** Intermediate  
+**Learning objective:** Store prompts as versioned, reproducible configurations so any response can be traced to the exact prompt and settings that produced it.  
+**Prerequisites:** S12E01, S12E02, S12E03  
+**Expected outcome:** Deliver a versioned prompt registry where every response can be traced to a prompt version.
+
+<details>
+<summary>Topics and subtopics (4 topics)</summary>
+
+**Topic 1 — Prompts as Governed Artifacts**
+
+- Why copied prompts cause untraceable behavior
+- What belongs in a prompt record: template, model, settings, owner
+- A naming and versioning scheme
+
+**Topic 2 — Building the Registry**
+
+- Files with metadata and semantic versions
+- Loading a prompt by name and version in the application
+- Validating templates and variables
+
+**Topic 3 — Linking Runs to Versions**
+
+- Recording prompt version with every request
+- Pinning production to a version and rolling back
+- Showing differences between versions
+
+**Topic 4 — Change Control**
+
+- Review and approval for prompt changes
+- Running tests before a new version is used
+- A changelog and a deprecation rule
+
+</details>
+
+**Important concepts**
+
+- *Commands / APIs / Code:* Git, YAML prompt files with metadata, a small loader library, semantic versioning, `pytest` (illustrative)
+- *Mechanisms & failure scenarios:* An edited prompt that changes behavior with no version bump, a missing variable in production, rollback to a version that depends on a retired model, review skipped for a small change.
+
+
+### S12E20 — Measuring What Matters: A Golden Evaluation Dataset Project
+
+**Depth:** Intermediate  
+**Learning objective:** Build a representative, reviewable evaluation dataset from real failures and use it to catch regressions.  
+**Prerequisites:** S12E04, S12E05  
+**Expected outcome:** Deliver a versioned golden dataset with a rubric and a script that detects regressions.
+
+<details>
+<summary>Topics and subtopics (4 topics)</summary>
+
+**Topic 1 — Collecting Cases**
+
+- Sampling real inputs and known failures
+- Covering easy, hard and edge cases on purpose
+- Keeping private data out of the dataset
+
+**Topic 2 — Labels and Rubrics**
+
+- Writing a rubric that reviewers can apply the same way
+- Human labeling and checking agreement between reviewers
+- A failure taxonomy to tag mistakes
+
+**Topic 3 — Storing and Versioning**
+
+- A simple file format with case identifiers
+- Versioning the dataset and recording changes
+- Separating development cases from a held-out set
+
+**Topic 4 — Using the Dataset**
+
+- Running the application on the dataset and scoring results
+- Detecting a regression after a change
+- Adding new failures back as new cases
+
+</details>
+
+**Important concepts**
+
+- *Commands / APIs / Code:* JSONL files, a scoring script, rubric document, dataset versioning with Git or DVC (illustrative)
+- *Mechanisms & failure scenarios:* A dataset full of easy demo questions, labels that reviewers disagree on, leaking the test set into prompt tuning, a dataset that no longer matches real usage.
+
+
+### S12E21 — Balancing Quality, Cost and Latency: An LLM Service-Level Objectives Project
+
+**Depth:** Advanced  
+**Learning objective:** Define and monitor service-level objectives that keep quality, cost and latency in balance for an LLM application.  
+**Prerequisites:** S12E08, S12E09, S12E10  
+**Expected outcome:** Deliver an LLM monitoring setup with balanced objectives and tested alerts.
+
+<details>
+<summary>Topics and subtopics (4 topics)</summary>
+
+**Topic 1 — Choosing the Signals**
+
+- Quality signals from evaluation, feedback and checks
+- Cost per request and token usage
+- Latency measures such as time to first token
+
+**Topic 2 — Instrumenting the Application**
+
+- Recording metrics per request with model and prompt version
+- Exporting metrics to a monitoring system
+- Dashboards for each objective
+
+**Topic 3 — Objectives and Alerts**
+
+- Writing objectives with targets and windows
+- Error budgets across quality, cost and latency
+- Alerts that point to a likely cause
+
+**Topic 4 — Testing Tradeoffs**
+
+- Simulating a model change that raises cost or lowers quality
+- Seeing which objective fails first
+- Deciding how to respond and who decides
+
+</details>
+
+**Important concepts**
+
+- *Commands / APIs / Code:* Prometheus metrics, Grafana dashboards, token accounting, evaluation scores as metrics, alert rules (illustrative)
+- *Mechanisms & failure scenarios:* Optimizing quality while the bill doubles, averages hiding slow tail requests, a quality metric that stopped being computed, alerts that fire with no clear action.
+
+
+### S12E22 — One Door for Many Models: A Multi-Provider LLM Gateway Project
+
+**Depth:** Advanced  
+**Learning objective:** Build a gateway that gives applications one interface to several providers while enforcing approved models and policy.  
+**Prerequisites:** S12E11, S12E12  
+**Expected outcome:** Deliver a gateway with approved-model policy, routing, fallback and tests that show policy holds.
+
+<details>
+<summary>Topics and subtopics (4 topics)</summary>
+
+**Topic 1 — Gateway Design**
+
+- A single request format for all providers
+- A catalog of approved models with limits
+- Identity and team metadata on every request
+
+**Topic 2 — Routing and Fallbacks**
+
+- Routing by model name, cost or capability
+- Fallback when a provider fails
+- Timeouts, retries and rate limits
+
+**Topic 3 — Policy Enforcement**
+
+- Rejecting models or settings that are not approved
+- Checks for content and size before forwarding
+- Logging each call without storing secrets
+
+**Topic 4 — Testing the Gateway**
+
+- Tests with fake providers and failures
+- Checking that policy cannot be bypassed from the client
+- Measuring the overhead the gateway adds
+
+</details>
+
+**Important concepts**
+
+- *Commands / APIs / Code:* LiteLLM proxy or similar (illustrative), FastAPI middleware, provider catalog file, request logging
+- *Mechanisms & failure scenarios:* A fallback sending sensitive data to a provider that is not approved, keys leaking in logs, a client choosing an unapproved model by name tricks, a gateway that becomes the single point of failure.
+
+
+### S12E23 — Cutting LLM Cost Safely: A Semantic Caching and Prompt Compression Project
+
+**Depth:** Advanced  
+**Learning objective:** Reduce LLM spend with caching and prompt compression, and prove with regression tests that quality did not drop.  
+**Prerequisites:** S07E09, S12E16  
+**Expected outcome:** Deliver measured cost savings with regression evidence that quality was preserved.
+
+<details>
+<summary>Topics and subtopics (4 topics)</summary>
+
+**Topic 1 — Measuring the Baseline**
+
+- Token accounting per request and per feature
+- Finding repeated and verbose context
+- A quality baseline from the evaluation set
+
+**Topic 2 — Semantic Caching**
+
+- Embedding queries and matching similar ones
+- Similarity thresholds and cache expiry
+- Cases where a cache hit would be wrong
+
+**Topic 3 — Prompt Compression**
+
+- Removing redundant context and shortening instructions
+- Summarizing long history
+- Checking compressed prompts against the originals
+
+**Topic 4 — Proving the Savings**
+
+- Rerunning the regression suite after each change
+- Reporting savings with quality and latency side by side
+- Rolling back a change that hurts quality
+
+</details>
+
+**Important concepts**
+
+- *Commands / APIs / Code:* Embedding-based cache with a vector store (illustrative), token counting, prompt compression step, regression test suite
+- *Mechanisms & failure scenarios:* A cache returning another user's answer, a near-match that is actually a different question, compression dropping a key instruction, savings reported without a quality check.
+
 ## How the Modules Connect
 
 Derived from the episode prerequisites: a module depends on another when one of its episodes lists an episode of that module as a prerequisite.
@@ -820,10 +1050,11 @@ Derived from the episode prerequisites: a module depends on another when one of 
 | [Module 3](#s12-module-3) | [Module 1](#s12-module-1) (S12E03); [Module 2](#s12-module-2) (S12E05) |
 | [Module 4](#s12-module-4) | [Module 2](#s12-module-2) (S12E06); [Module 3](#s12-module-3) (S12E08, S12E09) |
 | [Module 5](#s12-module-5) | [Module 1](#s12-module-1) (S12E03); [Module 2](#s12-module-2) (S12E06); [Module 3](#s12-module-3) (S12E09, S12E10); [Module 4](#s12-module-4) (S12E11) |
+| [Module 6](#s12-module-6) | [Module 1](#s12-module-1) (S12E01, S12E02, S12E03); [Module 2](#s12-module-2) (S12E04, S12E05); [Module 3](#s12-module-3) (S12E08, S12E09, S12E10); [Module 4](#s12-module-4) (S12E11, S12E12); [Module 5](#s12-module-5) (S12E16) |
 
 ## How This Season Fits the 15-Season Curriculum
 
 - **Previous:** [Season 11 — MLOps Engineering](../season-11-mlops-engineering/roadmap.md)
 - **Next:** [Season 13 — AI Infrastructure & Cloud Engineering](../season-13-ai-infrastructure/roadmap.md)
 - **Draws on:** [Season 2](../season-02-mathematics-for-ai/roadmap.md) (S02E14); [Season 4](../season-04-advanced-ml-engineering/roadmap.md) (S04E16, S04E19); [Season 6](../season-06-llms-and-transformers/roadmap.md) (S06E13, S06E15, S06E17, S06E22); [Season 7](../season-07-generative-ai-engineering/roadmap.md) (S07E02, S07E08, S07E09, S07E14, S07E19, S07E20, S07E21); [Season 8](../season-08-rag-engineering/roadmap.md) (S08E15); [Season 9](../season-09-ai-agents-and-mcp/roadmap.md) (S09E12, S09E13, S09E14); [Season 11](../season-11-mlops-engineering/roadmap.md) (S11E04, S11E11, S11E13, S11E21, S11E27)
-- **Required by:** [Season 13](../season-13-ai-infrastructure/roadmap.md) (via S12E09, S12E12); [Season 14](../season-14-production-ai-systems/roadmap.md) (via S12E12, S12E14, S12E16, S12E18); [Season 15](../season-15-ai-for-devops/roadmap.md) (via S12E06, S12E11)
+- **Required by:** [Season 13](../season-13-ai-infrastructure/roadmap.md) (via S12E09, S12E11, S12E12); [Season 14](../season-14-production-ai-systems/roadmap.md) (via S12E11, S12E12, S12E14, S12E16, S12E18); [Season 15](../season-15-ai-for-devops/roadmap.md) (via S12E06, S12E11)

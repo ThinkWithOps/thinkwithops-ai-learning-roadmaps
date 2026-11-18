@@ -4,10 +4,10 @@
 
 | | |
 |---|---|
-| **Modules** | 6 |
-| **Episodes** | 21 (S04E01–S04E21) |
-| **Topics (video chapters)** | 88 |
-| **Subtopics** | 227 |
+| **Modules** | 7 |
+| **Episodes** | 26 (S04E01–S04E26) |
+| **Topics (video chapters)** | 108 |
+| **Subtopics** | 287 |
 | **Level** | Intermediate → Advanced |
 | **Full reference** | [roadmap.md](roadmap.md) |
 
@@ -25,6 +25,7 @@ Move from "I can fit a model" to "I can deliver a trustworthy model on messy rea
 | 4 | [Recommendation and Ranking Systems](roadmap.md#s04-module-4) | S04E10–S04E11 | 2 |
 | 5 | [Specialized Problems and Responsible ML](roadmap.md#s04-module-5) | S04E12–S04E15 | 4 |
 | 6 | [Experimentation, Causality, Automation, and System Design](roadmap.md#s04-module-6) | S04E16–S04E21 | 6 |
+| 7 | [Projects](roadmap.md#s04-module-7) | S04E22–S04E26 | 5 |
 
 ## Learning Outcomes
 
@@ -36,6 +37,7 @@ One outcome per module, taken from the closing episode of that module. Every epi
 - **Module 4 — Recommendation and Ranking Systems** (closing episode S04E11, Ranking Systems: Candidate Generation, Rankers, and Evaluation): Describe a production ranking pipeline and evaluate it with appropriate metrics.
 - **Module 5 — Specialized Problems and Responsible ML** (closing episode S04E15, Fairness, Bias, and Responsible ML): Audit a model by subgroup and explain the trade-offs in a mitigation choice.
 - **Module 6 — Experimentation, Causality, Automation, and System Design** (closing episode S04E21, ML System Design: From Problem to Production Blueprint): Produce a structured design document for an ML system and defend its trade-offs.
+- **Module 7 — Projects** (closing episode S04E26, Understanding Customer Opinion: A Review Sentiment Analysis Project): Deliver a tested sentiment classifier and a short report of what customers praise and complain about.
 
 ## Prerequisites
 
@@ -57,6 +59,7 @@ Work through the modules in order; episodes inside each module build on one anot
 4. [Recommendation and Ranking Systems](roadmap.md#s04-module-4) — S04E10–S04E11
 5. [Specialized Problems and Responsible ML](roadmap.md#s04-module-5) — S04E12–S04E15
 6. [Experimentation, Causality, Automation, and System Design](roadmap.md#s04-module-6) — S04E16–S04E21
+7. [Projects](roadmap.md#s04-module-7) — S04E22–S04E26
 
 ## Season Roadmap Video
 

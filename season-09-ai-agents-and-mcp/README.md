@@ -4,10 +4,10 @@
 
 | | |
 |---|---|
-| **Modules** | 4 |
-| **Episodes** | 18 (S09E01–S09E18) |
-| **Topics (video chapters)** | 78 |
-| **Subtopics** | 199 |
+| **Modules** | 5 |
+| **Episodes** | 21 (S09E01–S09E21) |
+| **Topics (video chapters)** | 90 |
+| **Subtopics** | 235 |
 | **Level** | Intermediate → Advanced |
 | **Full reference** | [roadmap.md](roadmap.md) |
 
@@ -23,6 +23,7 @@ Teach single-agent systems as engineered control loops around an LLM: tool calli
 | 2 | [Agent Loops, State, and Orchestration](roadmap.md#s09-module-2) | S09E04–S09E07 | 4 |
 | 3 | [Model Context Protocol (MCP)](roadmap.md#s09-module-3) | S09E08–S09E10 | 3 |
 | 4 | [Safety, Evaluation, and Production](roadmap.md#s09-module-4) | S09E11–S09E18 | 8 |
+| 5 | [Projects](roadmap.md#s09-module-5) | S09E19–S09E21 | 3 |
 
 ## Learning Outcomes
 
@@ -32,6 +33,7 @@ One outcome per module, taken from the closing episode of that module. Every epi
 - **Module 2 — Agent Loops, State, and Orchestration** (closing episode S09E07, Planning, Reflection, and Self-Correction): Add verification loops that are grounded in external checks and measure their effect.
 - **Module 3 — Model Context Protocol (MCP)** (closing episode S09E10, Building and Hardening MCP Servers): Specify a hardened MCP server design with scoped permissions and auditing.
 - **Module 4 — Safety, Evaluation, and Production** (closing episode S09E18, Designing a Production Single Agent: End-to-End Blueprint): Produce a defensible design and launch plan for a production agent.
+- **Module 5 — Projects** (closing episode S09E21, Safe Tool Calling: A Typed Contracts and Bounded Execution Project): Deliver an agent with validated, bounded tool use and tests that demonstrate safe failure.
 
 ## Prerequisites
 
@@ -52,6 +54,7 @@ Work through the modules in order; episodes inside each module build on one anot
 2. [Agent Loops, State, and Orchestration](roadmap.md#s09-module-2) — S09E04–S09E07
 3. [Model Context Protocol (MCP)](roadmap.md#s09-module-3) — S09E08–S09E10
 4. [Safety, Evaluation, and Production](roadmap.md#s09-module-4) — S09E11–S09E18
+5. [Projects](roadmap.md#s09-module-5) — S09E19–S09E21
 
 ## Season Roadmap Video
 

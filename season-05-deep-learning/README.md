@@ -4,10 +4,10 @@
 
 | | |
 |---|---|
-| **Modules** | 9 |
-| **Episodes** | 28 (S05E01–S05E28) |
-| **Topics (video chapters)** | 118 |
-| **Subtopics** | 293 |
+| **Modules** | 11 |
+| **Episodes** | 36 (S05E01–S05E36) |
+| **Topics (video chapters)** | 150 |
+| **Subtopics** | 389 |
 | **Level** | Intermediate → Advanced |
 | **Full reference** | [roadmap.md](roadmap.md) |
 
@@ -28,6 +28,8 @@ Teach neural networks as trainable computational graphs: how they represent data
 | 7 | [Generative Models](roadmap.md#s05-module-7) | S05E18–S05E21 | 4 |
 | 8 | [Reinforcement Learning](roadmap.md#s05-module-8) | S05E22–S05E24 | 3 |
 | 9 | [Representation Learning and Training at Scale](roadmap.md#s05-module-9) | S05E25–S05E28 | 4 |
+| 10 | [Classical Computer Vision](roadmap.md#s05-module-10) | S05E29 | 1 |
+| 11 | [Projects](roadmap.md#s05-module-11) | S05E30–S05E36 | 7 |
 
 ## Learning Outcomes
 
@@ -42,15 +44,17 @@ One outcome per module, taken from the closing episode of that module. Every epi
 - **Module 7 — Generative Models** (closing episode S05E21, Diffusion Models II: Sampling, Guidance, Latent Diffusion, and Conditioning): Trace text-to-image generation end to end and reason about step count, guidance and conditioning trade-offs.
 - **Module 8 — Reinforcement Learning** (closing episode S05E24, Deep RL in Practice: DQN, Reward Design, Simulation, and Offline RL): Decide when RL is appropriate, design rewards and simulators responsibly, and evaluate RL results with statistical care.
 - **Module 9 — Representation Learning and Training at Scale** (closing episode S05E28, Deep Learning Project Workflow: Baselines, Evaluation, and Reproducibility): Plan and document a deep-learning experiment so results can be trusted and reproduced.
+- **Module 10 — Classical Computer Vision** (closing episode S05E29, Classical Image Processing: Pixels, Filters, Thresholding, Contours, and OpenCV Pipelines): Build and reason about a classical image-processing pipeline, and decide when it is preferable to a learned model.
+- **Module 11 — Projects** (closing episode S05E36, Building a Classical Computer Vision Pipeline with OpenCV): Deliver a classical vision pipeline with measured results and a clear view of when a learned model is better.
 
 ## Prerequisites
 
 Episodes in this season build on earlier seasons:
 
-- [Season 1 — Python for AI & ML Engineering](../season-01-python-for-ai-ml/README.md): S01E03, S01E11
+- [Season 1 — Python for AI & ML Engineering](../season-01-python-for-ai-ml/README.md): S01E03, S01E06, S01E11
 - [Season 2 — Mathematics for AI & Machine Learning](../season-02-mathematics-for-ai/README.md): S02E01, S02E02, S02E03, S02E04, S02E06, S02E07, S02E08, S02E09, S02E11, S02E12, S02E13, S02E17, S02E18
 - [Season 3 — Machine Learning Foundations](../season-03-machine-learning/README.md): S03E05, S03E12
-- [Season 4 — Advanced Machine Learning Engineering](../season-04-advanced-ml-engineering/README.md): S04E16
+- [Season 4 — Advanced Machine Learning Engineering](../season-04-advanced-ml-engineering/README.md): S04E09, S04E16
 
 Per-episode prerequisites are shown in the [roadmap](roadmap.md).
 
@@ -67,6 +71,8 @@ Work through the modules in order; episodes inside each module build on one anot
 7. [Generative Models](roadmap.md#s05-module-7) — S05E18–S05E21
 8. [Reinforcement Learning](roadmap.md#s05-module-8) — S05E22–S05E24
 9. [Representation Learning and Training at Scale](roadmap.md#s05-module-9) — S05E25–S05E28
+10. [Classical Computer Vision](roadmap.md#s05-module-10) — S05E29
+11. [Projects](roadmap.md#s05-module-11) — S05E30–S05E36
 
 ## Season Roadmap Video
 

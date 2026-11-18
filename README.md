@@ -16,7 +16,7 @@ This repository is the written companion to the video curriculum. It lets you se
 
 | Seasons | Modules | Episodes | Topics (video chapters) | Subtopics |
 |---:|---:|---:|---:|---:|
-| 15 | 76 | 319 | 1,317 | 3,344 |
+| 15 | 95 | 387 | 1,592 | 4,170 |
 
 Hierarchy: **Season → Module → Episode → Topic → Subtopic**. A season is a course (one playlist), an episode is one video, topics are its chapters and subtopics are the detailed points inside each chapter.
 
@@ -54,22 +54,22 @@ S1 → S2 → S3 → S4 → S5 → S6        → S7 → S8 → S9 → S10   → 
 
 | # | Season | Modules | Episodes | Episode IDs | Level |
 |---:|---|---:|---:|---|---|
-| 1 | [Python for AI & ML Engineering](season-01-python-for-ai-ml/README.md) ([roadmap](season-01-python-for-ai-ml/roadmap.md)) | 3 | 18 | S01E01–S01E18 | Foundational → Intermediate |
-| 2 | [Mathematics for AI & Machine Learning](season-02-mathematics-for-ai/README.md) ([roadmap](season-02-mathematics-for-ai/roadmap.md)) | 5 | 18 | S02E01–S02E18 | Foundational → Intermediate |
-| 3 | [Machine Learning Foundations](season-03-machine-learning/README.md) ([roadmap](season-03-machine-learning/roadmap.md)) | 5 | 18 | S03E01–S03E18 | Foundational → Intermediate |
-| 4 | [Advanced Machine Learning Engineering](season-04-advanced-ml-engineering/README.md) ([roadmap](season-04-advanced-ml-engineering/roadmap.md)) | 6 | 21 | S04E01–S04E21 | Intermediate → Advanced |
-| 5 | [Deep Learning & Neural Networks](season-05-deep-learning/README.md) ([roadmap](season-05-deep-learning/roadmap.md)) | 9 | 28 | S05E01–S05E28 | Intermediate → Advanced |
-| 6 | [LLMs & Transformer Architecture](season-06-llms-and-transformers/README.md) ([roadmap](season-06-llms-and-transformers/roadmap.md)) | 4 | 24 | S06E01–S06E24 | Intermediate → Advanced |
-| 7 | [Generative AI Application Engineering](season-07-generative-ai-engineering/README.md) ([roadmap](season-07-generative-ai-engineering/roadmap.md)) | 5 | 21 | S07E01–S07E21 | Intermediate |
-| 8 | [RAG Engineering](season-08-rag-engineering/README.md) ([roadmap](season-08-rag-engineering/roadmap.md)) | 4 | 19 | S08E01–S08E19 | Intermediate → Advanced |
-| 9 | [AI Agents, Tool Calling & MCP](season-09-ai-agents-and-mcp/README.md) ([roadmap](season-09-ai-agents-and-mcp/roadmap.md)) | 4 | 18 | S09E01–S09E18 | Intermediate → Advanced |
-| 10 | [Advanced Agentic AI](season-10-advanced-agentic-ai/README.md) ([roadmap](season-10-advanced-agentic-ai/roadmap.md)) | 4 | 15 | S10E01–S10E15 | Advanced |
-| 11 | [MLOps Engineering](season-11-mlops-engineering/README.md) ([roadmap](season-11-mlops-engineering/roadmap.md)) | 5 | 27 | S11E01–S11E27 | Intermediate → Advanced |
-| 12 | [LLMOps Engineering](season-12-llmops-engineering/README.md) ([roadmap](season-12-llmops-engineering/roadmap.md)) | 5 | 18 | S12E01–S12E18 | Advanced |
-| 13 | [AI Infrastructure & Cloud Engineering](season-13-ai-infrastructure/README.md) ([roadmap](season-13-ai-infrastructure/roadmap.md)) | 5 | 22 | S13E01–S13E22 | Advanced |
-| 14 | [Production AI Systems, Security & Governance](season-14-production-ai-systems/README.md) ([roadmap](season-14-production-ai-systems/roadmap.md)) | 4 | 20 | S14E01–S14E20 | Advanced |
-| 15 | [AI for DevOps & Intelligent Operations](season-15-ai-for-devops/README.md) ([roadmap](season-15-ai-for-devops/roadmap.md)) | 8 | 32 | S15E01–S15E32 | Advanced specialization |
-| | **Total** | **76** | **319** | | |
+| 1 | [Python for AI & ML Engineering](season-01-python-for-ai-ml/README.md) ([roadmap](season-01-python-for-ai-ml/roadmap.md)) | 6 | 27 | S01E01–S01E27 | Foundational → Intermediate |
+| 2 | [Mathematics for AI & Machine Learning](season-02-mathematics-for-ai/README.md) ([roadmap](season-02-mathematics-for-ai/roadmap.md)) | 6 | 19 | S02E01–S02E19 | Foundational → Intermediate |
+| 3 | [Machine Learning Foundations](season-03-machine-learning/README.md) ([roadmap](season-03-machine-learning/roadmap.md)) | 6 | 21 | S03E01–S03E21 | Foundational → Intermediate |
+| 4 | [Advanced Machine Learning Engineering](season-04-advanced-ml-engineering/README.md) ([roadmap](season-04-advanced-ml-engineering/roadmap.md)) | 7 | 26 | S04E01–S04E26 | Intermediate → Advanced |
+| 5 | [Deep Learning & Neural Networks](season-05-deep-learning/README.md) ([roadmap](season-05-deep-learning/roadmap.md)) | 11 | 36 | S05E01–S05E36 | Intermediate → Advanced |
+| 6 | [LLMs & Transformer Architecture](season-06-llms-and-transformers/README.md) ([roadmap](season-06-llms-and-transformers/roadmap.md)) | 5 | 26 | S06E01–S06E26 | Intermediate → Advanced |
+| 7 | [Generative AI Application Engineering](season-07-generative-ai-engineering/README.md) ([roadmap](season-07-generative-ai-engineering/roadmap.md)) | 6 | 25 | S07E01–S07E25 | Intermediate |
+| 8 | [RAG Engineering](season-08-rag-engineering/README.md) ([roadmap](season-08-rag-engineering/roadmap.md)) | 5 | 22 | S08E01–S08E22 | Intermediate → Advanced |
+| 9 | [AI Agents, Tool Calling & MCP](season-09-ai-agents-and-mcp/README.md) ([roadmap](season-09-ai-agents-and-mcp/roadmap.md)) | 5 | 21 | S09E01–S09E21 | Intermediate → Advanced |
+| 10 | [Advanced Agentic AI](season-10-advanced-agentic-ai/README.md) ([roadmap](season-10-advanced-agentic-ai/roadmap.md)) | 5 | 19 | S10E01–S10E19 | Advanced |
+| 11 | [MLOps Engineering](season-11-mlops-engineering/README.md) ([roadmap](season-11-mlops-engineering/roadmap.md)) | 6 | 31 | S11E01–S11E31 | Intermediate → Advanced |
+| 12 | [LLMOps Engineering](season-12-llmops-engineering/README.md) ([roadmap](season-12-llmops-engineering/roadmap.md)) | 6 | 23 | S12E01–S12E23 | Advanced |
+| 13 | [AI Infrastructure & Cloud Engineering](season-13-ai-infrastructure/README.md) ([roadmap](season-13-ai-infrastructure/roadmap.md)) | 6 | 26 | S13E01–S13E26 | Advanced |
+| 14 | [Production AI Systems, Security & Governance](season-14-production-ai-systems/README.md) ([roadmap](season-14-production-ai-systems/roadmap.md)) | 5 | 24 | S14E01–S14E24 | Advanced |
+| 15 | [AI for DevOps & Intelligent Operations](season-15-ai-for-devops/README.md) ([roadmap](season-15-ai-for-devops/roadmap.md)) | 10 | 41 | S15E01–S15E41 | Advanced specialization |
+| | **Total** | **95** | **387** | | |
 
 ## How to Use This Repository
 

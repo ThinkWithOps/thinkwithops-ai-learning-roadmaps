@@ -4,10 +4,10 @@
 
 | | |
 |---|---|
-| **Modules** | 5 |
-| **Episodes** | 22 (S13E01–S13E22) |
-| **Topics (video chapters)** | 86 |
-| **Subtopics** | 227 |
+| **Modules** | 6 |
+| **Episodes** | 26 (S13E01–S13E26) |
+| **Topics (video chapters)** | 102 |
+| **Subtopics** | 275 |
 | **Level** | Advanced |
 | **Full reference** | [roadmap.md](roadmap.md) |
 
@@ -23,7 +23,8 @@ Teach the infrastructure that AI workloads actually run on: GPU hardware and int
 | 2 | [Containers and Kubernetes for AI](roadmap.md#s13-module-2) | S13E05–S13E08 | 4 |
 | 3 | [Distributed Training Infrastructure](roadmap.md#s13-module-3) | S13E09–S13E11 | 3 |
 | 4 | [Inference Infrastructure](roadmap.md#s13-module-4) | S13E12–S13E15 | 4 |
-| 5 | [Cloud, Platform, and Operations](roadmap.md#s13-module-5) | S13E16–S13E22 | 7 |
+| 5 | [Cloud, Platform, and Operations](roadmap.md#s13-module-5) | S13E16–S13E23 | 8 |
+| 6 | [Projects](roadmap.md#s13-module-6) | S13E24–S13E26 | 3 |
 
 ## Learning Outcomes
 
@@ -33,7 +34,8 @@ One outcome per module, taken from the closing episode of that module. Every epi
 - **Module 2 — Containers and Kubernetes for AI** (closing episode S13E08, Batch and Training Scheduling: Queues, Gang Scheduling, and Ray): Design a scheduling policy for a shared GPU cluster.
 - **Module 3 — Distributed Training Infrastructure** (closing episode S13E11, Training Infrastructure: Storage, Checkpointing, and Fault Tolerance): Design storage, checkpoint and recovery policy for a multi-day training job.
 - **Module 4 — Inference Infrastructure** (closing episode S13E15, Model Artifacts: Storage, Registries, and Distribution): Plan model artifact storage and distribution to meet start-up time and security goals.
-- **Module 5 — Cloud, Platform, and Operations** (closing episode S13E22, Observability for AI Infrastructure: GPU, Cluster, and Serving Metrics): Define dashboards and alerts that reveal both infrastructure health and serving efficiency.
+- **Module 5 — Cloud, Platform, and Operations** (closing episode S13E23, Securing and Benchmarking AI Kubernetes Clusters: Hardening, CIS Benchmarks, and Authorized Testing): Assess an AI cluster against a benchmark, prioritize hardening work and plan authorized testing safely.
+- **Module 6 — Projects** (closing episode S13E26, A Secure Foundation for AI Workloads: An Infrastructure Capstone Project): Deliver an infrastructure foundation defined in code with tested tenant isolation and a runbook.
 
 ## Prerequisites
 
@@ -46,7 +48,7 @@ Episodes in this season build on earlier seasons:
 - [Season 8 — RAG Engineering](../season-08-rag-engineering/README.md): S08E19
 - [Season 10 — Advanced Agentic AI](../season-10-advanced-agentic-ai/README.md): S10E12
 - [Season 11 — MLOps Engineering](../season-11-mlops-engineering/README.md): S11E04, S11E05, S11E17, S11E20, S11E25, S11E26
-- [Season 12 — LLMOps Engineering](../season-12-llmops-engineering/README.md): S12E09, S12E12
+- [Season 12 — LLMOps Engineering](../season-12-llmops-engineering/README.md): S12E09, S12E11, S12E12
 
 Per-episode prerequisites are shown in the [roadmap](roadmap.md).
 
@@ -58,7 +60,8 @@ Work through the modules in order; episodes inside each module build on one anot
 2. [Containers and Kubernetes for AI](roadmap.md#s13-module-2) — S13E05–S13E08
 3. [Distributed Training Infrastructure](roadmap.md#s13-module-3) — S13E09–S13E11
 4. [Inference Infrastructure](roadmap.md#s13-module-4) — S13E12–S13E15
-5. [Cloud, Platform, and Operations](roadmap.md#s13-module-5) — S13E16–S13E22
+5. [Cloud, Platform, and Operations](roadmap.md#s13-module-5) — S13E16–S13E23
+6. [Projects](roadmap.md#s13-module-6) — S13E24–S13E26
 
 ## Season Roadmap Video
 

@@ -4,10 +4,10 @@
 
 | | |
 |---|---|
-| **Modules** | 8 |
-| **Episodes** | 32 (S15E01–S15E32) |
-| **Topics (video chapters)** | 160 |
-| **Subtopics** | 320 |
+| **Modules** | 10 |
+| **Episodes** | 41 (S15E01–S15E41) |
+| **Topics (video chapters)** | 196 |
+| **Subtopics** | 428 |
 | **Level** | Advanced specialization |
 | **Full reference** | [roadmap.md](roadmap.md) |
 
@@ -27,6 +27,8 @@ Apply AI, LLMs and agents to operations: observe, investigate, decide, remediate
 | 6 | [AI-Powered CI/CD](roadmap.md#s15-module-6) | S15E20–S15E23 | 4 |
 | 7 | [AI Infrastructure Automation & FinOps](roadmap.md#s15-module-7) | S15E24–S15E26 | 3 |
 | 8 | [Enterprise AIOps Architecture](roadmap.md#s15-module-8) | S15E27–S15E32 | 6 |
+| 9 | [Operational Data Foundations](roadmap.md#s15-module-9) | S15E33–S15E34 | 2 |
+| 10 | [Projects](roadmap.md#s15-module-10) | S15E35–S15E41 | 7 |
 
 ## Learning Outcomes
 
@@ -40,6 +42,8 @@ One outcome per module, taken from the closing episode of that module. Every epi
 - **Module 6 — AI-Powered CI/CD** (closing episode S15E23, AI-Assisted Release Management and Progressive Delivery Decisions): Design AI-assisted release and canary decisions with verification and accountability.
 - **Module 7 — AI Infrastructure Automation & FinOps** (closing episode S15E26, Cost Anomaly Detection and Intelligent Cloud Operations): Design a cost-anomaly and cloud-triage system with grounded explanations and ownership routing.
 - **Module 8 — Enterprise AIOps Architecture** (closing episode S15E32, Evaluating and Adopting AIOps: Metrics, Shadow Mode, and Business Value): Build an evidence-based evaluation and adoption plan for an AIOps capability.
+- **Module 9 — Operational Data Foundations** (closing episode S15E34, Network Captures and Cloud Security Events as Operational Data): Build an evidence-first incident timeline from network and cloud-event data while keeping sensitive data protected.
+- **Module 10 — Projects** (closing episode S15E41, One Pipeline for All Signals: A Unified Telemetry Project): Deliver a unified pipeline where one request can be followed across logs, metrics and traces.
 
 ## Prerequisites
 
@@ -53,8 +57,8 @@ Episodes in this season build on earlier seasons:
 - [Season 10 — Advanced Agentic AI](../season-10-advanced-agentic-ai/README.md): S10E01, S10E02, S10E04, S10E08, S10E13, S10E14
 - [Season 11 — MLOps Engineering](../season-11-mlops-engineering/README.md): S11E13, S11E17
 - [Season 12 — LLMOps Engineering](../season-12-llmops-engineering/README.md): S12E06, S12E11
-- [Season 13 — AI Infrastructure & Cloud Engineering](../season-13-ai-infrastructure/README.md): S13E06, S13E19, S13E21
-- [Season 14 — Production AI Systems, Security & Governance](../season-14-production-ai-systems/README.md): S14E02, S14E08, S14E13, S14E14, S14E16, S14E17
+- [Season 13 — AI Infrastructure & Cloud Engineering](../season-13-ai-infrastructure/README.md): S13E06, S13E19, S13E21, S13E22
+- [Season 14 — Production AI Systems, Security & Governance](../season-14-production-ai-systems/README.md): S14E02, S14E08, S14E13, S14E14, S14E15, S14E16, S14E17
 
 Per-episode prerequisites are shown in the [roadmap](roadmap.md).
 
@@ -70,6 +74,8 @@ Work through the modules in order; episodes inside each module build on one anot
 6. [AI-Powered CI/CD](roadmap.md#s15-module-6) — S15E20–S15E23
 7. [AI Infrastructure Automation & FinOps](roadmap.md#s15-module-7) — S15E24–S15E26
 8. [Enterprise AIOps Architecture](roadmap.md#s15-module-8) — S15E27–S15E32
+9. [Operational Data Foundations](roadmap.md#s15-module-9) — S15E33–S15E34
+10. [Projects](roadmap.md#s15-module-10) — S15E35–S15E41
 
 ## Season Roadmap Video
 

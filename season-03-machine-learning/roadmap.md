@@ -2,7 +2,7 @@
 
 [← Season 3 overview](README.md) · [All seasons](../README.md)
 
-**5 modules · 18 episodes · 65 topics · 178 subtopics · Level: Foundational → Intermediate**
+**6 modules · 21 episodes · 77 topics · 214 subtopics · Level: Foundational → Intermediate**
 
 ## Table of Contents
 
@@ -15,6 +15,7 @@
 - [Module 3 — Evaluating Models](#s03-module-3)
 - [Module 4 — Features and Pipelines](#s03-module-4)
 - [Module 5 — Unsupervised Learning and the Full Workflow](#s03-module-5)
+- [Module 6 — Projects](#s03-module-6)
 - [How the Modules Connect](#how-the-modules-connect)
 - [How This Season Fits the 15-Season Curriculum](#how-this-season-fits-the-15-season-curriculum)
 
@@ -48,6 +49,9 @@ What each episode sets out to teach, in curriculum order:
 | S03E16 | Group unlabeled data and judge whether the groups mean anything. |
 | S03E17 | Compress and visualize high-dimensional data without misreading the picture. |
 | S03E18 | Run a complete, disciplined modeling cycle and use error analysis to decide what to do next. |
+| S03E19 | Build and evaluate a classifier on workforce data, choosing metrics and thresholds that match the cost of each kind of mistake. |
+| S03E20 | Turn repeated manual preprocessing into one fitted pipeline that is applied identically in training and prediction, without leaking information. |
+| S03E21 | Create one repeatable workflow that trains, tunes and compares several regression and classification models so the best choice is made on evidence. |
 
 ## Prerequisites and Expected Knowledge
 
@@ -65,6 +69,7 @@ Episode-level prerequisites are listed with every episode below.
 | 3 | [Evaluating Models](#s03-module-3) | S03E10–S03E13 | 4 | 2 Foundational, 2 Intermediate |
 | 4 | [Features and Pipelines](#s03-module-4) | S03E14–S03E15 | 2 | 1 Foundational, 1 Intermediate |
 | 5 | [Unsupervised Learning and the Full Workflow](#s03-module-5) | S03E16–S03E18 | 3 | 3 Intermediate |
+| 6 | [Projects](#s03-module-6) | S03E19–S03E21 | 3 | 3 Intermediate |
 
 <a id="s03-module-1"></a>
 
@@ -808,6 +813,143 @@ Episode-level prerequisites are listed with every episode below.
 - *Commands / APIs / Code:* baseline `DummyClassifier`, error slicing in Pandas, `joblib` model artifact
 - *Mechanisms & failure scenarios:* Jumping to complex models before a baseline, tuning without error analysis, shipping an average that hides a failing segment.
 
+<a id="s03-module-6"></a>
+
+## Module 6 — Projects
+
+**3 episodes (S03E19–S03E21) · 12 topics.** This module covers: Predicting Employee Attrition; Building a Reusable Preprocessing Pipeline with Scikit-learn; Comparing Models Fairly.
+
+| ID | Episode | Depth |
+|---|---|---|
+| S03E19 | Predicting Employee Attrition: A Classification and Evaluation Project | Intermediate |
+| S03E20 | Building a Reusable Preprocessing Pipeline with Scikit-learn | Intermediate |
+| S03E21 | Comparing Models Fairly: A Regression and Classification Workflow Project | Intermediate |
+
+### S03E19 — Predicting Employee Attrition: A Classification and Evaluation Project
+
+**Depth:** Intermediate  
+**Learning objective:** Build and evaluate a classifier on workforce data, choosing metrics and thresholds that match the cost of each kind of mistake.  
+**Prerequisites:** S03E01, S03E05, S03E08, S03E11  
+**Expected outcome:** Deliver a compared and evaluated attrition classifier with a justified threshold and a clear statement of its limits.
+
+<details>
+<summary>Topics and subtopics (4 topics)</summary>
+
+**Topic 1 — Framing the Attrition Problem**
+
+- Defining the target, the prediction window and who will act on a prediction
+- Exploring the data and removing columns that leak the outcome
+- Splitting the data so evaluation reflects future use
+
+**Topic 2 — Training Baseline and Stronger Models**
+
+- Fitting a logistic regression baseline and reading its coefficients
+- Fitting a random forest and comparing it fairly with the baseline
+- Keeping the same preprocessing and split for every model
+
+**Topic 3 — Evaluating Beyond Accuracy**
+
+- Reading the confusion matrix for this problem
+- Precision, recall, F1 and ROC-AUC and what each says here
+- Choosing a decision threshold from the cost of missing a leaver versus a false alarm
+
+**Topic 4 — Interpreting and Reporting Results**
+
+- Finding which features drive predictions and checking they make sense
+- Noting fairness and privacy concerns of predicting people's behavior
+- Stating limits and recommending how the model should and should not be used
+
+</details>
+
+**Important concepts**
+
+- *Commands / APIs / Code:* `scikit-learn` LogisticRegression/RandomForestClassifier/`classification_report`/`roc_auc_score`, `train_test_split`, `pandas`
+- *Mechanisms & failure scenarios:* A leaked column giving unrealistic scores, accuracy that hides missed leavers, a threshold chosen on the test set, a model used to judge individuals instead of supporting retention work.
+
+
+### S03E20 — Building a Reusable Preprocessing Pipeline with Scikit-learn
+
+**Depth:** Intermediate  
+**Learning objective:** Turn repeated manual preprocessing into one fitted pipeline that is applied identically in training and prediction, without leaking information.  
+**Prerequisites:** S01E08, S03E14, S03E15  
+**Expected outcome:** Deliver a tested, saved preprocessing-plus-model pipeline that behaves the same in training and prediction.
+
+<details>
+<summary>Topics and subtopics (4 topics)</summary>
+
+**Topic 1 — The Problem with Manual Preprocessing**
+
+- Seeing how copied steps drift and cause training-serving differences
+- Finding where fitting on all data leaks test information
+- Deciding which steps belong in the pipeline
+
+**Topic 2 — Column-Wise Transformations**
+
+- Imputation, scaling and encoding per column type with a column transformer
+- Handling unseen categories and missing columns safely
+- Keeping feature names traceable after transformation
+
+**Topic 3 — Pipelines and Model Training Together**
+
+- Chaining preprocessing and a model into one estimator
+- Cross-validating the whole pipeline so every fold refits its steps
+- Saving and reloading the fitted pipeline
+
+**Topic 4 — Validating and Reusing the Pipeline**
+
+- Adding input validation checks at the pipeline boundary
+- Testing the pipeline on edge cases and small samples
+- Reusing the pipeline for a second dataset with minimal changes
+
+</details>
+
+**Important concepts**
+
+- *Commands / APIs / Code:* `sklearn.pipeline.Pipeline`, `ColumnTransformer`, `SimpleImputer`, `StandardScaler`, `OneHotEncoder`, `joblib`, `pytest` (illustrative)
+- *Mechanisms & failure scenarios:* Scaler fitted on the full dataset, an unseen category crashing prediction, columns reordered silently, a saved pipeline loaded with a different library version.
+
+
+### S03E21 — Comparing Models Fairly: A Regression and Classification Workflow Project
+
+**Depth:** Intermediate  
+**Learning objective:** Create one repeatable workflow that trains, tunes and compares several regression and classification models so the best choice is made on evidence.  
+**Prerequisites:** S03E03, S03E04, S03E05, S03E13, S03E18  
+**Expected outcome:** Run a fair model comparison and justify the final model choice from reproducible results.
+
+<details>
+<summary>Topics and subtopics (4 topics)</summary>
+
+**Topic 1 — Designing a Fair Comparison**
+
+- One shared split, metric set and preprocessing for every candidate
+- Choosing metrics for a regression task and a classification task
+- Recording every run so results can be compared later
+
+**Topic 2 — Cross-Validation and Tuning**
+
+- Cross-validation scores with their variance, not a single number
+- Hyperparameter search that stays inside the training data
+- Budgeting time so tuning does not become the whole project
+
+**Topic 3 — Reading the Results**
+
+- Comparing models by metric, stability and simplicity
+- Checking prediction behavior and errors on important subgroups
+- Spotting overfitting from the gap between training and validation scores
+
+**Topic 4 — Choosing and Reporting**
+
+- Selecting a model with a written reason that includes cost and risk
+- Evaluating the chosen model once on the held-out test set
+- Writing a comparison report another engineer can rerun
+
+</details>
+
+**Important concepts**
+
+- *Commands / APIs / Code:* `sklearn.model_selection` cross_val_score/GridSearchCV, regression and classification metrics, results table with `pandas`
+- *Mechanisms & failure scenarios:* A tuned model winning only because it saw the test set, a tiny score difference treated as a real gain, one metric hiding bad subgroup behavior, results that cannot be reproduced.
+
 ## How the Modules Connect
 
 Derived from the episode prerequisites: a module depends on another when one of its episodes lists an episode of that module as a prerequisite.
@@ -819,10 +961,11 @@ Derived from the episode prerequisites: a module depends on another when one of 
 | [Module 3](#s03-module-3) | [Module 1](#s03-module-1) (S03E03); [Module 2](#s03-module-2) (S03E04, S03E05, S03E07) |
 | [Module 4](#s03-module-4) | [Module 1](#s03-module-1) (S03E02); [Module 2](#s03-module-2) (S03E05) |
 | [Module 5](#s03-module-5) | [Module 2](#s03-module-2) (S03E09); [Module 3](#s03-module-3) (S03E11); [Module 4](#s03-module-4) (S03E14, S03E15) |
+| [Module 6](#s03-module-6) | [Module 1](#s03-module-1) (S03E01, S03E03); [Module 2](#s03-module-2) (S03E04, S03E05, S03E08); [Module 3](#s03-module-3) (S03E11, S03E13); [Module 4](#s03-module-4) (S03E14, S03E15); [Module 5](#s03-module-5) (S03E18) |
 
 ## How This Season Fits the 15-Season Curriculum
 
 - **Previous:** [Season 2 — Mathematics for AI & Machine Learning](../season-02-mathematics-for-ai/roadmap.md)
 - **Next:** [Season 4 — Advanced Machine Learning Engineering](../season-04-advanced-ml-engineering/roadmap.md)
 - **Draws on:** [Season 1](../season-01-python-for-ai-ml/roadmap.md) (S01E03, S01E08); [Season 2](../season-02-mathematics-for-ai/roadmap.md) (S02E02, S02E04, S02E05, S02E07, S02E11, S02E13, S02E14, S02E17)
-- **Required by:** [Season 4](../season-04-advanced-ml-engineering/roadmap.md) (via S03E02, S03E03, S03E05, S03E06, S03E08, S03E09, S03E10, S03E11, S03E13, S03E14, S03E15, S03E16); [Season 5](../season-05-deep-learning/roadmap.md) (via S03E05, S03E12); [Season 11](../season-11-mlops-engineering/roadmap.md) (via S03E18); [Season 13](../season-13-ai-infrastructure/roadmap.md) (via S03E06, S03E11)
+- **Required by:** [Season 4](../season-04-advanced-ml-engineering/roadmap.md) (via S03E02, S03E03, S03E05, S03E06, S03E08, S03E09, S03E10, S03E11, S03E13, S03E14, S03E15, S03E16); [Season 5](../season-05-deep-learning/roadmap.md) (via S03E05, S03E12); [Season 11](../season-11-mlops-engineering/roadmap.md) (via S03E15, S03E18); [Season 13](../season-13-ai-infrastructure/roadmap.md) (via S03E06, S03E11)

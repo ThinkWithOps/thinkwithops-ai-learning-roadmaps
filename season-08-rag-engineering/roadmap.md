@@ -2,7 +2,7 @@
 
 [← Season 8 overview](README.md) · [All seasons](../README.md)
 
-**4 modules · 19 episodes · 79 topics · 202 subtopics · Level: Intermediate → Advanced**
+**5 modules · 22 episodes · 91 topics · 238 subtopics · Level: Intermediate → Advanced**
 
 ## Table of Contents
 
@@ -14,6 +14,7 @@
 - [Module 2 — Retrieval Engineering](#s08-module-2)
 - [Module 3 — Generation, Context, and Advanced Patterns](#s08-module-3)
 - [Module 4 — Evaluation, Production, and Security](#s08-module-4)
+- [Module 5 — Projects](#s08-module-5)
 - [How the Modules Connect](#how-the-modules-connect)
 - [How This Season Fits the 15-Season Curriculum](#how-this-season-fits-the-15-season-curriculum)
 
@@ -48,6 +49,9 @@ What each episode sets out to teach, in curriculum order:
 | S08E17 | Operate RAG at scale within latency, cost and freshness requirements. |
 | S08E18 | Prevent data leakage and manipulation through the retrieval layer. |
 | S08E19 | Assemble the season's concepts into a full architecture with ownership, evaluation and operations. |
+| S08E20 | Combine keyword and semantic retrieval and prove with measurements that the combination retrieves better than either alone. |
+| S08E21 | Build a question-answering system where every claim in the answer points to retrieved evidence, and unsupported answers are refused. |
+| S08E22 | Combine ingestion, retrieval, grounded answers and evaluation into one maintainable document-intelligence service. |
 
 ## Prerequisites and Expected Knowledge
 
@@ -68,6 +72,7 @@ Episode-level prerequisites are listed with every episode below.
 | 2 | [Retrieval Engineering](#s08-module-2) | S08E05–S08E08 | 4 | 1 Advanced, 3 Intermediate |
 | 3 | [Generation, Context, and Advanced Patterns](#s08-module-3) | S08E09–S08E14 | 6 | 3 Intermediate, 3 Advanced |
 | 4 | [Evaluation, Production, and Security](#s08-module-4) | S08E15–S08E19 | 5 | 1 Intermediate, 4 Advanced |
+| 5 | [Projects](#s08-module-5) | S08E20–S08E22 | 3 | 2 Intermediate, 1 Advanced |
 
 <a id="s08-module-1"></a>
 
@@ -886,6 +891,143 @@ Episode-level prerequisites are listed with every episode below.
 - *Commands / APIs / Code:* reference diagram, runbook outline
 - *Mechanisms & failure scenarios:* No owner for stale content, quality regressions after embedding upgrades, cost growth with corpus size.
 
+<a id="s08-module-5"></a>
+
+## Module 5 — Projects
+
+**3 episodes (S08E20–S08E22) · 12 topics.** This module covers: Hybrid Search for RAG; Answering with Evidence; Putting Document RAG into Production.
+
+| ID | Episode | Depth |
+|---|---|---|
+| S08E20 | Hybrid Search for RAG: A BM25 and Vector Retrieval Project | Intermediate |
+| S08E21 | Answering with Evidence: A Grounded RAG and Citations Project | Intermediate |
+| S08E22 | Putting Document RAG into Production: A Capstone Project | Advanced |
+
+### S08E20 — Hybrid Search for RAG: A BM25 and Vector Retrieval Project
+
+**Depth:** Intermediate  
+**Learning objective:** Combine keyword and semantic retrieval and prove with measurements that the combination retrieves better than either alone.  
+**Prerequisites:** S08E07  
+**Expected outcome:** Deliver a hybrid retriever with a measured comparison against keyword-only and vector-only search.
+
+<details>
+<summary>Topics and subtopics (4 topics)</summary>
+
+**Topic 1 — A Test Set for Retrieval**
+
+- Questions with known relevant passages, including exact codes and paraphrases
+- Recall at K as the main measure
+- Separating retrieval measurement from answer quality
+
+**Topic 2 — Two Retrievers**
+
+- BM25 keyword search and what it does well
+- Dense vector search and what it does well
+- Indexing the same documents for both
+
+**Topic 3 — Fusing the Results**
+
+- Reciprocal rank fusion and weighted combinations
+- Choosing fusion settings from evaluation, not guesses
+- Handling duplicates between the two result lists
+
+**Topic 4 — Comparing and Deciding**
+
+- Per-query wins and losses for each approach
+- Latency and index size cost of hybrid search
+- When keyword or vector search alone is enough
+
+</details>
+
+**Important concepts**
+
+- *Commands / APIs / Code:* `rank_bm25` or Elasticsearch BM25 (illustrative), embedding model, vector store such as Qdrant, reciprocal rank fusion function
+- *Mechanisms & failure scenarios:* Exact identifiers missed by vector search, paraphrases missed by keyword search, fusion weights tuned on the test questions, scores from different systems compared as if on the same scale.
+
+
+### S08E21 — Answering with Evidence: A Grounded RAG and Citations Project
+
+**Depth:** Intermediate  
+**Learning objective:** Build a question-answering system where every claim in the answer points to retrieved evidence, and unsupported answers are refused.  
+**Prerequisites:** S08E09  
+**Expected outcome:** Deliver a RAG assistant with enforced citations, a refusal rule and a measured groundedness check.
+
+<details>
+<summary>Topics and subtopics (4 topics)</summary>
+
+**Topic 1 — Retrieving and Assembling Context**
+
+- Retrieval of passages with source and position metadata
+- Ordering and trimming context to fit the model window
+- Keeping chunk identifiers through the pipeline
+
+**Topic 2 — Generating Grounded Answers**
+
+- Prompt rules that restrict the answer to the context
+- Requiring a citation for each claim
+- Saying 'not found' when the context does not answer
+
+**Topic 3 — Checking Citations**
+
+- Mapping citations back to passages
+- Detecting claims that cite nothing or the wrong passage
+- A small groundedness check on a test set
+
+**Topic 4 — A Simple Conversational Interface**
+
+- Showing answers with expandable sources
+- Handling follow-up questions without losing grounding
+- Logging questions that could not be answered
+
+</details>
+
+**Important concepts**
+
+- *Commands / APIs / Code:* LangChain or LlamaIndex retriever and chain (illustrative), citation-mapping function, a simple chat UI
+- *Mechanisms & failure scenarios:* A citation that points to a passage that does not support the claim, an answer drawn from the model's memory instead of the context, truncated context dropping the key passage, confident answers to unanswerable questions.
+
+
+### S08E22 — Putting Document RAG into Production: A Capstone Project
+
+**Depth:** Advanced  
+**Learning objective:** Combine ingestion, retrieval, grounded answers and evaluation into one maintainable document-intelligence service.  
+**Prerequisites:** S08E09, S08E15, S08E17  
+**Expected outcome:** Deliver a documented RAG service with ingestion, citations, evaluation gates and an operations runbook.
+
+<details>
+<summary>Topics and subtopics (4 topics)</summary>
+
+**Topic 1 — Architecture and Ingestion**
+
+- Documents to chunks to an index with metadata and versions
+- Re-ingestion when documents change or are removed
+- Recording what was indexed and when
+
+**Topic 2 — The Query Service**
+
+- An API that retrieves, assembles context and answers with citations
+- Metadata filters and access rules
+- Timeouts, fallbacks and clear error responses
+
+**Topic 3 — Evaluation and Quality Gates**
+
+- A retrieval and answer test set run on every change
+- Tracking recall, groundedness and latency over time
+- Blocking a release that falls below the agreed thresholds
+
+**Topic 4 — Operating and Handing Off**
+
+- Logging queries and failures for review
+- A short runbook for common problems
+- Documentation another engineer can follow
+
+</details>
+
+**Important concepts**
+
+- *Commands / APIs / Code:* LlamaIndex or LangChain pipeline, Qdrant client, FastAPI service, an evaluation script run in CI (illustrative)
+- *Mechanisms & failure scenarios:* Stale or deleted documents still being cited, a change that improves one query type and breaks another, access rules bypassed through retrieval, evaluation sets that no longer match real questions.
+
 ## How the Modules Connect
 
 Derived from the episode prerequisites: a module depends on another when one of its episodes lists an episode of that module as a prerequisite.
@@ -896,10 +1038,11 @@ Derived from the episode prerequisites: a module depends on another when one of 
 | [Module 2](#s08-module-2) | [Module 1](#s08-module-1) (S08E04) |
 | [Module 3](#s08-module-3) | [Module 1](#s08-module-1) (S08E03); [Module 2](#s08-module-2) (S08E07, S08E08) |
 | [Module 4](#s08-module-4) | [Module 2](#s08-module-2) (S08E06, S08E08); [Module 3](#s08-module-3) (S08E09) |
+| [Module 5](#s08-module-5) | [Module 2](#s08-module-2) (S08E07); [Module 3](#s08-module-3) (S08E09); [Module 4](#s08-module-4) (S08E15, S08E17) |
 
 ## How This Season Fits the 15-Season Curriculum
 
 - **Previous:** [Season 7 — Generative AI Application Engineering](../season-07-generative-ai-engineering/roadmap.md)
 - **Next:** [Season 9 — AI Agents, Tool Calling & MCP](../season-09-ai-agents-and-mcp/roadmap.md)
 - **Draws on:** [Season 1](../season-01-python-for-ai-ml/roadmap.md) (S01E10, S01E11); [Season 2](../season-02-mathematics-for-ai/roadmap.md) (S02E05); [Season 4](../season-04-advanced-ml-engineering/roadmap.md) (S04E11); [Season 5](../season-05-deep-learning/roadmap.md) (S05E13, S05E15, S05E25); [Season 6](../season-06-llms-and-transformers/roadmap.md) (S06E02, S06E07, S06E15); [Season 7](../season-07-generative-ai-engineering/roadmap.md) (S07E03, S07E04, S07E09, S07E13, S07E19)
-- **Required by:** [Season 9](../season-09-ai-agents-and-mcp/roadmap.md) (via S08E06); [Season 10](../season-10-advanced-agentic-ai/roadmap.md) (via S08E11, S08E18); [Season 12](../season-12-llmops-engineering/roadmap.md) (via S08E15); [Season 13](../season-13-ai-infrastructure/roadmap.md) (via S08E19); [Season 14](../season-14-production-ai-systems/roadmap.md) (via S08E19); [Season 15](../season-15-ai-for-devops/roadmap.md) (via S08E04, S08E09, S08E13, S08E19)
+- **Required by:** [Season 9](../season-09-ai-agents-and-mcp/roadmap.md) (via S08E06); [Season 10](../season-10-advanced-agentic-ai/roadmap.md) (via S08E06, S08E11, S08E18); [Season 12](../season-12-llmops-engineering/roadmap.md) (via S08E15); [Season 13](../season-13-ai-infrastructure/roadmap.md) (via S08E19); [Season 14](../season-14-production-ai-systems/roadmap.md) (via S08E19); [Season 15](../season-15-ai-for-devops/roadmap.md) (via S08E04, S08E09, S08E13, S08E19)

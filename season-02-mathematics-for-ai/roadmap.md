@@ -2,7 +2,7 @@
 
 [← Season 2 overview](README.md) · [All seasons](../README.md)
 
-**5 modules · 18 episodes · 68 topics · 184 subtopics · Level: Foundational → Intermediate**
+**6 modules · 19 episodes · 72 topics · 196 subtopics · Level: Foundational → Intermediate**
 
 ## Table of Contents
 
@@ -15,6 +15,7 @@
 - [Module 3 — Probability: Reasoning Under Uncertainty](#s02-module-3)
 - [Module 4 — Statistics: Evidence and Experiments](#s02-module-4)
 - [Module 5 — Information Theory and Numerical Computing](#s02-module-5)
+- [Module 6 — Projects](#s02-module-6)
 - [How the Modules Connect](#how-the-modules-connect)
 - [How This Season Fits the 15-Season Curriculum](#how-this-season-fits-the-15-season-curriculum)
 
@@ -48,10 +49,11 @@ What each episode sets out to teach, in curriculum order:
 | S02E16 | Recognize when data supports a prediction but not a causal claim, and common ways data misleads. |
 | S02E17 | Understand information measures that define the losses used for classification and language models. |
 | S02E18 | Understand how finite-precision arithmetic affects training and inference, motivating mixed precision and quantization. |
+| S02E19 | Run a structured exploratory analysis that uses statistics to find real patterns, test whether they are trustworthy, and decide what a model should and should not be asked to do. |
 
 ## Prerequisites and Expected Knowledge
 
-- **Season 1 — [Python for AI & ML Engineering](../season-01-python-for-ai-ml/roadmap.md)**: S01E06
+- **Season 1 — [Python for AI & ML Engineering](../season-01-python-for-ai-ml/roadmap.md)**: S01E06, S01E07, S01E09
 
 Episode-level prerequisites are listed with every episode below.
 
@@ -64,6 +66,7 @@ Episode-level prerequisites are listed with every episode below.
 | 3 | [Probability: Reasoning Under Uncertainty](#s02-module-3) | S02E10–S02E13 | 4 | 3 Foundational, 1 Intermediate |
 | 4 | [Statistics: Evidence and Experiments](#s02-module-4) | S02E14–S02E16 | 3 | 3 Intermediate |
 | 5 | [Information Theory and Numerical Computing](#s02-module-5) | S02E17–S02E18 | 2 | 2 Intermediate |
+| 6 | [Projects](#s02-module-6) | S02E19 | 1 | 1 Intermediate |
 
 <a id="s02-module-1"></a>
 
@@ -822,6 +825,57 @@ Episode-level prerequisites are listed with every episode below.
 - *Commands / APIs / Code:* `np.finfo`, naive vs stable softmax, `torch.autocast`
 - *Mechanisms & failure scenarios:* NaN losses from overflow, silent precision loss when summing small values, different results across hardware.
 
+<a id="s02-module-6"></a>
+
+## Module 6 — Projects
+
+**1 episodes (S02E19) · 4 topics.** This module covers: Finding Patterns Before Modeling.
+
+| ID | Episode | Depth |
+|---|---|---|
+| S02E19 | Finding Patterns Before Modeling: An Exploratory Data Analysis Project | Intermediate |
+
+### S02E19 — Finding Patterns Before Modeling: An Exploratory Data Analysis Project
+
+**Depth:** Intermediate  
+**Learning objective:** Run a structured exploratory analysis that uses statistics to find real patterns, test whether they are trustworthy, and decide what a model should and should not be asked to do.  
+**Prerequisites:** S01E07, S01E09, S02E16  
+**Expected outcome:** Produce an evidence-based EDA report that separates supported patterns from noise and sets up later modeling.
+
+<details>
+<summary>Topics and subtopics (4 topics)</summary>
+
+**Topic 1 — Framing Questions and Checking the Data**
+
+- Turning a vague request for a model into specific questions the data can answer
+- Checking sample size, collection method and obvious bias before analysis
+- Writing down expectations so surprises can be recognized
+
+**Topic 2 — Distributions, Relationships and Anomalies**
+
+- Describing each variable with the right summary and plot
+- Measuring relationships with correlation while respecting its limits
+- Flagging outliers and impossible values for review instead of deleting them
+
+**Topic 3 — Testing Whether a Pattern Is Real**
+
+- Using confidence intervals and simple hypothesis tests on observed differences
+- Separating correlation, causation and confounding in the findings
+- Avoiding false discoveries from looking at many comparisons
+
+**Topic 4 — Findings That Guide Modeling**
+
+- Summarizing what the data supports and what it does not
+- Listing risks such as leakage, imbalance and missing groups
+- Producing a rerunnable analysis and a short written report
+
+</details>
+
+**Important concepts**
+
+- *Commands / APIs / Code:* `pandas` describe/groupby/corr, NumPy statistics, `scipy.stats` tests (illustrative), Matplotlib plots
+- *Mechanisms & failure scenarios:* A correlation read as a cause, many comparisons producing a fake finding, outliers dropped without checking they were real, a sample that does not represent the full population.
+
 ## How the Modules Connect
 
 Derived from the episode prerequisites: a module depends on another when one of its episodes lists an episode of that module as a prerequisite.
@@ -833,10 +887,11 @@ Derived from the episode prerequisites: a module depends on another when one of 
 | [Module 3](#s02-module-3) | Within-module sequence only |
 | [Module 4](#s02-module-4) | [Module 3](#s02-module-3) (S02E12) |
 | [Module 5](#s02-module-5) | [Module 2](#s02-module-2) (S02E08); [Module 3](#s02-module-3) (S02E13) |
+| [Module 6](#s02-module-6) | [Module 4](#s02-module-4) (S02E16) |
 
 ## How This Season Fits the 15-Season Curriculum
 
 - **Previous:** [Season 1 — Python for AI & ML Engineering](../season-01-python-for-ai-ml/roadmap.md)
 - **Next:** [Season 3 — Machine Learning Foundations](../season-03-machine-learning/roadmap.md)
-- **Draws on:** [Season 1](../season-01-python-for-ai-ml/roadmap.md) (S01E06)
+- **Draws on:** [Season 1](../season-01-python-for-ai-ml/roadmap.md) (S01E06, S01E07, S01E09)
 - **Required by:** [Season 3](../season-03-machine-learning/roadmap.md) (via S02E02, S02E04, S02E05, S02E07, S02E11, S02E13, S02E14, S02E17); [Season 4](../season-04-advanced-ml-engineering/roadmap.md) (via S02E04, S02E13, S02E15, S02E16); [Season 5](../season-05-deep-learning/roadmap.md) (via S02E01, S02E02, S02E03, S02E04, S02E06, S02E07, S02E08, S02E09, S02E11, S02E12, S02E13, S02E17, S02E18); [Season 6](../season-06-llms-and-transformers/roadmap.md) (via S02E03, S02E04, S02E10, S02E14, S02E17, S02E18); [Season 8](../season-08-rag-engineering/roadmap.md) (via S02E05); [Season 11](../season-11-mlops-engineering/roadmap.md) (via S02E14); [Season 12](../season-12-llmops-engineering/roadmap.md) (via S02E14)

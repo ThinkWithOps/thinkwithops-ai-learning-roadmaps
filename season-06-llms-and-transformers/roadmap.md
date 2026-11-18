@@ -2,7 +2,7 @@
 
 [← Season 6 overview](README.md) · [All seasons](../README.md)
 
-**4 modules · 24 episodes · 101 topics · 257 subtopics · Level: Intermediate → Advanced**
+**5 modules · 26 episodes · 109 topics · 281 subtopics · Level: Intermediate → Advanced**
 
 ## Table of Contents
 
@@ -14,6 +14,7 @@
 - [Module 2 — Training and Adapting LLMs](#s06-module-2)
 - [Module 3 — Inference and Efficiency](#s06-module-3)
 - [Module 4 — Model Behavior and Selection](#s06-module-4)
+- [Module 5 — Projects](#s06-module-5)
 - [How the Modules Connect](#how-the-modules-connect)
 - [How This Season Fits the 15-Season Curriculum](#how-this-season-fits-the-15-season-curriculum)
 
@@ -53,6 +54,8 @@ What each episode sets out to teach, in curriculum order:
 | S06E22 | Read benchmark claims critically and design task-specific evaluations. |
 | S06E23 | Select a model deployment option using capability, cost, latency, privacy and operational burden. |
 | S06E24 | Understand how images and audio are turned into tokens a language model can use. |
+| S06E25 | Compare a classical text classifier with a fine-tuned transformer on the same task and decide when the transformer is worth its cost. |
+| S06E26 | Adapt an open language model to a narrow task with parameter-efficient tuning and show whether it beats a documented prompting baseline. |
 
 ## Prerequisites and Expected Knowledge
 
@@ -70,6 +73,7 @@ Episode-level prerequisites are listed with every episode below.
 | 2 | [Training and Adapting LLMs](#s06-module-2) | S06E09–S06E13 | 5 | 3 Intermediate, 2 Advanced |
 | 3 | [Inference and Efficiency](#s06-module-3) | S06E14–S06E19 | 6 | 4 Intermediate, 2 Advanced |
 | 4 | [Model Behavior and Selection](#s06-module-4) | S06E20–S06E24 | 5 | 5 Intermediate |
+| 5 | [Projects](#s06-module-5) | S06E25–S06E26 | 2 | 1 Intermediate, 1 Advanced |
 
 <a id="s06-module-1"></a>
 
@@ -1099,6 +1103,100 @@ Episode-level prerequisites are listed with every episode below.
 - *Commands / APIs / Code:* multimodal API request structure (concept), image token estimate
 - *Mechanisms & failure scenarios:* Resolution downscaling losing detail, misread charts, prompt injection inside images.
 
+<a id="s06-module-5"></a>
+
+## Module 5 — Projects
+
+**2 episodes (S06E25–S06E26) · 8 topics.** This module covers: From TF-IDF to Transformers; Fine-Tuning an Open LLM with LoRA and QLoRA.
+
+| ID | Episode | Depth |
+|---|---|---|
+| S06E25 | From TF-IDF to Transformers: A Text Classification Project | Intermediate |
+| S06E26 | Fine-Tuning an Open LLM with LoRA and QLoRA | Advanced |
+
+### S06E25 — From TF-IDF to Transformers: A Text Classification Project
+
+**Depth:** Intermediate  
+**Learning objective:** Compare a classical text classifier with a fine-tuned transformer on the same task and decide when the transformer is worth its cost.  
+**Prerequisites:** S04E13, S06E02, S06E06, S06E07  
+**Expected outcome:** Deliver a measured comparison of a classical and a transformer classifier with a justified recommendation.
+
+<details>
+<summary>Topics and subtopics (4 topics)</summary>
+
+**Topic 1 — A Classical Baseline**
+
+- TF-IDF features with a linear model on the task
+- Establishing metrics and a fixed split
+- Error analysis to see what the baseline misses
+
+**Topic 2 — Preparing for a Transformer**
+
+- Tokenization, truncation and padding for a pretrained model
+- Choosing a small pretrained model suited to the budget
+- Building batches and a training configuration
+
+**Topic 3 — Fine-Tuning and Evaluation**
+
+- Fine-tuning with a classification head
+- Evaluating with the same metrics and split
+- Reading training curves and avoiding overfitting on small data
+
+**Topic 4 — Comparing and Deciding**
+
+- Accuracy gain versus training time, serving cost and complexity
+- Cases where each model fails
+- A recommendation for this task and data size
+
+</details>
+
+**Important concepts**
+
+- *Commands / APIs / Code:* Hugging Face `AutoTokenizer`, `AutoModelForSequenceClassification`, `Trainer` (illustrative), `sklearn` TfidfVectorizer
+- *Mechanisms & failure scenarios:* Truncation cutting off the decisive text, a transformer overfitting a few hundred examples, unfair comparison using different splits, large cost for a tiny gain.
+
+
+### S06E26 — Fine-Tuning an Open LLM with LoRA and QLoRA
+
+**Depth:** Advanced  
+**Learning objective:** Adapt an open language model to a narrow task with parameter-efficient tuning and show whether it beats a documented prompting baseline.  
+**Prerequisites:** S06E13  
+**Expected outcome:** Deliver a LoRA or QLoRA adapter with a before-and-after evaluation against the prompting baseline.
+
+<details>
+<summary>Topics and subtopics (4 topics)</summary>
+
+**Topic 1 — Defining the Task and the Baseline**
+
+- Choosing a narrow task where prompting plateaus
+- Measuring a prompted baseline on a held-out set
+- Deciding what improvement would justify tuning
+
+**Topic 2 — Preparing Data and the Model**
+
+- Instruction-style training examples and a clean validation split
+- Loading a base model in reduced precision
+- Choosing adapter rank, target modules and learning rate
+
+**Topic 3 — Training with LoRA and QLoRA**
+
+- What is trained and what stays frozen
+- How quantization reduces memory and what it costs
+- Monitoring loss and stopping before overfitting
+
+**Topic 4 — Evaluating and Releasing the Adapter**
+
+- Comparing tuned and baseline outputs on the held-out set
+- Checking for regressions outside the target task
+- Saving, versioning and documenting the adapter
+
+</details>
+
+**Important concepts**
+
+- *Commands / APIs / Code:* Hugging Face `peft` LoraConfig, `transformers`, `bitsandbytes` 4-bit loading (illustrative), training arguments
+- *Mechanisms & failure scenarios:* Training data leaking into evaluation, forgetting general abilities, an adapter that matches the baseline at higher cost, an out-of-memory run from wrong precision settings.
+
 ## How the Modules Connect
 
 Derived from the episode prerequisites: a module depends on another when one of its episodes lists an episode of that module as a prerequisite.
@@ -1109,6 +1207,7 @@ Derived from the episode prerequisites: a module depends on another when one of 
 | [Module 2](#s06-module-2) | [Module 1](#s06-module-1) (S06E02, S06E06) |
 | [Module 3](#s06-module-3) | [Module 1](#s06-module-1) (S06E04, S06E06); [Module 2](#s06-module-2) (S06E10) |
 | [Module 4](#s06-module-4) | [Module 1](#s06-module-1) (S06E07, S06E08); [Module 2](#s06-module-2) (S06E12); [Module 3](#s06-module-3) (S06E16, S06E17) |
+| [Module 5](#s06-module-5) | [Module 1](#s06-module-1) (S06E02, S06E06, S06E07); [Module 2](#s06-module-2) (S06E13) |
 
 ## How This Season Fits the 15-Season Curriculum
 

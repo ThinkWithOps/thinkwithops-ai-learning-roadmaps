@@ -2,7 +2,7 @@
 
 [← Season 11 overview](README.md) · [All seasons](../README.md)
 
-**5 modules · 27 episodes · 104 topics · 275 subtopics · Level: Intermediate → Advanced**
+**6 modules · 31 episodes · 120 topics · 323 subtopics · Level: Intermediate → Advanced**
 
 ## Table of Contents
 
@@ -15,6 +15,7 @@
 - [Module 3 — Training Pipelines and CI/CD/CT](#s11-module-3)
 - [Module 4 — Model Serving](#s11-module-4)
 - [Module 5 — Monitoring, Governance, and Platforms](#s11-module-5)
+- [Module 6 — Projects](#s11-module-6)
 - [How the Modules Connect](#how-the-modules-connect)
 - [How This Season Fits the 15-Season Curriculum](#how-this-season-fits-the-15-season-curriculum)
 
@@ -57,12 +58,16 @@ What each episode sets out to teach, in curriculum order:
 | S11E25 | Decide how an organization provides MLOps capabilities to many teams. |
 | S11E26 | Understand how cloud-managed ML platforms are structured, what they provide for each stage of the ML lifecycle, and how to decide between managed and self-managed infrastructure, using Amazon SageMaker, Google Vertex AI and Azure Machine Learning as examples of common patterns. |
 | S11E27 | Integrate the season into a complete system design and walk through a change from commit to monitored production. |
+| S11E28 | Take an existing trained model and make it fully reproducible by tying every artifact to its code, data, configuration and environment. |
+| S11E29 | Build automated checks that decide whether a new model may be promoted, using technical and business thresholds. |
+| S11E30 | Turn a trained model into a reliable prediction API with validation, health checks and tests. |
+| S11E31 | Build monitoring that notices when a model is still running but becoming wrong because the data has changed. |
 
 ## Prerequisites and Expected Knowledge
 
-- **Season 1 — [Python for AI & ML Engineering](../season-01-python-for-ai-ml/roadmap.md)**: S01E08, S01E10, S01E11, S01E12, S01E13, S01E14, S01E16, S01E17
+- **Season 1 — [Python for AI & ML Engineering](../season-01-python-for-ai-ml/roadmap.md)**: S01E05, S01E08, S01E10, S01E11, S01E12, S01E13, S01E14, S01E16, S01E17
 - **Season 2 — [Mathematics for AI & Machine Learning](../season-02-mathematics-for-ai/roadmap.md)**: S02E14
-- **Season 3 — [Machine Learning Foundations](../season-03-machine-learning/roadmap.md)**: S03E18
+- **Season 3 — [Machine Learning Foundations](../season-03-machine-learning/roadmap.md)**: S03E15, S03E18
 - **Season 4 — [Advanced Machine Learning Engineering](../season-04-advanced-ml-engineering/roadmap.md)**: S04E03, S04E04, S04E15, S04E16, S04E21
 - **Season 5 — [Deep Learning & Neural Networks](../season-05-deep-learning/roadmap.md)**: S05E10
 - **Season 6 — [LLMs & Transformer Architecture](../season-06-llms-and-transformers/roadmap.md)**: S06E17
@@ -78,6 +83,7 @@ Episode-level prerequisites are listed with every episode below.
 | 3 | [Training Pipelines and CI/CD/CT](#s11-module-3) | S11E11–S11E14 | 4 | 3 Advanced, 1 Intermediate |
 | 4 | [Model Serving](#s11-module-4) | S11E15–S11E19 | 5 | 2 Intermediate, 3 Advanced |
 | 5 | [Monitoring, Governance, and Platforms](#s11-module-5) | S11E20–S11E27 | 8 | 2 Intermediate, 6 Advanced |
+| 6 | [Projects](#s11-module-6) | S11E28–S11E31 | 4 | 2 Intermediate, 2 Advanced |
 
 <a id="s11-module-1"></a>
 
@@ -1197,6 +1203,186 @@ Episode-level prerequisites are listed with every episode below.
 - *Commands / APIs / Code:* architecture diagram and trace of a release through the system
 - *Mechanisms & failure scenarios:* Gates configured but not enforced, lineage gaps at integration points, over-engineered pipelines for small teams.
 
+<a id="s11-module-6"></a>
+
+## Module 6 — Projects
+
+**4 episodes (S11E28–S11E31) · 16 topics.** This module covers: Making a Model Reproducible; Gating Model Releases; From Notebook to API; Catching a Silent Failure.
+
+| ID | Episode | Depth |
+|---|---|---|
+| S11E28 | Making a Model Reproducible: A Traceable ML Project | Intermediate |
+| S11E29 | Gating Model Releases: A Quality Gates and Registry Promotion Project | Advanced |
+| S11E30 | From Notebook to API: A Model Serving Project with FastAPI | Intermediate |
+| S11E31 | Catching a Silent Failure: A Model Monitoring and Drift Detection Project | Advanced |
+
+### S11E28 — Making a Model Reproducible: A Traceable ML Project
+
+**Depth:** Intermediate  
+**Learning objective:** Take an existing trained model and make it fully reproducible by tying every artifact to its code, data, configuration and environment.  
+**Prerequisites:** S01E12, S01E13, S11E02, S11E03, S11E05  
+**Expected outcome:** Deliver a project that rebuilds a model from a clean machine and records exactly what produced it.
+
+<details>
+<summary>Topics and subtopics (4 topics)</summary>
+
+**Topic 1 — Auditing What Exists**
+
+- Listing the model file and what is unknown about how it was made
+- Defining what reproducible means for this model
+- Setting a target: retrain and match the stored result
+
+**Topic 2 — Capturing Code, Data and Configuration**
+
+- Version control for code and a pinned environment
+- Data versioning and recording a data hash
+- Configuration in files, not in scattered code
+
+**Topic 3 — Tracking Runs and Artifacts**
+
+- Logging parameters, metrics and artifacts for each run
+- Attaching metadata to the model artifact
+- Commands that rebuild the project from a clean machine
+
+**Topic 4 — Verifying Reproducibility**
+
+- Retraining from scratch and comparing results
+- Explaining acceptable differences such as random seeds
+- A short guide for the next engineer
+
+</details>
+
+**Important concepts**
+
+- *Commands / APIs / Code:* Git, `uv` or Conda environment files, YAML config, `dvc` or data hashes, `mlflow` tracking, a Makefile (illustrative)
+- *Mechanisms & failure scenarios:* A model that cannot be rebuilt because the data changed, an unpinned library giving different results, a seed missing from the config, metadata that is written once and never updated.
+
+
+### S11E29 — Gating Model Releases: A Quality Gates and Registry Promotion Project
+
+**Depth:** Advanced  
+**Learning objective:** Build automated checks that decide whether a new model may be promoted, using technical and business thresholds.  
+**Prerequisites:** S11E04, S11E12, S11E13  
+**Expected outcome:** Deliver an automated promotion pipeline with tested gates, approvals and an audit trail.
+
+<details>
+<summary>Topics and subtopics (4 topics)</summary>
+
+**Topic 1 — Defining the Gates**
+
+- Overall metrics, subgroup metrics and critical-case checks
+- Business thresholds such as latency and cost
+- Comparing the candidate with the current production model
+
+**Topic 2 — Producing Validation Evidence**
+
+- A validation report generated for each candidate
+- Storing the report with the registered model
+- Making the checks deterministic and rerunnable
+
+**Topic 3 — Automated Promotion**
+
+- Registry stages and the rules for moving between them
+- Promoting automatically when all gates pass
+- Requiring human approval where policy says so
+
+**Topic 4 — Testing the Gates**
+
+- Candidates built to fail each gate
+- Rollback to the previous model
+- Audit of every promotion decision
+
+</details>
+
+**Important concepts**
+
+- *Commands / APIs / Code:* MLflow Model Registry stages and tags (illustrative), a validation script, threshold policy file, CI job
+- *Mechanisms & failure scenarios:* A model passing average metrics while failing a critical subgroup, thresholds loosened to pass a release, a gate that checks the wrong version, promotion with no record of why.
+
+
+### S11E30 — From Notebook to API: A Model Serving Project with FastAPI
+
+**Depth:** Intermediate  
+**Learning objective:** Turn a trained model into a reliable prediction API with validation, health checks and tests.  
+**Prerequisites:** S01E05, S01E16, S03E15, S11E15  
+**Expected outcome:** Deliver a tested prediction API whose outputs match the offline model.
+
+<details>
+<summary>Topics and subtopics (4 topics)</summary>
+
+**Topic 1 — Packaging the Model**
+
+- Saving the fitted pipeline and its version
+- Keeping preprocessing together with the model
+- Loading once at startup, not per request
+
+**Topic 2 — The Prediction Endpoint**
+
+- Request and response schemas with Pydantic
+- Input validation and clear error responses
+- Batch and single-record predictions
+
+**Topic 3 — Reliability Basics**
+
+- Health and readiness endpoints
+- Logging each request with model version
+- Timeouts and handling bad input
+
+**Topic 4 — Testing and Running**
+
+- Tests that call the API with valid and invalid input
+- Checking that API predictions match offline predictions
+- Running the service with a production server
+
+</details>
+
+**Important concepts**
+
+- *Commands / APIs / Code:* FastAPI app, Uvicorn, Pydantic models, `joblib` model loading, `pytest` with `TestClient` (illustrative)
+- *Mechanisms & failure scenarios:* Different preprocessing in the API than in training, the model reloaded on every request, a missing field silently filled with zero, an endpoint that stays healthy while the model is broken.
+
+
+### S11E31 — Catching a Silent Failure: A Model Monitoring and Drift Detection Project
+
+**Depth:** Advanced  
+**Learning objective:** Build monitoring that notices when a model is still running but becoming wrong because the data has changed.  
+**Prerequisites:** S11E20, S11E21  
+**Expected outcome:** Deliver monitoring that detects simulated drift and tells the on-call person what to do.
+
+<details>
+<summary>Topics and subtopics (4 topics)</summary>
+
+**Topic 1 — What to Monitor**
+
+- Service health, input data, predictions and, when available, outcomes
+- Reference data and a monitoring window
+- Choosing metrics and thresholds that matter
+
+**Topic 2 — Detecting Drift**
+
+- Comparing feature distributions with drift tests
+- Prediction drift and missing or new values
+- Separating harmless change from harmful change
+
+**Topic 3 — Metrics and Alerts**
+
+- Exporting metrics to a monitoring system and building a dashboard
+- Alert rules that avoid constant false alarms
+- A short response guide for each alert
+
+**Topic 4 — Testing with Simulated Drift**
+
+- Creating a drifted dataset on purpose
+- Checking that the alert fires at the right time
+- Deciding when to retrain, roll back or investigate
+
+</details>
+
+**Important concepts**
+
+- *Commands / APIs / Code:* Evidently drift report (illustrative), Prometheus metrics, Grafana dashboard, a script that simulates drift
+- *Mechanisms & failure scenarios:* Drift tests that fire on every small change, no ground truth for weeks, a metric that hides a shifted subgroup, alerts nobody knows how to act on.
+
 ## How the Modules Connect
 
 Derived from the episode prerequisites: a module depends on another when one of its episodes lists an episode of that module as a prerequisite.
@@ -1208,10 +1394,11 @@ Derived from the episode prerequisites: a module depends on another when one of 
 | [Module 3](#s11-module-3) | [Module 1](#s11-module-1) (S11E04, S11E05); [Module 2](#s11-module-2) (S11E06, S11E07) |
 | [Module 4](#s11-module-4) | [Module 1](#s11-module-1) (S11E05); [Module 2](#s11-module-2) (S11E10); [Module 3](#s11-module-3) (S11E13) |
 | [Module 5](#s11-module-5) | [Module 1](#s11-module-1) (S11E03, S11E04); [Module 2](#s11-module-2) (S11E10); [Module 3](#s11-module-3) (S11E13, S11E14); [Module 4](#s11-module-4) (S11E15, S11E16, S11E19) |
+| [Module 6](#s11-module-6) | [Module 1](#s11-module-1) (S11E02, S11E03, S11E04, S11E05); [Module 3](#s11-module-3) (S11E12, S11E13); [Module 4](#s11-module-4) (S11E15); [Module 5](#s11-module-5) (S11E20, S11E21) |
 
 ## How This Season Fits the 15-Season Curriculum
 
 - **Previous:** [Season 10 — Advanced Agentic AI](../season-10-advanced-agentic-ai/roadmap.md)
 - **Next:** [Season 12 — LLMOps Engineering](../season-12-llmops-engineering/roadmap.md)
-- **Draws on:** [Season 1](../season-01-python-for-ai-ml/roadmap.md) (S01E08, S01E10, S01E11, S01E12, S01E13, S01E14, S01E16, S01E17); [Season 2](../season-02-mathematics-for-ai/roadmap.md) (S02E14); [Season 3](../season-03-machine-learning/roadmap.md) (S03E18); [Season 4](../season-04-advanced-ml-engineering/roadmap.md) (S04E03, S04E04, S04E15, S04E16, S04E21); [Season 5](../season-05-deep-learning/roadmap.md) (S05E10); [Season 6](../season-06-llms-and-transformers/roadmap.md) (S06E17)
+- **Draws on:** [Season 1](../season-01-python-for-ai-ml/roadmap.md) (S01E05, S01E08, S01E10, S01E11, S01E12, S01E13, S01E14, S01E16, S01E17); [Season 2](../season-02-mathematics-for-ai/roadmap.md) (S02E14); [Season 3](../season-03-machine-learning/roadmap.md) (S03E15, S03E18); [Season 4](../season-04-advanced-ml-engineering/roadmap.md) (S04E03, S04E04, S04E15, S04E16, S04E21); [Season 5](../season-05-deep-learning/roadmap.md) (S05E10); [Season 6](../season-06-llms-and-transformers/roadmap.md) (S06E17)
 - **Required by:** [Season 12](../season-12-llmops-engineering/roadmap.md) (via S11E04, S11E11, S11E13, S11E21, S11E27); [Season 13](../season-13-ai-infrastructure/roadmap.md) (via S11E04, S11E05, S11E17, S11E20, S11E25, S11E26); [Season 14](../season-14-production-ai-systems/roadmap.md) (via S11E04, S11E20, S11E23, S11E24, S11E27); [Season 15](../season-15-ai-for-devops/roadmap.md) (via S11E13, S11E17)

@@ -2,7 +2,7 @@
 
 [← Season 10 overview](README.md) · [All seasons](../README.md)
 
-**4 modules · 15 episodes · 58 topics · 154 subtopics · Level: Advanced**
+**5 modules · 19 episodes · 74 topics · 202 subtopics · Level: Advanced**
 
 ## Table of Contents
 
@@ -14,6 +14,7 @@
 - [Module 2 — Reasoning, Memory, and Learning](#s10-module-2)
 - [Module 3 — Reliability and Economics](#s10-module-3)
 - [Module 4 — Agent Systems in the Enterprise](#s10-module-4)
+- [Module 5 — Projects](#s10-module-5)
 - [How the Modules Connect](#how-the-modules-connect)
 - [How This Season Fits the 15-Season Curriculum](#how-this-season-fits-the-15-season-curriculum)
 
@@ -44,14 +45,18 @@ What each episode sets out to teach, in curriculum order:
 | S10E13 | Understand when visual and low-code workflow automation is the right execution model for AI, how such workflows integrate APIs, models, tools and humans, and how to operate them reliably and under governance. |
 | S10E14 | Match the level of autonomy to risk and produce evidence that controls work. |
 | S10E15 | Integrate multi-agent coordination, protocols, memory, durability, evaluation and governance into one architecture. |
+| S10E16 | Build a team of specialized agents that share state and produce one coherent plan from conflicting constraints. |
+| S10E17 | Build a support agent that uses retrieved knowledge and stored customer context, and keeps memory separate from verified facts. |
+| S10E18 | Build a multi-step agent workflow that saves its progress and resumes safely after a failure. |
+| S10E19 | Build a refund workflow where agents prepare decisions and risky cases always reach a human reviewer with the evidence they need. |
 
 ## Prerequisites and Expected Knowledge
 
 - **Season 5 — [Deep Learning & Neural Networks](../season-05-deep-learning/roadmap.md)**: S05E23
 - **Season 6 — [LLMs & Transformer Architecture](../season-06-llms-and-transformers/roadmap.md)**: S06E12, S06E20
 - **Season 7 — [Generative AI Application Engineering](../season-07-generative-ai-engineering/roadmap.md)**: S07E09
-- **Season 8 — [RAG Engineering](../season-08-rag-engineering/roadmap.md)**: S08E11, S08E18
-- **Season 9 — [AI Agents, Tool Calling & MCP](../season-09-ai-agents-and-mcp/roadmap.md)**: S09E05, S09E06, S09E07, S09E08, S09E09, S09E11, S09E13, S09E14, S09E18
+- **Season 8 — [RAG Engineering](../season-08-rag-engineering/roadmap.md)**: S08E06, S08E11, S08E18
+- **Season 9 — [AI Agents, Tool Calling & MCP](../season-09-ai-agents-and-mcp/roadmap.md)**: S09E02, S09E05, S09E06, S09E07, S09E08, S09E09, S09E11, S09E13, S09E14, S09E18
 
 Episode-level prerequisites are listed with every episode below.
 
@@ -63,6 +68,7 @@ Episode-level prerequisites are listed with every episode below.
 | 2 | [Reasoning, Memory, and Learning](#s10-module-2) | S10E05–S10E07 | 3 | 3 Advanced |
 | 3 | [Reliability and Economics](#s10-module-3) | S10E08–S10E10 | 3 | 2 Advanced, 1 Intermediate |
 | 4 | [Agent Systems in the Enterprise](#s10-module-4) | S10E11–S10E15 | 5 | 3 Advanced, 2 Intermediate |
+| 5 | [Projects](#s10-module-5) | S10E16–S10E19 | 4 | 4 Advanced |
 
 <a id="s10-module-1"></a>
 
@@ -698,6 +704,186 @@ Episode-level prerequisites are listed with every episode below.
 - *Commands / APIs / Code:* architecture diagram and readiness checklist
 - *Mechanisms & failure scenarios:* Complexity exceeding the value delivered, cascading agent failures, governance added only after launch.
 
+<a id="s10-module-5"></a>
+
+## Module 5 — Projects
+
+**4 episodes (S10E16–S10E19) · 16 topics.** This module covers: Coordinating Specialist Agents; Support Agent with Knowledge and Memory; Agents That Resume; Reviewed Automation.
+
+| ID | Episode | Depth |
+|---|---|---|
+| S10E16 | Coordinating Specialist Agents: A Multi-Agent Travel Planning Project | Advanced |
+| S10E17 | Support Agent with Knowledge and Memory: A RAG and Long-Term Memory Project | Advanced |
+| S10E18 | Agents That Resume: A Stateful Workflow and Durable Checkpoint Project | Advanced |
+| S10E19 | Reviewed Automation: A Multi-Agent Refund and Fraud Review Project | Advanced |
+
+### S10E16 — Coordinating Specialist Agents: A Multi-Agent Travel Planning Project
+
+**Depth:** Advanced  
+**Learning objective:** Build a team of specialized agents that share state and produce one coherent plan from conflicting constraints.  
+**Prerequisites:** S10E01, S10E02  
+**Expected outcome:** Deliver a multi-agent planner and a measured comparison with a single-agent baseline.
+
+<details>
+<summary>Topics and subtopics (4 topics)</summary>
+
+**Topic 1 — Roles and Shared State**
+
+- Research, budget and itinerary roles with clear responsibilities
+- A shared state object that records decisions and constraints
+- Message contracts between agents
+
+**Topic 2 — Coordination**
+
+- A graph that decides who acts next
+- Handling conflicts such as budget against preferences
+- Stopping rules to avoid endless back-and-forth
+
+**Topic 3 — Tools and Evidence**
+
+- Search tools with sources kept in state
+- Checking that the plan matches the constraints
+- Flagging information that could not be verified
+
+**Topic 4 — Evaluating the System**
+
+- Test requests with known good outcomes
+- Comparing the multi-agent result with a single-agent baseline
+- Cost and latency of the extra coordination
+
+</details>
+
+**Important concepts**
+
+- *Commands / APIs / Code:* LangGraph state graph and nodes (illustrative), search tool wrapper, shared state schema, a simple evaluation script
+- *Mechanisms & failure scenarios:* Agents repeating each other's work, a plan that satisfies one constraint and breaks another, stale search results presented as current, coordination cost larger than the gain.
+
+
+### S10E17 — Support Agent with Knowledge and Memory: A RAG and Long-Term Memory Project
+
+**Depth:** Advanced  
+**Learning objective:** Build a support agent that uses retrieved knowledge and stored customer context, and keeps memory separate from verified facts.  
+**Prerequisites:** S08E06, S09E05, S10E06  
+**Expected outcome:** Deliver a support agent with grounded answers, scoped memory and tests for memory errors.
+
+<details>
+<summary>Topics and subtopics (4 topics)</summary>
+
+**Topic 1 — Knowledge and Memory as Separate Sources**
+
+- Retrieval over support documents
+- Memory of customer preferences and past issues
+- Labeling where each piece of context came from
+
+**Topic 2 — The Agent Loop**
+
+- Deciding when to retrieve, remember or ask
+- Controlled actions such as creating a ticket
+- Conversation state across sessions
+
+**Topic 3 — Memory Quality and Privacy**
+
+- What to store, what to summarize and what to forget
+- Corrections when a remembered fact is wrong
+- Access control and deletion on request
+
+**Topic 4 — Testing and Evaluating**
+
+- Scripted conversations that test recall and refusal
+- Checking that memory does not override documented policy
+- Measuring resolution quality and unsupported claims
+
+</details>
+
+**Important concepts**
+
+- *Commands / APIs / Code:* Vector store for documents, a memory store (illustrative), LangChain agent, FastAPI service, a simple chat interface
+- *Mechanisms & failure scenarios:* A remembered opinion treated as policy, outdated memory contradicting current documents, personal data kept without need, an agent acting on a guess about the customer.
+
+
+### S10E18 — Agents That Resume: A Stateful Workflow and Durable Checkpoint Project
+
+**Depth:** Advanced  
+**Learning objective:** Build a multi-step agent workflow that saves its progress and resumes safely after a failure.  
+**Prerequisites:** S09E02, S09E06, S10E08  
+**Expected outcome:** Deliver a resumable agent workflow with tests showing correct recovery after failures.
+
+<details>
+<summary>Topics and subtopics (4 topics)</summary>
+
+**Topic 1 — Modeling the Workflow as State**
+
+- Nodes, edges and a typed state
+- Which steps change the outside world
+- Where a run can pause, wait or fail
+
+**Topic 2 — Checkpointing**
+
+- Saving state after each step
+- Resuming from the last good checkpoint
+- Storing checkpoints durably and cleaning them up
+
+**Topic 3 — Safe Re-execution**
+
+- Making steps idempotent so repeating them is safe
+- Detecting steps that already happened
+- Human input and approval as a pause point
+
+**Topic 4 — Failure Tests**
+
+- Killing the process between steps and resuming
+- Tool failures and timeouts
+- Checking final results match an uninterrupted run
+
+</details>
+
+**Important concepts**
+
+- *Commands / APIs / Code:* LangGraph checkpointer (illustrative), tool calling, idempotency keys, a failure-injection test script
+- *Mechanisms & failure scenarios:* A step repeated after resume sending a second email, state saved before the side effect is confirmed, checkpoints that grow without limit, a resumed run using stale inputs.
+
+
+### S10E19 — Reviewed Automation: A Multi-Agent Refund and Fraud Review Project
+
+**Depth:** Advanced  
+**Learning objective:** Build a refund workflow where agents prepare decisions and risky cases always reach a human reviewer with the evidence they need.  
+**Prerequisites:** S09E11, S10E01, S10E13, S10E14  
+**Expected outcome:** Deliver a refund workflow with human review of risky cases, an audit trail and measured error rates.
+
+<details>
+<summary>Topics and subtopics (4 topics)</summary>
+
+**Topic 1 — The Workflow and Its Risks**
+
+- Roles for intake, policy checking and fraud signals
+- Which decisions may be automatic and which may not
+- Governance rules written as checks in the flow
+
+**Topic 2 — Preparing Decisions with Evidence**
+
+- Collecting order, policy and history facts
+- A recommendation with reasons and sources
+- Risk scoring from clear signals
+
+**Topic 3 — Human Review**
+
+- A review screen with the case, evidence and options
+- Approval, rejection and escalation paths
+- Recording who decided and why
+
+**Topic 4 — Testing and Governance**
+
+- Test cases for normal, ambiguous and fraudulent refunds
+- Measuring wrong approvals, wrong rejections and review load
+- Audit logs and limits on automatic actions
+
+</details>
+
+**Important concepts**
+
+- *Commands / APIs / Code:* Multi-agent workflow framework (illustrative), policy rules as code, a simple review dashboard, audit log table
+- *Mechanisms & failure scenarios:* An agent talked into approving a fraudulent refund, automatic approval above a safe limit, reviewers overloaded by too many cases, missing evidence in the review screen.
+
 ## How the Modules Connect
 
 Derived from the episode prerequisites: a module depends on another when one of its episodes lists an episode of that module as a prerequisite.
@@ -708,10 +894,11 @@ Derived from the episode prerequisites: a module depends on another when one of 
 | [Module 2](#s10-module-2) | Within-module sequence only |
 | [Module 3](#s10-module-3) | [Module 1](#s10-module-1) (S10E01, S10E02) |
 | [Module 4](#s10-module-4) | [Module 1](#s10-module-1) (S10E04); [Module 3](#s10-module-3) (S10E08, S10E09) |
+| [Module 5](#s10-module-5) | [Module 1](#s10-module-1) (S10E01, S10E02); [Module 2](#s10-module-2) (S10E06); [Module 3](#s10-module-3) (S10E08); [Module 4](#s10-module-4) (S10E13, S10E14) |
 
 ## How This Season Fits the 15-Season Curriculum
 
 - **Previous:** [Season 9 — AI Agents, Tool Calling & MCP](../season-09-ai-agents-and-mcp/roadmap.md)
 - **Next:** [Season 11 — MLOps Engineering](../season-11-mlops-engineering/roadmap.md)
-- **Draws on:** [Season 5](../season-05-deep-learning/roadmap.md) (S05E23); [Season 6](../season-06-llms-and-transformers/roadmap.md) (S06E12, S06E20); [Season 7](../season-07-generative-ai-engineering/roadmap.md) (S07E09); [Season 8](../season-08-rag-engineering/roadmap.md) (S08E11, S08E18); [Season 9](../season-09-ai-agents-and-mcp/roadmap.md) (S09E05, S09E06, S09E07, S09E08, S09E09, S09E11, S09E13, S09E14, S09E18)
+- **Draws on:** [Season 5](../season-05-deep-learning/roadmap.md) (S05E23); [Season 6](../season-06-llms-and-transformers/roadmap.md) (S06E12, S06E20); [Season 7](../season-07-generative-ai-engineering/roadmap.md) (S07E09); [Season 8](../season-08-rag-engineering/roadmap.md) (S08E06, S08E11, S08E18); [Season 9](../season-09-ai-agents-and-mcp/roadmap.md) (S09E02, S09E05, S09E06, S09E07, S09E08, S09E09, S09E11, S09E13, S09E14, S09E18)
 - **Required by:** [Season 13](../season-13-ai-infrastructure/roadmap.md) (via S10E12); [Season 14](../season-14-production-ai-systems/roadmap.md) (via S10E04, S10E12, S10E15); [Season 15](../season-15-ai-for-devops/roadmap.md) (via S10E01, S10E02, S10E04, S10E08, S10E13, S10E14)

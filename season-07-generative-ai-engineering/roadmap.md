@@ -2,7 +2,7 @@
 
 [← Season 7 overview](README.md) · [All seasons](../README.md)
 
-**5 modules · 21 episodes · 93 topics · 233 subtopics · Level: Intermediate**
+**6 modules · 25 episodes · 109 topics · 281 subtopics · Level: Intermediate**
 
 ## Table of Contents
 
@@ -15,6 +15,7 @@
 - [Module 3 — Multimodal, Customization, and Model Choice](#s07-module-3)
 - [Module 4 — Generative Media Engineering](#s07-module-4)
 - [Module 5 — Quality, Safety, and Productization](#s07-module-5)
+- [Module 6 — Projects](#s07-module-6)
 - [How the Modules Connect](#how-the-modules-connect)
 - [How This Season Fits the 15-Season Curriculum](#how-this-season-fits-the-15-season-curriculum)
 
@@ -51,6 +52,10 @@ What each episode sets out to teach, in curriculum order:
 | S07E19 | Build a small but trustworthy evaluation loop for an LLM feature before scaling it with Season 12. |
 | S07E20 | Apply layered safety controls around a model and understand their cost and limits. |
 | S07E21 | Combine the season's components into one coherent, production-ready design. |
+| S07E22 | Build a layer that makes a language model return valid, typed data and fails safely when it does not. |
+| S07E23 | Build a chat service that streams model output as it is generated and still handles errors, cancellation and state correctly. |
+| S07E24 | Build a small application that sends a bookshelf photo to a vision-language model and returns structured, checkable results. |
+| S07E25 | Add feedback and failure capture to an AI application so problems can be reproduced and studied without collecting unnecessary private data. |
 
 ## Prerequisites and Expected Knowledge
 
@@ -69,6 +74,7 @@ Episode-level prerequisites are listed with every episode below.
 | 3 | [Multimodal, Customization, and Model Choice](#s07-module-3) | S07E11–S07E16 | 6 | 4 Intermediate, 2 Advanced |
 | 4 | [Generative Media Engineering](#s07-module-4) | S07E17–S07E18 | 2 | 1 Intermediate, 1 Advanced |
 | 5 | [Quality, Safety, and Productization](#s07-module-5) | S07E19–S07E21 | 3 | 3 Intermediate |
+| 6 | [Projects](#s07-module-6) | S07E22–S07E25 | 4 | 4 Intermediate |
 
 <a id="s07-module-1"></a>
 
@@ -1005,6 +1011,186 @@ Episode-level prerequisites are listed with every episode below.
 - *Commands / APIs / Code:* reference architecture diagram, readiness checklist
 - *Mechanisms & failure scenarios:* No rollback plan for a bad prompt change, missing feedback capture, unmonitored cost growth.
 
+<a id="s07-module-6"></a>
+
+## Module 6 — Projects
+
+**4 episodes (S07E22–S07E25) · 16 topics.** This module covers: Reliable Structured Outputs; Streaming AI Responses; Recognizing Books from Photos; Learning from Failures.
+
+| ID | Episode | Depth |
+|---|---|---|
+| S07E22 | Reliable Structured Outputs: A Pydantic and JSON Schema Project | Intermediate |
+| S07E23 | Streaming AI Responses: A Server-Sent Events Chat Project | Intermediate |
+| S07E24 | Recognizing Books from Photos: A Multimodal Vision-Language Project | Intermediate |
+| S07E25 | Learning from Failures: A User Feedback and Failure Capture Project | Intermediate |
+
+### S07E22 — Reliable Structured Outputs: A Pydantic and JSON Schema Project
+
+**Depth:** Intermediate  
+**Learning objective:** Build a layer that makes a language model return valid, typed data and fails safely when it does not.  
+**Prerequisites:** S07E03  
+**Expected outcome:** Deliver a validated structured-output layer with measured reliability and safe failure behavior.
+
+<details>
+<summary>Topics and subtopics (4 topics)</summary>
+
+**Topic 1 — Defining the Output Contract**
+
+- Describing the required data as a Pydantic model and JSON Schema
+- Choosing field types, ranges and required fields
+- Why prose output breaks downstream code
+
+**Topic 2 — Getting Structured Output from the Model**
+
+- Schema-guided and constrained generation options
+- Prompting for structure and its limits
+- Parsing and validating every response
+
+**Topic 3 — Repair and Failure Handling**
+
+- Retrying with validation errors as feedback
+- Bounded repair attempts and a clear failure result
+- Logging invalid outputs for later analysis
+
+**Topic 4 — Testing the Contract**
+
+- A test set that includes hard and adversarial inputs
+- Measuring the valid-output rate and repair rate
+- Versioning the schema as requirements change
+
+</details>
+
+**Important concepts**
+
+- *Commands / APIs / Code:* Pydantic `BaseModel`/`model_validate_json`, JSON Schema, provider structured-output options (illustrative), `pytest`
+- *Mechanisms & failure scenarios:* Plausible text that passes a loose check but has wrong values, endless repair loops, a schema change breaking old consumers, a model refusing and returning nothing.
+
+
+### S07E23 — Streaming AI Responses: A Server-Sent Events Chat Project
+
+**Depth:** Intermediate  
+**Learning objective:** Build a chat service that streams model output as it is generated and still handles errors, cancellation and state correctly.  
+**Prerequisites:** S07E01, S07E06, S07E07  
+**Expected outcome:** Deliver a streaming chat service with error handling, cancellation and measured latency.
+
+<details>
+<summary>Topics and subtopics (4 topics)</summary>
+
+**Topic 1 — Why and How to Stream**
+
+- Time to first token versus total time
+- Server-sent events compared with other streaming options
+- Reading a provider's streaming response
+
+**Topic 2 — An Async Streaming Backend**
+
+- An async endpoint that forwards chunks as they arrive
+- Keeping conversation state across turns
+- Closing connections cleanly when a client leaves
+
+**Topic 3 — Errors and Cancellation**
+
+- Errors that happen halfway through a stream
+- Cancelling generation to stop cost
+- Timeouts and retry rules that avoid duplicate output
+
+**Topic 4 — A Minimal Client and Measurements**
+
+- Rendering streamed text in a simple interface
+- Measuring first-token latency and total latency
+- Testing with slow and failing connections
+
+</details>
+
+**Important concepts**
+
+- *Commands / APIs / Code:* FastAPI `StreamingResponse`/SSE, `async`/`await`, provider streaming API (illustrative), `httpx`
+- *Mechanisms & failure scenarios:* A stream that dies midway leaving partial text as if complete, cancelled requests still billed, state lost between turns, a proxy buffering the stream so nothing appears until the end.
+
+
+### S07E24 — Recognizing Books from Photos: A Multimodal Vision-Language Project
+
+**Depth:** Intermediate  
+**Learning objective:** Build a small application that sends a bookshelf photo to a vision-language model and returns structured, checkable results.  
+**Prerequisites:** S07E03, S07E11, S07E16  
+**Expected outcome:** Deliver a working shelf-recognition MVP with a measured accuracy and a list of known failure cases.
+
+<details>
+<summary>Topics and subtopics (4 topics)</summary>
+
+**Topic 1 — Preparing Images**
+
+- Resizing, orientation and quality checks before sending an image
+- What image size does to cost and accuracy
+- Privacy of photos that may contain people or places
+
+**Topic 2 — Calling a Vision-Language Model**
+
+- Sending an image with a precise prompt
+- Requesting a structured result with titles and confidence
+- Choosing a model through a provider API
+
+**Topic 3 — Checking the Result**
+
+- Validating output against a schema
+- Cross-checking titles against a reference source
+- Measuring accuracy on a small labeled set of shelf photos
+
+**Topic 4 — Failure Cases and Cost**
+
+- Blurred, angled and crowded shelves
+- Hallucinated titles and how to detect them
+- Cost and latency per photo
+
+</details>
+
+**Important concepts**
+
+- *Commands / APIs / Code:* Provider vision API with image input (illustrative), `Pillow` preprocessing, `pydantic` schema validation
+- *Mechanisms & failure scenarios:* A model inventing a plausible title that is not on the shelf, rotated photos misread, large images raising cost without raising accuracy, photos with faces stored without need.
+
+
+### S07E25 — Learning from Failures: A User Feedback and Failure Capture Project
+
+**Depth:** Intermediate  
+**Learning objective:** Add feedback and failure capture to an AI application so problems can be reproduced and studied without collecting unnecessary private data.  
+**Prerequisites:** S07E08, S07E19, S07E21  
+**Expected outcome:** Deliver feedback capture and a replay dataset that lets the team reproduce and measure fixes.
+
+<details>
+<summary>Topics and subtopics (4 topics)</summary>
+
+**Topic 1 — Designing What to Capture**
+
+- Which fields are needed to reproduce a failure
+- Data minimization and consent
+- A failure category list that people actually use
+
+**Topic 2 — Collecting Feedback**
+
+- A simple feedback control tied to a specific response
+- Storing feedback with request, version and context identifiers
+- Structured logs that avoid raw sensitive content
+
+**Topic 3 — Turning Failures into Datasets**
+
+- Selecting and redacting cases for a replay set
+- Labeling categories and reviewing them
+- Feeding the replay set into evaluation
+
+**Topic 4 — Closing the Loop**
+
+- Counting failures by category and trend
+- Deciding which fixes to make first
+- Checking that a fix removes the failure in the replay set
+
+</details>
+
+**Important concepts**
+
+- *Commands / APIs / Code:* PostgreSQL schema for feedback (illustrative), structured JSON logs, redaction step, a replay-set export script
+- *Mechanisms & failure scenarios:* Feedback attached to the wrong response, raw personal data stored in logs, replay sets that include private text, a fix that helps one case and breaks another.
+
 ## How the Modules Connect
 
 Derived from the episode prerequisites: a module depends on another when one of its episodes lists an episode of that module as a prerequisite.
@@ -1016,10 +1202,11 @@ Derived from the episode prerequisites: a module depends on another when one of 
 | [Module 3](#s07-module-3) | [Module 1](#s07-module-1) (S07E01, S07E02, S07E03); [Module 2](#s07-module-2) (S07E07, S07E08, S07E09) |
 | [Module 4](#s07-module-4) | [Module 2](#s07-module-2) (S07E06, S07E09) |
 | [Module 5](#s07-module-5) | [Module 1](#s07-module-1) (S07E02, S07E03, S07E04); [Module 2](#s07-module-2) (S07E09) |
+| [Module 6](#s07-module-6) | [Module 1](#s07-module-1) (S07E01, S07E03); [Module 2](#s07-module-2) (S07E06, S07E07, S07E08); [Module 3](#s07-module-3) (S07E11, S07E16); [Module 5](#s07-module-5) (S07E19, S07E21) |
 
 ## How This Season Fits the 15-Season Curriculum
 
 - **Previous:** [Season 6 — LLMs & Transformer Architecture](../season-06-llms-and-transformers/roadmap.md)
 - **Next:** [Season 8 — RAG Engineering](../season-08-rag-engineering/roadmap.md)
 - **Draws on:** [Season 1](../season-01-python-for-ai-ml/roadmap.md) (S01E05, S01E15, S01E16); [Season 5](../season-05-deep-learning/roadmap.md) (S05E14, S05E17, S05E21); [Season 6](../season-06-llms-and-transformers/roadmap.md) (S06E02, S06E13, S06E15, S06E16, S06E17, S06E20, S06E22, S06E23, S06E24)
-- **Required by:** [Season 8](../season-08-rag-engineering/roadmap.md) (via S07E03, S07E04, S07E09, S07E13, S07E19); [Season 9](../season-09-ai-agents-and-mcp/roadmap.md) (via S07E03, S07E04, S07E05, S07E10, S07E19); [Season 10](../season-10-advanced-agentic-ai/roadmap.md) (via S07E09); [Season 12](../season-12-llmops-engineering/roadmap.md) (via S07E02, S07E08, S07E09, S07E14, S07E19, S07E20, S07E21); [Season 13](../season-13-ai-infrastructure/roadmap.md) (via S07E06); [Season 14](../season-14-production-ai-systems/roadmap.md) (via S07E04, S07E08); [Season 15](../season-15-ai-for-devops/roadmap.md) (via S07E03, S07E19)
+- **Required by:** [Season 8](../season-08-rag-engineering/roadmap.md) (via S07E03, S07E04, S07E09, S07E13, S07E19); [Season 9](../season-09-ai-agents-and-mcp/roadmap.md) (via S07E03, S07E04, S07E05, S07E10, S07E19); [Season 10](../season-10-advanced-agentic-ai/roadmap.md) (via S07E09); [Season 12](../season-12-llmops-engineering/roadmap.md) (via S07E02, S07E08, S07E09, S07E14, S07E19, S07E20, S07E21); [Season 13](../season-13-ai-infrastructure/roadmap.md) (via S07E06); [Season 14](../season-14-production-ai-systems/roadmap.md) (via S07E04, S07E07, S07E08); [Season 15](../season-15-ai-for-devops/roadmap.md) (via S07E03, S07E19)

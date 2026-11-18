@@ -2,7 +2,7 @@
 
 [← Season 9 overview](README.md) · [All seasons](../README.md)
 
-**4 modules · 18 episodes · 78 topics · 199 subtopics · Level: Intermediate → Advanced**
+**5 modules · 21 episodes · 90 topics · 235 subtopics · Level: Intermediate → Advanced**
 
 ## Table of Contents
 
@@ -14,6 +14,7 @@
 - [Module 2 — Agent Loops, State, and Orchestration](#s09-module-2)
 - [Module 3 — Model Context Protocol (MCP)](#s09-module-3)
 - [Module 4 — Safety, Evaluation, and Production](#s09-module-4)
+- [Module 5 — Projects](#s09-module-5)
 - [How the Modules Connect](#how-the-modules-connect)
 - [How This Season Fits the 15-Season Curriculum](#how-this-season-fits-the-15-season-curriculum)
 
@@ -47,6 +48,9 @@ What each episode sets out to teach, in curriculum order:
 | S09E16 | Understand how coding agents are used inside a software-delivery process: how work is decomposed, verified, reviewed and measured, and where human judgment stays essential. |
 | S09E17 | Understand how coding agents are customized and connected to the engineering environment, and how to do so safely and maintainably. |
 | S09E18 | Combine tools, memory, safety, evaluation and observability into a production-ready agent design. |
+| S09E19 | Build a ReAct-style agent that reads and changes tasks in an external system, with limits and human approval on changes. |
+| S09E20 | Build an MCP server that offers a small set of useful tools and resources to AI clients without exposing the whole system. |
+| S09E21 | Build an agent whose every tool call is validated, bounded and logged, and show that it fails safely. |
 
 ## Prerequisites and Expected Knowledge
 
@@ -65,6 +69,7 @@ Episode-level prerequisites are listed with every episode below.
 | 2 | [Agent Loops, State, and Orchestration](#s09-module-2) | S09E04–S09E07 | 4 | 3 Intermediate, 1 Advanced |
 | 3 | [Model Context Protocol (MCP)](#s09-module-3) | S09E08–S09E10 | 3 | 1 Intermediate, 2 Advanced |
 | 4 | [Safety, Evaluation, and Production](#s09-module-4) | S09E11–S09E18 | 8 | 5 Advanced, 3 Intermediate |
+| 5 | [Projects](#s09-module-5) | S09E19–S09E21 | 3 | 3 Intermediate |
 
 <a id="s09-module-1"></a>
 
@@ -859,6 +864,143 @@ Episode-level prerequisites are listed with every episode below.
 - *Commands / APIs / Code:* reference architecture and launch checklist
 - *Mechanisms & failure scenarios:* Over-broad autonomy at launch, no kill switch, quality unmeasured after release.
 
+<a id="s09-module-5"></a>
+
+## Module 5 — Projects
+
+**3 episodes (S09E19–S09E21) · 12 topics.** This module covers: Planning with Real Tools; Exposing Capabilities Safely; Safe Tool Calling.
+
+| ID | Episode | Depth |
+|---|---|---|
+| S09E19 | Planning with Real Tools: A ReAct Agent Project | Intermediate |
+| S09E20 | Exposing Capabilities Safely: A Production MCP Server Project | Intermediate |
+| S09E21 | Safe Tool Calling: A Typed Contracts and Bounded Execution Project | Intermediate |
+
+### S09E19 — Planning with Real Tools: A ReAct Agent Project
+
+**Depth:** Intermediate  
+**Learning objective:** Build a ReAct-style agent that reads and changes tasks in an external system, with limits and human approval on changes.  
+**Prerequisites:** S09E02, S09E03, S09E04  
+**Expected outcome:** Deliver a ReAct agent that plans with real tools under approval, with tests that show how it can fail.
+
+<details>
+<summary>Topics and subtopics (4 topics)</summary>
+
+**Topic 1 — Designing the Tools**
+
+- Tool schemas for reading, creating and updating tasks
+- Making tool descriptions clear to the model
+- Separating read-only from changing actions
+
+**Topic 2 — The Reason-and-Act Loop**
+
+- Thought, action, observation and stopping conditions
+- A step budget and a loop guard
+- Keeping a short trace of each run
+
+**Topic 3 — Approval and Safety**
+
+- Asking for approval before any change
+- Validating arguments before calling the external API
+- Handling API errors and partial failures
+
+**Topic 4 — Testing the Agent**
+
+- Scripted scenarios with a fake task service
+- Checking for wrong tool choices and unwanted changes
+- Measuring success on a small set of tasks
+
+</details>
+
+**Important concepts**
+
+- *Commands / APIs / Code:* Function-calling API (illustrative), an external task API client, Pydantic argument models, approval prompt, a mock service for tests
+- *Mechanisms & failure scenarios:* An agent updating the wrong item, a loop that never stops, tool descriptions the model misreads, a change executed without approval, credentials exposed in traces.
+
+
+### S09E20 — Exposing Capabilities Safely: A Production MCP Server Project
+
+**Depth:** Intermediate  
+**Learning objective:** Build an MCP server that offers a small set of useful tools and resources to AI clients without exposing the whole system.  
+**Prerequisites:** S09E08, S09E09, S09E10  
+**Expected outcome:** Deliver a tested, scoped and documented MCP server with authentication and an audit log.
+
+<details>
+<summary>Topics and subtopics (4 topics)</summary>
+
+**Topic 1 — Choosing What to Expose**
+
+- Selecting a few tools and resources with a clear purpose
+- Least privilege for each tool
+- Naming and describing tools for clients
+
+**Topic 2 — Implementing the Server**
+
+- Tool and resource handlers with validated inputs
+- Returning clear errors and results
+- Running locally over the standard transport
+
+**Topic 3 — Authentication and Hardening**
+
+- Authenticating clients and scoping access
+- Limiting what a tool can read, write or run
+- Logging calls for audit
+
+**Topic 4 — Testing with a Client**
+
+- Connecting a local MCP client and exercising each tool
+- Testing invalid, oversized and malicious inputs
+- Documenting the server for other users
+
+</details>
+
+**Important concepts**
+
+- *Commands / APIs / Code:* MCP SDK server definition for tools and resources (illustrative), input validation, auth token check, an MCP test client
+- *Mechanisms & failure scenarios:* A tool that can read files outside its intended folder, tool descriptions that invite misuse, secrets returned in tool output, untrusted resource content treated as instructions.
+
+
+### S09E21 — Safe Tool Calling: A Typed Contracts and Bounded Execution Project
+
+**Depth:** Intermediate  
+**Learning objective:** Build an agent whose every tool call is validated, bounded and logged, and show that it fails safely.  
+**Prerequisites:** S09E02, S09E03, S09E11  
+**Expected outcome:** Deliver an agent with validated, bounded tool use and tests that demonstrate safe failure.
+
+<details>
+<summary>Topics and subtopics (4 topics)</summary>
+
+**Topic 1 — Typed Tool Contracts**
+
+- Defining tools with typed arguments and results
+- A registry that lists tools and their risk level
+- Rejecting malformed calls before execution
+
+**Topic 2 — Bounded Execution**
+
+- Maximum steps, time and cost for a run
+- Sandboxing tools that run code or touch files
+- Permissions per tool and per user
+
+**Topic 3 — Handling Failures**
+
+- Tool errors returned to the model in a useful form
+- Retry rules and stopping on repeated failure
+- Escalating to a person when a limit is reached
+
+**Topic 4 — Testing Safety**
+
+- Cases with bad arguments, loops and prompt injection through tool output
+- Checking that limits actually stop the run
+- Recording each call for review
+
+</details>
+
+**Important concepts**
+
+- *Commands / APIs / Code:* Pydantic argument models, function-calling API (illustrative), a tool registry, sandboxed subprocess or restricted function runner
+- *Mechanisms & failure scenarios:* An argument that passes the type check but is dangerous, an unbounded loop, a sandbox that can reach the network, tool output instructing the agent to do something else.
+
 ## How the Modules Connect
 
 Derived from the episode prerequisites: a module depends on another when one of its episodes lists an episode of that module as a prerequisite.
@@ -869,10 +1011,11 @@ Derived from the episode prerequisites: a module depends on another when one of 
 | [Module 2](#s09-module-2) | [Module 1](#s09-module-1) (S09E02) |
 | [Module 3](#s09-module-3) | [Module 1](#s09-module-1) (S09E02, S09E03) |
 | [Module 4](#s09-module-4) | [Module 1](#s09-module-1) (S09E03); [Module 2](#s09-module-2) (S09E04, S09E05, S09E06); [Module 3](#s09-module-3) (S09E10) |
+| [Module 5](#s09-module-5) | [Module 1](#s09-module-1) (S09E02, S09E03); [Module 2](#s09-module-2) (S09E04); [Module 3](#s09-module-3) (S09E08, S09E09, S09E10); [Module 4](#s09-module-4) (S09E11) |
 
 ## How This Season Fits the 15-Season Curriculum
 
 - **Previous:** [Season 8 — RAG Engineering](../season-08-rag-engineering/roadmap.md)
 - **Next:** [Season 10 — Advanced Agentic AI](../season-10-advanced-agentic-ai/roadmap.md)
 - **Draws on:** [Season 1](../season-01-python-for-ai-ml/roadmap.md) (S01E13, S01E14); [Season 6](../season-06-llms-and-transformers/roadmap.md) (S06E20); [Season 7](../season-07-generative-ai-engineering/roadmap.md) (S07E03, S07E04, S07E05, S07E10, S07E19); [Season 8](../season-08-rag-engineering/roadmap.md) (S08E06)
-- **Required by:** [Season 10](../season-10-advanced-agentic-ai/roadmap.md) (via S09E05, S09E06, S09E07, S09E08, S09E09, S09E11, S09E13, S09E14, S09E18); [Season 12](../season-12-llmops-engineering/roadmap.md) (via S09E12, S09E13, S09E14); [Season 14](../season-14-production-ai-systems/roadmap.md) (via S09E12, S09E18); [Season 15](../season-15-ai-for-devops/roadmap.md) (via S09E03, S09E04, S09E06, S09E10, S09E11, S09E12, S09E16, S09E17, S09E18)
+- **Required by:** [Season 10](../season-10-advanced-agentic-ai/roadmap.md) (via S09E02, S09E05, S09E06, S09E07, S09E08, S09E09, S09E11, S09E13, S09E14, S09E18); [Season 12](../season-12-llmops-engineering/roadmap.md) (via S09E12, S09E13, S09E14); [Season 14](../season-14-production-ai-systems/roadmap.md) (via S09E12, S09E18); [Season 15](../season-15-ai-for-devops/roadmap.md) (via S09E03, S09E04, S09E06, S09E10, S09E11, S09E12, S09E16, S09E17, S09E18)

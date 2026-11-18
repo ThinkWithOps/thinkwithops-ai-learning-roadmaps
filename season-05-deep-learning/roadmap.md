@@ -2,7 +2,7 @@
 
 [← Season 5 overview](README.md) · [All seasons](../README.md)
 
-**9 modules · 28 episodes · 118 topics · 293 subtopics · Level: Intermediate → Advanced**
+**11 modules · 36 episodes · 150 topics · 389 subtopics · Level: Intermediate → Advanced**
 
 ## Table of Contents
 
@@ -19,6 +19,8 @@
 - [Module 7 — Generative Models](#s05-module-7)
 - [Module 8 — Reinforcement Learning](#s05-module-8)
 - [Module 9 — Representation Learning and Training at Scale](#s05-module-9)
+- [Module 10 — Classical Computer Vision](#s05-module-10)
+- [Module 11 — Projects](#s05-module-11)
 - [How the Modules Connect](#how-the-modules-connect)
 - [How This Season Fits the 15-Season Curriculum](#how-this-season-fits-the-15-season-curriculum)
 
@@ -62,13 +64,21 @@ What each episode sets out to teach, in curriculum order:
 | S05E26 | Understand where GPU memory and time go during training and the first scaling techniques. |
 | S05E27 | Keep accelerators busy and training data correct. |
 | S05E28 | Run a deep-learning project with the same discipline as classical ML, adapted to expensive experiments. |
+| S05E29 | Understand how images are processed with explicit, hand-designed operations, and when a classical pipeline is the right tool before (or instead of) a neural network. |
+| S05E30 | Diagnose a neural network that memorizes its training data and stabilize it with controlled changes to optimizers and regularization. |
+| S05E31 | Build and train a convolutional network that classifies images, and show with evidence that it learns spatial patterns. |
+| S05E32 | Forecast future demand with a recurrent network and prove it beats simple baselines before trusting it. |
+| S05E33 | Run an object detector on image and video input and measure whether it is fast and accurate enough for real-time use. |
+| S05E34 | Train a small generative adversarial network and learn to recognize when the generator and discriminator are in balance. |
+| S05E35 | Build an efficient image-classification pipeline that reuses a pretrained network and handles a real, messy, unlabeled-to-labeled dataset. |
+| S05E36 | Build a reproducible image-processing pipeline from pixels to measurements and decide where a classical method is the right tool. |
 
 ## Prerequisites and Expected Knowledge
 
-- **Season 1 — [Python for AI & ML Engineering](../season-01-python-for-ai-ml/roadmap.md)**: S01E03, S01E11
+- **Season 1 — [Python for AI & ML Engineering](../season-01-python-for-ai-ml/roadmap.md)**: S01E03, S01E06, S01E11
 - **Season 2 — [Mathematics for AI & Machine Learning](../season-02-mathematics-for-ai/roadmap.md)**: S02E01, S02E02, S02E03, S02E04, S02E06, S02E07, S02E08, S02E09, S02E11, S02E12, S02E13, S02E17, S02E18
 - **Season 3 — [Machine Learning Foundations](../season-03-machine-learning/roadmap.md)**: S03E05, S03E12
-- **Season 4 — [Advanced Machine Learning Engineering](../season-04-advanced-ml-engineering/roadmap.md)**: S04E16
+- **Season 4 — [Advanced Machine Learning Engineering](../season-04-advanced-ml-engineering/roadmap.md)**: S04E09, S04E16
 
 Episode-level prerequisites are listed with every episode below.
 
@@ -85,6 +95,8 @@ Episode-level prerequisites are listed with every episode below.
 | 7 | [Generative Models](#s05-module-7) | S05E18–S05E21 | 4 | 3 Advanced, 1 Intermediate |
 | 8 | [Reinforcement Learning](#s05-module-8) | S05E22–S05E24 | 3 | 1 Intermediate, 2 Advanced |
 | 9 | [Representation Learning and Training at Scale](#s05-module-9) | S05E25–S05E28 | 4 | 2 Advanced, 2 Intermediate |
+| 10 | [Classical Computer Vision](#s05-module-10) | S05E29 | 1 | 1 Intermediate |
+| 11 | [Projects](#s05-module-11) | S05E30–S05E36 | 7 | 7 Intermediate |
 
 <a id="s05-module-1"></a>
 
@@ -1318,6 +1330,366 @@ Episode-level prerequisites are listed with every episode below.
 - *Commands / APIs / Code:* config-driven training script, checkpoint metadata, seed utilities
 - *Mechanisms & failure scenarios:* Irreproducible results from nondeterministic ops, one lucky seed reported as truth, evaluation set overlap with pretraining data.
 
+<a id="s05-module-10"></a>
+
+## Module 10 — Classical Computer Vision
+
+**1 episodes (S05E29) · 4 topics.** This module covers: Classical Image Processing.
+
+| ID | Episode | Depth |
+|---|---|---|
+| S05E29 | Classical Image Processing: Pixels, Filters, Thresholding, Contours, and OpenCV Pipelines | Intermediate |
+
+### S05E29 — Classical Image Processing: Pixels, Filters, Thresholding, Contours, and OpenCV Pipelines
+
+**Depth:** Intermediate  
+**Learning objective:** Understand how images are processed with explicit, hand-designed operations, and when a classical pipeline is the right tool before (or instead of) a neural network.  
+**Prerequisites:** S01E06, S05E09  
+**Expected outcome:** Build and reason about a classical image-processing pipeline, and decide when it is preferable to a learned model.
+
+<details>
+<summary>Topics and subtopics (4 topics)</summary>
+
+**Topic 1 — Images as Arrays**
+
+- Pixels, channels, color spaces (RGB, BGR, grayscale, HSV) and data types
+- Resizing, cropping, interpolation and aspect-ratio effects
+- Why color-channel order mistakes silently corrupt results
+
+**Topic 2 — Filtering and Enhancement**
+
+- Convolution with fixed kernels: blur, sharpen and noise reduction
+- Edge detection: gradients and the Canny idea
+- Histogram equalization and contrast adjustment
+
+**Topic 3 — Segmentation and Shape Analysis**
+
+- Global, adaptive and Otsu thresholding
+- Morphological operations: erosion, dilation, opening and closing
+- Contours, bounding boxes, area and simple shape descriptors
+
+**Topic 4 — Building a Pipeline and Knowing Its Limits**
+
+- Chaining steps into a reproducible preprocessing and measurement pipeline
+- Where classical methods win (controlled lighting, speed, no training data) and where they break
+- How these operations connect to CNN filters and augmentation (S05E09, S05E06)
+
+</details>
+
+**Important concepts**
+
+- *Commands / APIs / Code:* `cv2.imread`, `cv2.cvtColor`, `cv2.resize`, `cv2.GaussianBlur`, `cv2.Canny`, `cv2.threshold`, `cv2.findContours` (illustrative), NumPy array inspection
+- *Mechanisms & failure scenarios:* BGR/RGB mix-ups, thresholds tuned on one lighting condition failing in another, aggressive resizing destroying small features, morphological operations merging nearby objects, a classical pipeline that works on the demo images and collapses on real variation.
+
+<a id="s05-module-11"></a>
+
+## Module 11 — Projects
+
+**7 episodes (S05E30–S05E36) · 28 topics.** This module covers: Fixing Overfitting in a Deep Network; Teaching a Network to See; Forecasting Demand with LSTM; Detecting Objects in Video; Generating Images with a GAN; Classifying Wildlife Images; Building a Classical Computer Vision Pipeline with OpenCV.
+
+| ID | Episode | Depth |
+|---|---|---|
+| S05E30 | Fixing Overfitting in a Deep Network: An Optimizer and Regularization Project | Intermediate |
+| S05E31 | Teaching a Network to See: A CNN Image Classification Project | Intermediate |
+| S05E32 | Forecasting Demand with LSTM: A Sequence Modeling Project | Intermediate |
+| S05E33 | Detecting Objects in Video: A Real-Time YOLO Project | Intermediate |
+| S05E34 | Generating Images with a GAN: An Adversarial Training Project | Intermediate |
+| S05E35 | Classifying Wildlife Images: A Transfer Learning and Data Pipeline Project | Intermediate |
+| S05E36 | Building a Classical Computer Vision Pipeline with OpenCV | Intermediate |
+
+### S05E30 — Fixing Overfitting in a Deep Network: An Optimizer and Regularization Project
+
+**Depth:** Intermediate  
+**Learning objective:** Diagnose a neural network that memorizes its training data and stabilize it with controlled changes to optimizers and regularization.  
+**Prerequisites:** S02E08, S05E04, S05E05, S05E06  
+**Expected outcome:** Deliver a controlled study showing which regularization and optimizer choices fix overfitting for this network.
+
+<details>
+<summary>Topics and subtopics (4 topics)</summary>
+
+**Topic 1 — Diagnosing the Problem**
+
+- Reading training and validation curves for overfitting
+- Setting up a baseline network and a fixed experiment protocol
+- Changing one thing at a time
+
+**Topic 2 — Optimizers and Learning Rates**
+
+- Comparing SGD, momentum, Adam and RMSprop on the same network
+- Learning-rate choices and what unstable training looks like
+- Batch size and its effect on the result
+
+**Topic 3 — Regularization and Normalization**
+
+- Dropout, weight decay and early stopping
+- Batch normalization and where it goes
+- Measuring each technique's effect separately
+
+**Topic 4 — Choosing and Reporting**
+
+- Comparing variants on validation data and confirming once on test data
+- Recording seeds, settings and results for repeatability
+- Explaining which changes helped and which did not
+
+</details>
+
+**Important concepts**
+
+- *Commands / APIs / Code:* PyTorch `torch.optim`, `nn.Dropout`, `nn.BatchNorm1d`, weight decay, early stopping loop (illustrative)
+- *Mechanisms & failure scenarios:* Several changes made at once so no cause is clear, tuning on the test set, batch norm used in the wrong mode at evaluation, one lucky seed reported as a result.
+
+
+### S05E31 — Teaching a Network to See: A CNN Image Classification Project
+
+**Depth:** Intermediate  
+**Learning objective:** Build and train a convolutional network that classifies images, and show with evidence that it learns spatial patterns.  
+**Prerequisites:** S05E06, S05E07, S05E09  
+**Expected outcome:** Deliver a trained CNN classifier with an evaluation that shows what it learned and where it fails.
+
+<details>
+<summary>Topics and subtopics (4 topics)</summary>
+
+**Topic 1 — Preparing Image Data**
+
+- Loading, resizing and normalizing images
+- Train, validation and test splits for images
+- Data augmentation that matches real variation
+
+**Topic 2 — Building the Network**
+
+- Convolution, pooling and a classifier head
+- Choosing depth and channels for the dataset size
+- Counting parameters and checking tensor shapes
+
+**Topic 3 — Training and Diagnosing**
+
+- The training loop with loss and accuracy tracking
+- Spotting overfitting and underfitting from curves
+- Using augmentation and regularization to improve generalization
+
+**Topic 4 — Evaluating and Explaining**
+
+- Confusion matrix and per-class results
+- Viewing misclassified images to understand failures
+- Visualizing learned filters or activations as evidence
+
+</details>
+
+**Important concepts**
+
+- *Commands / APIs / Code:* PyTorch `nn.Conv2d`/`MaxPool2d`, `DataLoader`, `torchvision.transforms` (illustrative), training loop, confusion matrix
+- *Mechanisms & failure scenarios:* Test images leaking into training, normalization differing between training and prediction, augmentation that changes the label, high accuracy on easy classes hiding failures on hard ones.
+
+
+### S05E32 — Forecasting Demand with LSTM: A Sequence Modeling Project
+
+**Depth:** Intermediate  
+**Learning objective:** Forecast future demand with a recurrent network and prove it beats simple baselines before trusting it.  
+**Prerequisites:** S04E09, S05E12  
+**Expected outcome:** Deliver an LSTM forecaster compared fairly against baselines with a clear statement of when to use it.
+
+<details>
+<summary>Topics and subtopics (4 topics)</summary>
+
+**Topic 1 — Preparing Sequence Data**
+
+- Windowing a time series into inputs and targets
+- Scaling using only past information
+- Time-ordered train, validation and test splits
+
+**Topic 2 — Baselines and the LSTM Model**
+
+- Naive and statistical baselines to beat
+- An LSTM with a sensible input window and hidden size
+- Training with gradient clipping and early stopping
+
+**Topic 3 — Evaluating Forecasts**
+
+- Error metrics for forecasts and error by horizon
+- Comparing against baselines honestly
+- Looking at where the forecast fails, such as sudden changes
+
+**Topic 4 — Using the Forecast**
+
+- Producing a multi-step forecast and uncertainty notes
+- Retraining as new data arrives
+- Stating when a simple baseline is the better choice
+
+</details>
+
+**Important concepts**
+
+- *Commands / APIs / Code:* PyTorch `nn.LSTM`, sliding-window dataset, `torch.nn.utils.clip_grad_norm_`, forecast error metrics (illustrative)
+- *Mechanisms & failure scenarios:* Scaling with future data, a model that just copies the last value, error that grows fast with horizon, a seasonal pattern the window cannot see.
+
+
+### S05E33 — Detecting Objects in Video: A Real-Time YOLO Project
+
+**Depth:** Intermediate  
+**Learning objective:** Run an object detector on image and video input and measure whether it is fast and accurate enough for real-time use.  
+**Prerequisites:** S05E11, S05E14  
+**Expected outcome:** Deliver a working video detection pipeline with measured speed, accuracy and documented limits.
+
+<details>
+<summary>Topics and subtopics (4 topics)</summary>
+
+**Topic 1 — Detection on Images First**
+
+- Loading a pretrained detector and reading its boxes, classes and confidences
+- Confidence thresholds and non-max suppression in practice
+- Checking detections visually on varied images
+
+**Topic 2 — Processing a Video Stream**
+
+- Reading frames and running detection per frame
+- Drawing results and writing output video
+- Tracking objects across frames when identity matters
+
+**Topic 3 — Measuring Speed and Accuracy**
+
+- Frames per second and where time is spent
+- Trading image size, model size and threshold against speed and accuracy
+- Evaluating detections with precision, recall and IoU on a small labeled set
+
+**Topic 4 — Knowing the Limits**
+
+- Failure cases such as small, blurred or occluded objects
+- Privacy and consent when video shows people
+- Deciding whether the result is good enough for the intended use
+
+</details>
+
+**Important concepts**
+
+- *Commands / APIs / Code:* `ultralytics` YOLO predict (illustrative), OpenCV `VideoCapture`, IoU computation, timing with `time.perf_counter`
+- *Mechanisms & failure scenarios:* Per-frame detection too slow for the stream, flickering detections between frames, a confidence threshold tuned only on easy footage, video of people used without consent.
+
+
+### S05E34 — Generating Images with a GAN: An Adversarial Training Project
+
+**Depth:** Intermediate  
+**Learning objective:** Train a small generative adversarial network and learn to recognize when the generator and discriminator are in balance.  
+**Prerequisites:** S05E19  
+**Expected outcome:** Deliver a trained GAN with sample grids over training and an honest account of its stability and limits.
+
+<details>
+<summary>Topics and subtopics (4 topics)</summary>
+
+**Topic 1 — The Generator and the Discriminator**
+
+- Building a generator from noise to image and a discriminator from image to score
+- The adversarial loss and the training alternation
+- Choosing a small, simple dataset so training is feasible
+
+**Topic 2 — Training Loop and Stability**
+
+- Updating the two networks in turn
+- Reading both losses and why they do not simply fall
+- Common stabilizing choices such as learning rates and normalization
+
+**Topic 3 — Inspecting Samples and Failures**
+
+- Viewing samples across training to see progress
+- Spotting mode collapse and non-convergence
+- Exploring the latent space with interpolation
+
+**Topic 4 — Evaluating and Using Generated Images**
+
+- Why generated-image quality is hard to measure
+- Simple quantitative and visual checks
+- Responsible use of synthetic images and provenance
+
+</details>
+
+**Important concepts**
+
+- *Commands / APIs / Code:* PyTorch generator and discriminator modules, `nn.BCEWithLogitsLoss`, alternating optimizer steps, `torchvision.utils.make_grid` (illustrative)
+- *Mechanisms & failure scenarios:* Discriminator winning so the generator learns nothing, mode collapse producing near-identical samples, losses that look fine while samples are poor, synthetic images presented as real.
+
+
+### S05E35 — Classifying Wildlife Images: A Transfer Learning and Data Pipeline Project
+
+**Depth:** Intermediate  
+**Learning objective:** Build an efficient image-classification pipeline that reuses a pretrained network and handles a real, messy, unlabeled-to-labeled dataset.  
+**Prerequisites:** S05E06, S05E09, S05E10, S05E27  
+**Expected outcome:** Deliver a transfer-learning classifier with per-class evaluation, an unknown-species policy and a reusable pipeline.
+
+<details>
+<summary>Topics and subtopics (4 topics)</summary>
+
+**Topic 1 — Preparing the Dataset**
+
+- Organizing images, labels and splits by class
+- Detecting duplicates, corrupt files and class imbalance
+- A data loading pipeline that keeps the GPU busy
+
+**Topic 2 — Transfer Learning**
+
+- Choosing a pretrained backbone and replacing the head
+- Freezing and then fine-tuning layers
+- Augmentation suited to wildlife photos
+
+**Topic 3 — Training and Evaluation**
+
+- Tracking multi-class accuracy and per-class results
+- Reading the confusion matrix for look-alike species
+- Comparing against a model trained from scratch
+
+**Topic 4 — Looking at Failures and Delivery**
+
+- Reviewing misclassified and low-confidence images
+- Handling unknown species with a confidence threshold
+- Saving the model and a script to classify new images
+
+</details>
+
+**Important concepts**
+
+- *Commands / APIs / Code:* `torchvision.models` pretrained backbones, `ImageFolder`, `DataLoader` workers, `torchvision.transforms`, confusion matrix (illustrative)
+- *Mechanisms & failure scenarios:* Near-duplicate images across splits inflating accuracy, a confident wrong answer on an unseen species, class imbalance hiding rare species, a pipeline bottlenecked by data loading.
+
+
+### S05E36 — Building a Classical Computer Vision Pipeline with OpenCV
+
+**Depth:** Intermediate  
+**Learning objective:** Build a reproducible image-processing pipeline from pixels to measurements and decide where a classical method is the right tool.  
+**Prerequisites:** S05E29  
+**Expected outcome:** Deliver a classical vision pipeline with measured results and a clear view of when a learned model is better.
+
+<details>
+<summary>Topics and subtopics (4 topics)</summary>
+
+**Topic 1 — Images as Arrays**
+
+- Loading images and checking color order and data type
+- Resizing, cropping and color-space conversion
+- Inspecting intermediate results at each step
+
+**Topic 2 — Filtering and Edges**
+
+- Blur, sharpen and noise reduction
+- Edge detection and its parameters
+- Contrast adjustment on poorly lit images
+
+**Topic 3 — Segmentation and Measurement**
+
+- Thresholding, including adaptive and Otsu methods
+- Morphological cleanup of masks
+- Finding contours and measuring area and bounding boxes
+
+**Topic 4 — Pipeline and Limits**
+
+- Chaining steps into a function that runs on a folder of images
+- Testing on varied lighting to find where it breaks
+- Comparing with a learned approach and choosing between them
+
+</details>
+
+**Important concepts**
+
+- *Commands / APIs / Code:* `cv2.imread`, `cvtColor`, `GaussianBlur`, `Canny`, `threshold`, `findContours` (illustrative), NumPy array checks
+- *Mechanisms & failure scenarios:* BGR and RGB mix-ups, a threshold that works only in one lighting condition, morphology merging nearby objects, a pipeline that works on the demo images and fails on real ones.
+
 ## How the Modules Connect
 
 Derived from the episode prerequisites: a module depends on another when one of its episodes lists an episode of that module as a prerequisite.
@@ -1333,10 +1705,12 @@ Derived from the episode prerequisites: a module depends on another when one of 
 | [Module 7](#s05-module-7) | [Module 1](#s05-module-1) (S05E03); [Module 3](#s05-module-3) (S05E09, S05E10); [Module 4](#s05-module-4) (S05E13) |
 | [Module 8](#s05-module-8) | [Module 1](#s05-module-1) (S05E02); [Module 2](#s05-module-2) (S05E07, S05E08) |
 | [Module 9](#s05-module-9) | [Module 2](#s05-module-2) (S05E06, S05E07, S05E08); [Module 3](#s05-module-3) (S05E10); [Module 4](#s05-module-4) (S05E13) |
+| [Module 10](#s05-module-10) | [Module 3](#s05-module-3) (S05E09) |
+| [Module 11](#s05-module-11) | [Module 2](#s05-module-2) (S05E04, S05E05, S05E06, S05E07); [Module 3](#s05-module-3) (S05E09, S05E10, S05E11); [Module 4](#s05-module-4) (S05E12); [Module 5](#s05-module-5) (S05E14); [Module 7](#s05-module-7) (S05E19); [Module 9](#s05-module-9) (S05E27); [Module 10](#s05-module-10) (S05E29) |
 
 ## How This Season Fits the 15-Season Curriculum
 
 - **Previous:** [Season 4 — Advanced Machine Learning Engineering](../season-04-advanced-ml-engineering/roadmap.md)
 - **Next:** [Season 6 — LLMs & Transformer Architecture](../season-06-llms-and-transformers/roadmap.md)
-- **Draws on:** [Season 1](../season-01-python-for-ai-ml/roadmap.md) (S01E03, S01E11); [Season 2](../season-02-mathematics-for-ai/roadmap.md) (S02E01, S02E02, S02E03, S02E04, S02E06, S02E07, S02E08, S02E09, S02E11, S02E12, S02E13, S02E17, S02E18); [Season 3](../season-03-machine-learning/roadmap.md) (S03E05, S03E12); [Season 4](../season-04-advanced-ml-engineering/roadmap.md) (S04E16)
+- **Draws on:** [Season 1](../season-01-python-for-ai-ml/roadmap.md) (S01E03, S01E06, S01E11); [Season 2](../season-02-mathematics-for-ai/roadmap.md) (S02E01, S02E02, S02E03, S02E04, S02E06, S02E07, S02E08, S02E09, S02E11, S02E12, S02E13, S02E17, S02E18); [Season 3](../season-03-machine-learning/roadmap.md) (S03E05, S03E12); [Season 4](../season-04-advanced-ml-engineering/roadmap.md) (S04E09, S04E16)
 - **Required by:** [Season 6](../season-06-llms-and-transformers/roadmap.md) (via S05E04, S05E10, S05E12, S05E13, S05E23, S05E25, S05E26); [Season 7](../season-07-generative-ai-engineering/roadmap.md) (via S05E14, S05E17, S05E21); [Season 8](../season-08-rag-engineering/roadmap.md) (via S05E13, S05E15, S05E25); [Season 10](../season-10-advanced-agentic-ai/roadmap.md) (via S05E23); [Season 11](../season-11-mlops-engineering/roadmap.md) (via S05E10); [Season 13](../season-13-ai-infrastructure/roadmap.md) (via S05E26, S05E27); [Season 14](../season-14-production-ai-systems/roadmap.md) (via S05E08)

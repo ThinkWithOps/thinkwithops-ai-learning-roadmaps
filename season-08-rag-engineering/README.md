@@ -4,10 +4,10 @@
 
 | | |
 |---|---|
-| **Modules** | 4 |
-| **Episodes** | 19 (S08E01–S08E19) |
-| **Topics (video chapters)** | 79 |
-| **Subtopics** | 202 |
+| **Modules** | 5 |
+| **Episodes** | 22 (S08E01–S08E22) |
+| **Topics (video chapters)** | 91 |
+| **Subtopics** | 238 |
 | **Level** | Intermediate → Advanced |
 | **Full reference** | [roadmap.md](roadmap.md) |
 
@@ -23,6 +23,7 @@ Teach retrieval-augmented generation as an information-retrieval system with a l
 | 2 | [Retrieval Engineering](roadmap.md#s08-module-2) | S08E05–S08E08 | 4 |
 | 3 | [Generation, Context, and Advanced Patterns](roadmap.md#s08-module-3) | S08E09–S08E14 | 6 |
 | 4 | [Evaluation, Production, and Security](roadmap.md#s08-module-4) | S08E15–S08E19 | 5 |
+| 5 | [Projects](roadmap.md#s08-module-5) | S08E20–S08E22 | 3 |
 
 ## Learning Outcomes
 
@@ -32,6 +33,7 @@ One outcome per module, taken from the closing episode of that module. Every epi
 - **Module 2 — Retrieval Engineering** (closing episode S08E08, Reranking and Query Transformation): Design a two-stage retrieval pipeline and justify each added stage with measurements.
 - **Module 3 — Generation, Context, and Advanced Patterns** (closing episode S08E14, Multimodal and Domain-Specific RAG: Images, Tables, and Code): Adapt ingestion and retrieval to non-text and specialized domains.
 - **Module 4 — Evaluation, Production, and Security** (closing episode S08E19, Enterprise RAG Reference Architecture): Present a defensible enterprise RAG architecture with operations and governance.
+- **Module 5 — Projects** (closing episode S08E22, Putting Document RAG into Production: A Capstone Project): Deliver a documented RAG service with ingestion, citations, evaluation gates and an operations runbook.
 
 ## Prerequisites
 
@@ -54,6 +56,7 @@ Work through the modules in order; episodes inside each module build on one anot
 2. [Retrieval Engineering](roadmap.md#s08-module-2) — S08E05–S08E08
 3. [Generation, Context, and Advanced Patterns](roadmap.md#s08-module-3) — S08E09–S08E14
 4. [Evaluation, Production, and Security](roadmap.md#s08-module-4) — S08E15–S08E19
+5. [Projects](roadmap.md#s08-module-5) — S08E20–S08E22
 
 ## Season Roadmap Video
 

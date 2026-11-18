@@ -2,7 +2,7 @@
 
 [← Season 4 overview](README.md) · [All seasons](../README.md)
 
-**6 modules · 21 episodes · 88 topics · 227 subtopics · Level: Intermediate → Advanced**
+**7 modules · 26 episodes · 108 topics · 287 subtopics · Level: Intermediate → Advanced**
 
 ## Table of Contents
 
@@ -16,6 +16,7 @@
 - [Module 4 — Recommendation and Ranking Systems](#s04-module-4)
 - [Module 5 — Specialized Problems and Responsible ML](#s04-module-5)
 - [Module 6 — Experimentation, Causality, Automation, and System Design](#s04-module-6)
+- [Module 7 — Projects](#s04-module-7)
 - [How the Modules Connect](#how-the-modules-connect)
 - [How This Season Fits the 15-Season Curriculum](#how-this-season-fits-the-15-season-curriculum)
 
@@ -52,6 +53,11 @@ What each episode sets out to teach, in curriculum order:
 | S04E19 | Improve performance by improving data, and spend labeling effort where it counts. |
 | S04E20 | Understand what automated machine learning automates, how each automated stage works internally, and where its limits and risks lie, so AutoML can be used as an engineering tool rather than a black box. |
 | S04E21 | Combine requirements, data, modeling, evaluation and serving constraints into a coherent design for a tabular or ranking system. |
+| S04E22 | Build a classifier for data where the cases that matter are rare, and prove it works on those cases rather than on overall accuracy. |
+| S04E23 | Compare bagging and boosting on the same problem and explain, with measurements, when each is the better choice. |
+| S04E24 | Run many forecasting experiments and make every one of them comparable, reproducible and easy to choose between. |
+| S04E25 | Build a product recommender that combines what users did with what products are, and judge it with ranking evidence. |
+| S04E26 | Turn raw customer reviews into a sentiment classifier and into findings that explain what customers are saying. |
 
 ## Prerequisites and Expected Knowledge
 
@@ -71,6 +77,7 @@ Episode-level prerequisites are listed with every episode below.
 | 4 | [Recommendation and Ranking Systems](#s04-module-4) | S04E10–S04E11 | 2 | 1 Intermediate, 1 Advanced |
 | 5 | [Specialized Problems and Responsible ML](#s04-module-5) | S04E12–S04E15 | 4 | 4 Intermediate |
 | 6 | [Experimentation, Causality, Automation, and System Design](#s04-module-6) | S04E16–S04E21 | 6 | 3 Intermediate, 3 Advanced |
+| 7 | [Projects](#s04-module-7) | S04E22–S04E26 | 5 | 5 Intermediate |
 
 <a id="s04-module-1"></a>
 
@@ -995,6 +1002,229 @@ Episode-level prerequisites are listed with every episode below.
 - *Commands / APIs / Code:* design-review template; no commands required
 - *Mechanisms & failure scenarios:* Features unavailable at serving, no feedback loop, overbuilt architecture for the real latency need.
 
+<a id="s04-module-7"></a>
+
+## Module 7 — Projects
+
+**5 episodes (S04E22–S04E26) · 20 topics.** This module covers: Detecting Rare Risk; Random Forest versus XGBoost; Tracking Forecasting Experiments; Recommending Products; Understanding Customer Opinion.
+
+| ID | Episode | Depth |
+|---|---|---|
+| S04E22 | Detecting Rare Risk: An Imbalanced Classification Project | Intermediate |
+| S04E23 | Random Forest versus XGBoost: An Advanced Ensemble Project | Intermediate |
+| S04E24 | Tracking Forecasting Experiments: A Tuning and Experiment-Tracking Project | Intermediate |
+| S04E25 | Recommending Products: A Collaborative and Content-Based Filtering Project | Intermediate |
+| S04E26 | Understanding Customer Opinion: A Review Sentiment Analysis Project | Intermediate |
+
+### S04E22 — Detecting Rare Risk: An Imbalanced Classification Project
+
+**Depth:** Intermediate  
+**Learning objective:** Build a classifier for data where the cases that matter are rare, and prove it works on those cases rather than on overall accuracy.  
+**Prerequisites:** S03E05, S03E11, S03E13, S04E01  
+**Expected outcome:** Deliver a rare-risk classifier evaluated on the cases that matter, with a justified threshold and honest limits.
+
+<details>
+<summary>Topics and subtopics (4 topics)</summary>
+
+**Topic 1 — Why Accuracy Misleads Here**
+
+- Showing a useless model that is 95 percent accurate
+- Choosing recall, precision and precision-recall curves for the rare class
+- Fixing the evaluation split before any resampling
+
+**Topic 2 — Handling Imbalance**
+
+- Class weights and resampling, including SMOTE, and how each changes the model
+- Applying resampling only inside training folds
+- Comparing approaches against a no-correction baseline
+
+**Topic 3 — Tuning and Threshold Choice**
+
+- Hyperparameter tuning with a metric that suits the rare class
+- Picking an operating threshold from the cost of misses and false alarms
+- Checking probability calibration before using scores
+
+**Topic 4 — Reporting Responsibly**
+
+- Reporting rare-class performance with uncertainty
+- Explaining what a flagged case means in practice
+- Stating what a screening model must not be used for
+
+</details>
+
+**Important concepts**
+
+- *Commands / APIs / Code:* `imblearn` SMOTE (illustrative), `class_weight`, `precision_recall_curve`, `GridSearchCV`, `CalibratedClassifierCV`
+- *Mechanisms & failure scenarios:* Oversampling before splitting so test data leaks, a threshold tuned on the test set, a calibrated-looking score that is not, a screening model presented as a diagnosis.
+
+
+### S04E23 — Random Forest versus XGBoost: An Advanced Ensemble Project
+
+**Depth:** Intermediate  
+**Learning objective:** Compare bagging and boosting on the same problem and explain, with measurements, when each is the better choice.  
+**Prerequisites:** S03E08, S03E09, S04E06, S04E07  
+**Expected outcome:** Deliver a measured comparison of bagging and boosting with a recommendation for this kind of problem.
+
+<details>
+<summary>Topics and subtopics (4 topics)</summary>
+
+**Topic 1 — Setting Up a Controlled Comparison**
+
+- Same data, split, preprocessing and metric for both families
+- Baseline model for context
+- Recording training time, prediction time and memory as well as accuracy
+
+**Topic 2 — Bagging with Random Forests**
+
+- Trees, bootstrap sampling and feature subsampling in practice
+- Key hyperparameters and their effect on variance
+- Out-of-bag estimates as a quick check
+
+**Topic 3 — Boosting with Gradient Boosting and XGBoost**
+
+- Sequential trees, learning rate and number of rounds
+- Regularization and early stopping to control overfitting
+- Comparing training behavior with the forest
+
+**Topic 4 — Choosing and Explaining**
+
+- Cross-validated comparison with uncertainty, not one score
+- Feature importance from both models and why importance can mislead
+- Writing a recommendation that includes cost, speed and maintainability
+
+</details>
+
+**Important concepts**
+
+- *Commands / APIs / Code:* `RandomForestClassifier`, `GradientBoostingClassifier`, `xgboost.XGBClassifier` (illustrative), `cross_val_score`, `feature_importances_`
+- *Mechanisms & failure scenarios:* Boosting overfitting with too many rounds, importance scores biased toward high-cardinality features, a speed win ignored because only accuracy was reported, tuning on the test set.
+
+
+### S04E24 — Tracking Forecasting Experiments: A Tuning and Experiment-Tracking Project
+
+**Depth:** Intermediate  
+**Learning objective:** Run many forecasting experiments and make every one of them comparable, reproducible and easy to choose between.  
+**Prerequisites:** S04E03, S04E08, S04E09  
+**Expected outcome:** Deliver a tracked set of forecasting experiments with a chosen, reproducible model.
+
+<details>
+<summary>Topics and subtopics (4 topics)</summary>
+
+**Topic 1 — Defining the Forecasting Task and Validation**
+
+- Framing the forecast horizon and target
+- Time-based validation that never trains on the future
+- Baselines such as last value and seasonal naive
+
+**Topic 2 — Running Systematic Experiments**
+
+- Candidate models and a hyperparameter search plan
+- Logging parameters, metrics, data version and code version per run
+- Keeping runs comparable by fixing seeds and splits
+
+**Topic 3 — Comparing and Selecting Runs**
+
+- Using the tracking tool to compare runs and filter failures
+- Judging whether a gain beats the baseline and the noise
+- Saving the chosen model with its metadata
+
+**Topic 4 — Handing Off the Result**
+
+- Writing down why this run won and what was tried
+- Packaging the model so it can be loaded again
+- Noting how the forecast will be monitored later
+
+</details>
+
+**Important concepts**
+
+- *Commands / APIs / Code:* `mlflow` start_run/log_param/log_metric/log_model (illustrative), `sklearn` time-series split, forecasting baselines
+- *Mechanisms & failure scenarios:* Random splits leaking the future, runs that cannot be reproduced because the data changed, a lucky seed treated as improvement, a winning model whose parameters were never logged.
+
+
+### S04E25 — Recommending Products: A Collaborative and Content-Based Filtering Project
+
+**Depth:** Intermediate  
+**Learning objective:** Build a product recommender that combines what users did with what products are, and judge it with ranking evidence.  
+**Prerequisites:** S04E10  
+**Expected outcome:** Deliver a hybrid recommender with a measured comparison against a popularity baseline.
+
+<details>
+<summary>Topics and subtopics (4 topics)</summary>
+
+**Topic 1 — Framing the Recommendation Problem**
+
+- Users, items and interactions as data
+- Implicit versus explicit feedback in a store
+- A popularity baseline to beat
+
+**Topic 2 — Content-Based Recommendation**
+
+- Representing products from text and attributes
+- Similarity between products with cosine similarity
+- Strengths and limits when little is known about a user
+
+**Topic 3 — Collaborative Filtering**
+
+- User-item matrix and neighborhood methods
+- Handling sparse data and the cold-start problem
+- Combining collaborative and content signals
+
+**Topic 4 — Evaluating and Reasoning About Results**
+
+- Holding out interactions and measuring precision at K and recall at K
+- Looking at example recommendations for sense and diversity
+- Noting feedback loops and popularity bias
+
+</details>
+
+**Important concepts**
+
+- *Commands / APIs / Code:* `pandas` pivot tables, `sklearn.metrics.pairwise.cosine_similarity`, TF-IDF features, ranking metrics (illustrative)
+- *Mechanisms & failure scenarios:* Cold-start users receiving nothing, popular items dominating every list, leakage by evaluating on interactions used to build similarity, a good metric with unhelpful lists.
+
+
+### S04E26 — Understanding Customer Opinion: A Review Sentiment Analysis Project
+
+**Depth:** Intermediate  
+**Learning objective:** Turn raw customer reviews into a sentiment classifier and into findings that explain what customers are saying.  
+**Prerequisites:** S04E13  
+**Expected outcome:** Deliver a tested sentiment classifier and a short report of what customers praise and complain about.
+
+<details>
+<summary>Topics and subtopics (4 topics)</summary>
+
+**Topic 1 — Preparing Text Data**
+
+- Inspecting and cleaning reviews without destroying meaning
+- Labels from ratings and why they are noisy
+- Splitting data so similar reviews do not cross the split
+
+**Topic 2 — Classical Text Features and Models**
+
+- TF-IDF features from tokens and n-grams
+- Logistic regression and naive Bayes baselines
+- Reading the words that push a prediction up or down
+
+**Topic 3 — Evaluating Sentiment Models**
+
+- Precision, recall and F1 per class and the effect of class balance
+- Error analysis on sarcasm, negation and mixed reviews
+- Checking behavior on text that differs from the training set
+
+**Topic 4 — From Predictions to Insight**
+
+- Aggregating sentiment by product or topic
+- Finding frequent complaint and praise terms
+- Stating what the analysis can and cannot claim
+
+</details>
+
+**Important concepts**
+
+- *Commands / APIs / Code:* `sklearn` TfidfVectorizer/LogisticRegression/`classification_report`, `pandas` text cleaning, `nltk` or regex tokenization (illustrative)
+- *Mechanisms & failure scenarios:* Star ratings used as perfect labels, sarcasm and negation misread, duplicate reviews inflating scores, aggregated sentiment hiding an unhappy minority.
+
 ## How the Modules Connect
 
 Derived from the episode prerequisites: a module depends on another when one of its episodes lists an episode of that module as a prerequisite.
@@ -1007,10 +1237,11 @@ Derived from the episode prerequisites: a module depends on another when one of 
 | [Module 4](#s04-module-4) | [Module 2](#s04-module-2) (S04E06) |
 | [Module 5](#s04-module-5) | [Module 1](#s04-module-1) (S04E01); [Module 2](#s04-module-2) (S04E06) |
 | [Module 6](#s04-module-6) | [Module 1](#s04-module-1) (S04E02, S04E03); [Module 2](#s04-module-2) (S04E04, S04E07); [Module 4](#s04-module-4) (S04E11); [Module 5](#s04-module-5) (S04E12) |
+| [Module 7](#s04-module-7) | [Module 1](#s04-module-1) (S04E01, S04E03); [Module 2](#s04-module-2) (S04E06, S04E07); [Module 3](#s04-module-3) (S04E08, S04E09); [Module 4](#s04-module-4) (S04E10); [Module 5](#s04-module-5) (S04E13) |
 
 ## How This Season Fits the 15-Season Curriculum
 
 - **Previous:** [Season 3 — Machine Learning Foundations](../season-03-machine-learning/roadmap.md)
 - **Next:** [Season 5 — Deep Learning & Neural Networks](../season-05-deep-learning/roadmap.md)
 - **Draws on:** [Season 1](../season-01-python-for-ai-ml/roadmap.md) (S01E10); [Season 2](../season-02-mathematics-for-ai/roadmap.md) (S02E04, S02E13, S02E15, S02E16); [Season 3](../season-03-machine-learning/roadmap.md) (S03E02, S03E03, S03E05, S03E06, S03E08, S03E09, S03E10, S03E11, S03E13, S03E14, S03E15, S03E16)
-- **Required by:** [Season 5](../season-05-deep-learning/roadmap.md) (via S04E16); [Season 6](../season-06-llms-and-transformers/roadmap.md) (via S04E02, S04E13); [Season 8](../season-08-rag-engineering/roadmap.md) (via S04E11); [Season 11](../season-11-mlops-engineering/roadmap.md) (via S04E03, S04E04, S04E15, S04E16, S04E21); [Season 12](../season-12-llmops-engineering/roadmap.md) (via S04E16, S04E19); [Season 14](../season-14-production-ai-systems/roadmap.md) (via S04E12, S04E14, S04E15, S04E21); [Season 15](../season-15-ai-for-devops/roadmap.md) (via S04E01, S04E02, S04E08, S04E09, S04E12, S04E13, S04E17)
+- **Required by:** [Season 5](../season-05-deep-learning/roadmap.md) (via S04E09, S04E16); [Season 6](../season-06-llms-and-transformers/roadmap.md) (via S04E02, S04E13); [Season 8](../season-08-rag-engineering/roadmap.md) (via S04E11); [Season 11](../season-11-mlops-engineering/roadmap.md) (via S04E03, S04E04, S04E15, S04E16, S04E21); [Season 12](../season-12-llmops-engineering/roadmap.md) (via S04E16, S04E19); [Season 14](../season-14-production-ai-systems/roadmap.md) (via S04E12, S04E14, S04E15, S04E21); [Season 15](../season-15-ai-for-devops/roadmap.md) (via S04E01, S04E02, S04E08, S04E09, S04E12, S04E13, S04E17)
