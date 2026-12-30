@@ -13,7 +13,7 @@
 
 ## Introduction
 
-Give learners the Python, data-handling and engineering habits that every later season assumes: how Python really runs, how numerical and tabular data is represented in memory, and how to build reproducible, tested, servable code. Linux, Git and Docker appear here only as the minimum developer environment for AI work. **New to Python?** Watch S01E19 (Python Language Essentials) first, then S01E20, before starting at S01E01: they are numbered later only because S01E01 was released first.
+Give learners the Python, data-handling and engineering habits that every later season assumes: how Python really runs, how numerical and tabular data is represented in memory, and how to build reproducible, tested, servable code. Linux, Git and Docker appear here only as the minimum developer environment for AI work.
 
 ## What You Will Learn
 

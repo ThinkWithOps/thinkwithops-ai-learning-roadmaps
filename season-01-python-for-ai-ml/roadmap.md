@@ -21,7 +21,7 @@
 
 ## Season Purpose and Scope
 
-Give learners the Python, data-handling and engineering habits that every later season assumes: how Python really runs, how numerical and tabular data is represented in memory, and how to build reproducible, tested, servable code. Linux, Git and Docker appear here only as the minimum developer environment for AI work. **New to Python?** Watch S01E19 (Python Language Essentials) first, then S01E20, before starting at S01E01: they are numbered later only because S01E01 was released first.
+Give learners the Python, data-handling and engineering habits that every later season assumes: how Python really runs, how numerical and tabular data is represented in memory, and how to build reproducible, tested, servable code. Linux, Git and Docker appear here only as the minimum developer environment for AI work.
 
 Terminology: **Season → Module → Episode → Topic → Subtopic**. Each episode is one video; its topics are the video chapters and its subtopics are the detailed points explained inside each chapter. Commands and code named in the curriculum are illustrative teaching material.
 
