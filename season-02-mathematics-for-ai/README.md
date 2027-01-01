@@ -56,10 +56,6 @@ Work through the modules in order; episodes inside each module build on one anot
 5. [Information Theory and Numerical Computing](roadmap.md#s02-module-5) — S02E17–S02E18
 6. [Projects](roadmap.md#s02-module-6) — S02E19
 
-## Season Roadmap Video
-
-Coming soon.
-
 ## YouTube Playlist
 
 Coming soon.

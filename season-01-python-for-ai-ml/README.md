@@ -69,10 +69,6 @@ Work through the modules in order; episodes inside each module build on one anot
 | 6. Projects | 0 of 2 | `module-06-projects/` |
 <!-- practical:end -->
 
-## Season Roadmap Video
-
-Coming soon.
-
 ## YouTube Playlist
 
 Coming soon.

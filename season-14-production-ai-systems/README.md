@@ -61,10 +61,6 @@ Work through the modules in order; episodes inside each module build on one anot
 4. [Operations, Economics, and Enterprise Architecture](roadmap.md#s14-module-4) — S14E14–S14E20
 5. [Projects](roadmap.md#s14-module-5) — S14E21–S14E24
 
-## Season Roadmap Video
-
-Coming soon.
-
 ## YouTube Playlist
 
 Coming soon.

@@ -57,10 +57,6 @@ Work through the modules in order; episodes inside each module build on one anot
 4. [Agent Systems in the Enterprise](roadmap.md#s10-module-4) — S10E11–S10E15
 5. [Projects](roadmap.md#s10-module-5) — S10E16–S10E19
 
-## Season Roadmap Video
-
-Coming soon.
-
 ## YouTube Playlist
 
 Coming soon.

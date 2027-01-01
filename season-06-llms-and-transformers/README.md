@@ -55,10 +55,6 @@ Work through the modules in order; episodes inside each module build on one anot
 4. [Model Behavior and Selection](roadmap.md#s06-module-4) — S06E20–S06E24
 5. [Projects](roadmap.md#s06-module-5) — S06E25–S06E26
 
-## Season Roadmap Video
-
-Coming soon.
-
 ## YouTube Playlist
 
 Coming soon.

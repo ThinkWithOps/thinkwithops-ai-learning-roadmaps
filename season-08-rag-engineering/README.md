@@ -58,10 +58,6 @@ Work through the modules in order; episodes inside each module build on one anot
 4. [Evaluation, Production, and Security](roadmap.md#s08-module-4) — S08E15–S08E19
 5. [Projects](roadmap.md#s08-module-5) — S08E20–S08E22
 
-## Season Roadmap Video
-
-Coming soon.
-
 ## YouTube Playlist
 
 Coming soon.

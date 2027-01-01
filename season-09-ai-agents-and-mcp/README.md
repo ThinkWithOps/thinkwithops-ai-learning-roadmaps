@@ -56,10 +56,6 @@ Work through the modules in order; episodes inside each module build on one anot
 4. [Safety, Evaluation, and Production](roadmap.md#s09-module-4) — S09E11–S09E18
 5. [Projects](roadmap.md#s09-module-5) — S09E19–S09E21
 
-## Season Roadmap Video
-
-Coming soon.
-
 ## YouTube Playlist
 
 Coming soon.

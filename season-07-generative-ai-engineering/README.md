@@ -58,10 +58,6 @@ Work through the modules in order; episodes inside each module build on one anot
 5. [Quality, Safety, and Productization](roadmap.md#s07-module-5) — S07E19–S07E21
 6. [Projects](roadmap.md#s07-module-6) — S07E22–S07E25
 
-## Season Roadmap Video
-
-Coming soon.
-
 ## YouTube Playlist
 
 Coming soon.

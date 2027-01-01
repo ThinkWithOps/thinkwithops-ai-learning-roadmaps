@@ -74,10 +74,6 @@ Work through the modules in order; episodes inside each module build on one anot
 10. [Classical Computer Vision](roadmap.md#s05-module-10) — S05E29
 11. [Projects](roadmap.md#s05-module-11) — S05E30–S05E36
 
-## Season Roadmap Video
-
-Coming soon.
-
 ## YouTube Playlist
 
 Coming soon.

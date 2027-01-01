@@ -77,10 +77,6 @@ Work through the modules in order; episodes inside each module build on one anot
 9. [Operational Data Foundations](roadmap.md#s15-module-9) — S15E33–S15E34
 10. [Projects](roadmap.md#s15-module-10) — S15E35–S15E41
 
-## Season Roadmap Video
-
-Coming soon.
-
 ## YouTube Playlist
 
 Coming soon.

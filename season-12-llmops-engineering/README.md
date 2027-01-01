@@ -62,10 +62,6 @@ Work through the modules in order; episodes inside each module build on one anot
 5. [Optimization and Delivery](roadmap.md#s12-module-5) — S12E15–S12E18
 6. [Projects](roadmap.md#s12-module-6) — S12E19–S12E23
 
-## Season Roadmap Video
-
-Coming soon.
-
 ## YouTube Playlist
 
 Coming soon.

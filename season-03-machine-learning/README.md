@@ -57,10 +57,6 @@ Work through the modules in order; episodes inside each module build on one anot
 5. [Unsupervised Learning and the Full Workflow](roadmap.md#s03-module-5) — S03E16–S03E18
 6. [Projects](roadmap.md#s03-module-6) — S03E19–S03E21
 
-## Season Roadmap Video
-
-Coming soon.
-
 ## YouTube Playlist
 
 Coming soon.

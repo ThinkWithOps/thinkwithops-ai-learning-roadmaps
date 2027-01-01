@@ -61,10 +61,6 @@ Work through the modules in order; episodes inside each module build on one anot
 6. [Experimentation, Causality, Automation, and System Design](roadmap.md#s04-module-6) — S04E16–S04E21
 7. [Projects](roadmap.md#s04-module-7) — S04E22–S04E26
 
-## Season Roadmap Video
-
-Coming soon.
-
 ## YouTube Playlist
 
 Coming soon.

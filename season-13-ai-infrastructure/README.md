@@ -63,10 +63,6 @@ Work through the modules in order; episodes inside each module build on one anot
 5. [Cloud, Platform, and Operations](roadmap.md#s13-module-5) — S13E16–S13E23
 6. [Projects](roadmap.md#s13-module-6) — S13E24–S13E26
 
-## Season Roadmap Video
-
-Coming soon.
-
 ## YouTube Playlist
 
 Coming soon.

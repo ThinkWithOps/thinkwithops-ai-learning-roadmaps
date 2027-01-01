@@ -61,10 +61,6 @@ Work through the modules in order; episodes inside each module build on one anot
 5. [Monitoring, Governance, and Platforms](roadmap.md#s11-module-5) — S11E20–S11E27
 6. [Projects](roadmap.md#s11-module-6) — S11E28–S11E31
 
-## Season Roadmap Video
-
-Coming soon.
-
 ## YouTube Playlist
 
 Coming soon.
