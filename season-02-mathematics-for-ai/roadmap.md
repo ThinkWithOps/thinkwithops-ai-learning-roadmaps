@@ -2,20 +2,17 @@
 
 [← Season 2 overview](README.md) · [All seasons](../README.md)
 
-**6 modules · 19 episodes · 72 topics · 196 subtopics · Level: Foundational → Intermediate**
+**7 modules · 21 episodes · 81 topics · 237 subtopics · Level: Foundational → Intermediate**
 
 ## Table of Contents
 
-- [Season Purpose and Scope](#season-purpose-and-scope)
-- [Learning Objectives](#learning-objectives)
-- [Prerequisites and Expected Knowledge](#prerequisites-and-expected-knowledge)
-- [Module Map](#module-map)
 - [Module 1 — Linear Algebra: The Language of Data](#s02-module-1)
 - [Module 2 — Calculus and Optimization: How Models Learn](#s02-module-2)
 - [Module 3 — Probability: Reasoning Under Uncertainty](#s02-module-3)
 - [Module 4 — Statistics: Evidence and Experiments](#s02-module-4)
 - [Module 5 — Information Theory and Numerical Computing](#s02-module-5)
-- [Module 6 — Projects](#s02-module-6)
+- [Module 6 — Bayesian Inference and Sampling](#s02-module-6)
+- [Module 7 — Projects](#s02-module-7)
 - [How the Modules Connect](#how-the-modules-connect)
 - [How This Season Fits the 15-Season Curriculum](#how-this-season-fits-the-15-season-curriculum)
 
@@ -49,7 +46,9 @@ What each episode sets out to teach, in curriculum order:
 | S02E16 | Recognize when data supports a prediction but not a causal claim, and common ways data misleads. |
 | S02E17 | Understand information measures that define the losses used for classification and language models. |
 | S02E18 | Understand how finite-precision arithmetic affects training and inference, motivating mixed precision and quantization. |
-| S02E19 | Run a structured exploratory analysis that uses statistics to find real patterns, test whether they are trustworthy, and decide what a model should and should not be asked to do. |
+| S02E19 | Treat unknown quantities as distributions, update them with data, and use the posterior to report uncertainty and make decisions, so that Bayesian ideas in A/B testing, calibration and later probabilistic models are understood rather than memorized. |
+| S02E20 | Understand how to draw samples and estimate expectations when a distribution cannot be sampled directly, because this is the machinery behind Bayesian inference, off-policy evaluation, RLHF-style objectives and generative models. |
+| S02E21 | Run a structured exploratory analysis that uses statistics to find real patterns, test whether they are trustworthy, and decide what a model should and should not be asked to do. |
 
 ## Prerequisites and Expected Knowledge
 
@@ -66,7 +65,8 @@ Episode-level prerequisites are listed with every episode below.
 | 3 | [Probability: Reasoning Under Uncertainty](#s02-module-3) | S02E10–S02E13 | 4 | 3 Foundational, 1 Intermediate |
 | 4 | [Statistics: Evidence and Experiments](#s02-module-4) | S02E14–S02E16 | 3 | 3 Intermediate |
 | 5 | [Information Theory and Numerical Computing](#s02-module-5) | S02E17–S02E18 | 2 | 2 Intermediate |
-| 6 | [Projects](#s02-module-6) | S02E19 | 1 | 1 Intermediate |
+| 6 | [Bayesian Inference and Sampling](#s02-module-6) | S02E19–S02E20 | 2 | 2 Intermediate |
+| 7 | [Projects](#s02-module-7) | S02E21 | 1 | 1 Intermediate |
 
 <a id="s02-module-1"></a>
 
@@ -138,11 +138,13 @@ Episode-level prerequisites are listed with every episode below.
 - Rotation, scaling, shear, projection
 - Columns as where basis vectors land
 - Linear vs affine maps
+- Orthogonal matrices: length-preserving rotations and why they matter for initialization and stability
 
 **Topic 2 — Matrix Multiplication**
 
 - Row-by-column rule and the composition view
 - Shapes and what is allowed; cost in operations and memory
+- Sparse matrices: storage formats and when sparsity saves compute (TF-IDF, graphs)
 
 **Topic 3 — Rank, Inverses, and Linear Systems**
 
@@ -212,6 +214,7 @@ Episode-level prerequisites are listed with every episode below.
 - Directions that only stretch
 - Symmetric matrices and the spectral theorem
 - Covariance matrices as the main ML example
+- Positive semi-definite matrices and quadratic forms (covariance, Hessian curvature)
 
 **Topic 2 — Singular Value Decomposition**
 
@@ -307,11 +310,14 @@ Episode-level prerequisites are listed with every episode below.
 - Slope, rate of change and numerical approximation
 - Partial derivatives and the gradient vector
 - Gradient direction and magnitude
+- Linear (first-order Taylor) approximation: why small steps downhill work
+- Non-differentiable points: ReLU and L1 subgradients
 
 **Topic 2 — The Chain Rule**
 
 - Composite functions and local derivatives
 - A tiny network differentiated by hand
+- Vectorized gradients of a linear layer and MSE loss (dW = xᵀδ), the matrix form behind backprop
 
 **Topic 3 — Jacobians and Hessians**
 
@@ -358,6 +364,7 @@ Episode-level prerequisites are listed with every episode below.
 - Batch, stochastic and mini-batch variants
 - Gradient noise and why it can help
 - Epochs, iterations and stopping criteria
+- Batch size and learning rate interact (linear-scaling heuristic and its limits)
 
 **Topic 4 — A Worked Example**
 
@@ -386,6 +393,7 @@ Episode-level prerequisites are listed with every episode below.
 - Convex functions and guaranteed minima
 - Why deep learning is non-convex but still trainable
 - Ill-conditioned valleys
+- Second-order and quasi-Newton methods (Newton, L-BFGS) and where they still appear
 
 **Topic 2 — Momentum**
 
@@ -403,6 +411,7 @@ Episode-level prerequisites are listed with every episode below.
 - Learning-rate decay, warmup and cosine schedules
 - Gradient clipping
 - Choosing an optimizer in practice
+- Optimizer state memory: Adam keeps two extra tensors per parameter
 
 </details>
 
@@ -484,6 +493,7 @@ Episode-level prerequisites are listed with every episode below.
 - Bernoulli, binomial and categorical
 - Normal distribution and why it appears everywhere
 - Uniform, exponential and Poisson
+- Heavy-tailed and power-law distributions (word frequencies, latency, Zipf)
 
 **Topic 3 — Joint and Marginal Distributions**
 
@@ -514,7 +524,7 @@ Episode-level prerequisites are listed with every episode below.
 
 **Topic 1 — Conditional Probability**
 
-- Joint, marginal and conditional probability
+- Conditioning as restricting attention to the outcomes where the evidence holds
 - Independence and conditional independence
 - The chain rule of probability
 
@@ -596,6 +606,7 @@ Episode-level prerequisites are listed with every episode below.
 
 - Gaussian noise gives mean squared error
 - Bernoulli and categorical give cross-entropy
+- Logistic regression as Bernoulli MLE with a log-odds link (sigmoid and softmax derived)
 
 **Topic 3 — Regularization as a Prior**
 
@@ -682,6 +693,7 @@ Episode-level prerequisites are listed with every episode below.
 
 - t-test, chi-square, ANOVA and F-test (overview), nonparametric alternatives
 - Paired tests for model comparison
+- Permutation tests and the Kolmogorov–Smirnov test for comparing distributions (preview of drift monitoring, Season 11)
 
 **Topic 3 — Multiple Comparisons**
 
@@ -744,7 +756,7 @@ Episode-level prerequisites are listed with every episode below.
 
 ## Module 5 — Information Theory and Numerical Computing
 
-**2 episodes (S02E17–S02E18) · 7 topics.** This module covers: Entropy, Cross-Entropy, and KL Divergence; Numerical Precision.
+**2 episodes (S02E17–S02E18) · 8 topics.** This module covers: Entropy, Cross-Entropy, and KL Divergence; Numerical Precision.
 
 | ID | Episode | Depth |
 |---|---|---|
@@ -759,7 +771,7 @@ Episode-level prerequisites are listed with every episode below.
 **Expected outcome:** Compute entropy, cross-entropy and KL for small distributions and interpret perplexity.
 
 <details>
-<summary>Topics and subtopics (3 topics)</summary>
+<summary>Topics and subtopics (4 topics)</summary>
 
 **Topic 1 — Entropy**
 
@@ -779,12 +791,18 @@ Episode-level prerequisites are listed with every episode below.
 - KL penalties in RLHF/DPO and VAEs (previews)
 - Distillation with soft targets
 
+**Topic 4 — Other Distances Between Distributions**
+
+- Jensen–Shannon divergence: a symmetric, bounded alternative to KL
+- Total variation and Wasserstein (earth mover's) distance intuition
+- Choosing a measure: drift detection, GAN training and comparing output distributions
+
 </details>
 
 **Important concepts**
 
-- *Commands / APIs / Code:* `scipy.stats.entropy`, `torch.nn.functional.kl_div`, perplexity calculation
-- *Mechanisms & failure scenarios:* log of zero, KL direction confusion, comparing perplexities across different tokenizers.
+- *Commands / APIs / Code:* `scipy.stats.entropy`, `scipy.spatial.distance.jensenshannon`, `scipy.stats.wasserstein_distance`, `torch.nn.functional.kl_div`, perplexity calculation
+- *Mechanisms & failure scenarios:* log of zero, KL direction confusion, comparing perplexities across different tokenizers, KL becoming infinite when supports do not overlap.
 
 ### S02E18 — Numerical Precision: Floating Point, Overflow, and Stable Softmax
 
@@ -799,13 +817,14 @@ Episode-level prerequisites are listed with every episode below.
 **Topic 1 — Floating-Point Representation**
 
 - Sign, exponent, mantissa
-- FP32, FP16, BF16, INT8 trade-offs
-- Rounding error and accumulation
+- FP32, FP16, BF16, FP8, INT8 trade-offs
+- Rounding error, accumulation and catastrophic cancellation
 
 **Topic 2 — Stability Techniques**
 
 - Overflow/underflow and the log-sum-exp trick
 - Stable softmax and cross-entropy
+- Finding the first NaN or Inf: anomaly detection and gradient/activation checks
 
 **Topic 3 — Mixed Precision**
 
@@ -827,15 +846,109 @@ Episode-level prerequisites are listed with every episode below.
 
 <a id="s02-module-6"></a>
 
-## Module 6 — Projects
+## Module 6 — Bayesian Inference and Sampling
 
-**1 episodes (S02E19) · 4 topics.** This module covers: Finding Patterns Before Modeling.
+**2 episodes (S02E19–S02E20) · 8 topics.** This module covers: Bayesian Inference in Practice; Sampling Methods.
 
 | ID | Episode | Depth |
 |---|---|---|
-| S02E19 | Finding Patterns Before Modeling: An Exploratory Data Analysis Project | Intermediate |
+| S02E19 | Bayesian Inference in Practice: Priors, Posteriors, and Uncertainty | Intermediate |
+| S02E20 | Sampling Methods: Importance Sampling, MCMC, and Sampling from Models | Intermediate |
 
-### S02E19 — Finding Patterns Before Modeling: An Exploratory Data Analysis Project
+### S02E19 — Bayesian Inference in Practice: Priors, Posteriors, and Uncertainty
+
+**Depth:** Intermediate  
+**Learning objective:** Treat unknown quantities as distributions, update them with data, and use the posterior to report uncertainty and make decisions, so that Bayesian ideas in A/B testing, calibration and later probabilistic models are understood rather than memorized.  
+**Prerequisites:** S02E11, S02E13, S02E14  
+**Expected outcome:** Update a belief with data by hand, report a credible interval, and make a defensible decision from a posterior.
+
+<details>
+<summary>Topics and subtopics (4 topics)</summary>
+
+**Topic 1 — From Point Estimates to Posteriors**
+
+- Parameters as random variables: prior, likelihood and posterior
+- MLE and MAP as single-point summaries of the posterior
+- Posterior predictive distribution: predicting new data while accounting for parameter uncertainty
+
+**Topic 2 — Conjugate Priors by Hand**
+
+- Beta–Binomial: updating a conversion-rate belief one observation at a time
+- Gaussian–Gaussian and Dirichlet–Categorical as other closed-form cases
+- How much the prior matters as data grows
+
+**Topic 3 — Credible Intervals and Decisions**
+
+- Credible intervals vs confidence intervals (what each one actually claims)
+- Bayesian A/B testing: probability that B beats A and expected loss
+- Thompson sampling and the explore/exploit trade-off
+
+**Topic 4 — When Closed Forms Run Out**
+
+- Why most real posteriors have no formula
+- Approximations: grid, Laplace, variational inference, sampling (preview of S02E20)
+- Where Bayesian ideas appear later: calibration, ensembles, Bayesian optimization, VAEs
+
+</details>
+
+**Important concepts**
+
+- *Commands / APIs / Code:* `scipy.stats.beta`, Beta–Binomial update loop in NumPy, posterior-sampling A/B comparison, Thompson sampling simulation
+- *Mechanisms & failure scenarios:* A prior that silently dominates small data, reading a credible interval as a frequentist guarantee, stopping a Bayesian test early and treating the result as free of peeking risk, an overconfident posterior from a misspecified likelihood.
+
+### S02E20 — Sampling Methods: Importance Sampling, MCMC, and Sampling from Models
+
+**Depth:** Intermediate  
+**Learning objective:** Understand how to draw samples and estimate expectations when a distribution cannot be sampled directly, because this is the machinery behind Bayesian inference, off-policy evaluation, RLHF-style objectives and generative models.  
+**Prerequisites:** S02E12, S02E19  
+**Expected outcome:** Implement rejection, importance and Metropolis–Hastings sampling and judge whether the samples are trustworthy.
+
+<details>
+<summary>Topics and subtopics (4 topics)</summary>
+
+**Topic 1 — Sampling from Simple Distributions**
+
+- Pseudo-random generators, seeds and independent streams
+- Inverse-CDF sampling and rejection sampling
+- The Gumbel trick for sampling from categorical distributions (preview of decoding, Season 6)
+
+**Topic 2 — Importance Sampling**
+
+- Reweighting samples from the wrong distribution
+- Effective sample size and weight collapse
+- Where it appears: off-policy evaluation, policy-gradient and RLHF-style objectives (previews)
+
+**Topic 3 — Markov Chain Monte Carlo**
+
+- Markov chains, stationary distributions and detailed balance
+- Metropolis–Hastings by hand on a two-dimensional target
+- Burn-in, mixing, autocorrelation and diagnosing non-convergence
+- Hamiltonian Monte Carlo and the idea of gradient-guided proposals (overview)
+
+**Topic 4 — Sampling in ML Systems**
+
+- Reparameterization for differentiable sampling (preview of VAEs, Season 5)
+- Variance reduction: control variates and baselines
+- Cost of sampling vs approximation: MCMC, variational inference and diffusion-style samplers
+
+</details>
+
+**Important concepts**
+
+- *Commands / APIs / Code:* `np.random.default_rng`, rejection and importance sampling loops, a Metropolis–Hastings sampler in NumPy, trace and autocorrelation plots
+- *Mechanisms & failure scenarios:* Importance weights dominated by a few samples, a chain stuck in one mode, too little burn-in, proposal distribution with thinner tails than the target, correlated samples treated as independent.
+
+<a id="s02-module-7"></a>
+
+## Module 7 — Projects
+
+**1 episodes (S02E21) · 4 topics.** This module covers: Finding Patterns Before Modeling.
+
+| ID | Episode | Depth |
+|---|---|---|
+| S02E21 | Finding Patterns Before Modeling: An Exploratory Data Analysis Project | Intermediate |
+
+### S02E21 — Finding Patterns Before Modeling: An Exploratory Data Analysis Project
 
 **Depth:** Intermediate  
 **Learning objective:** Run a structured exploratory analysis that uses statistics to find real patterns, test whether they are trustworthy, and decide what a model should and should not be asked to do.  
@@ -887,7 +1000,8 @@ Derived from the episode prerequisites: a module depends on another when one of 
 | [Module 3](#s02-module-3) | Within-module sequence only |
 | [Module 4](#s02-module-4) | [Module 3](#s02-module-3) (S02E12) |
 | [Module 5](#s02-module-5) | [Module 2](#s02-module-2) (S02E08); [Module 3](#s02-module-3) (S02E13) |
-| [Module 6](#s02-module-6) | [Module 4](#s02-module-4) (S02E16) |
+| [Module 6](#s02-module-6) | [Module 3](#s02-module-3) (S02E11, S02E12, S02E13); [Module 4](#s02-module-4) (S02E14) |
+| [Module 7](#s02-module-7) | [Module 4](#s02-module-4) (S02E16) |
 
 ## How This Season Fits the 15-Season Curriculum
 

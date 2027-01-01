@@ -16,7 +16,7 @@ This repository is the written companion to the video curriculum. It lets you se
 
 | Seasons | Modules | Episodes | Topics (video chapters) | Subtopics |
 |---:|---:|---:|---:|---:|
-| 15 | 95 | 387 | 1,592 | 4,170 |
+| 15 | 96 | 389 | 1,601 | 4,218 |
 
 Hierarchy: **Season → Module → Episode → Topic → Subtopic**. A season is a course (one playlist), an episode is one video, topics are its chapters and subtopics are the detailed points inside each chapter.
 
@@ -55,7 +55,7 @@ S1 → S2 → S3 → S4 → S5 → S6        → S7 → S8 → S9 → S10   → 
 | # | Season | Modules | Episodes | Episode IDs | Level |
 |---:|---|---:|---:|---|---|
 | 1 | [Python for AI & ML Engineering](season-01-python-for-ai-ml/README.md) ([roadmap](season-01-python-for-ai-ml/roadmap.md)) | 6 | 27 | S01E01–S01E27 | Foundational → Intermediate |
-| 2 | [Mathematics for AI & Machine Learning](season-02-mathematics-for-ai/README.md) ([roadmap](season-02-mathematics-for-ai/roadmap.md)) | 6 | 19 | S02E01–S02E19 | Foundational → Intermediate |
+| 2 | [Mathematics for AI & Machine Learning](season-02-mathematics-for-ai/README.md) ([roadmap](season-02-mathematics-for-ai/roadmap.md)) | 7 | 21 | S02E01–S02E21 | Foundational → Intermediate |
 | 3 | [Machine Learning Foundations](season-03-machine-learning/README.md) ([roadmap](season-03-machine-learning/roadmap.md)) | 6 | 21 | S03E01–S03E21 | Foundational → Intermediate |
 | 4 | [Advanced Machine Learning Engineering](season-04-advanced-ml-engineering/README.md) ([roadmap](season-04-advanced-ml-engineering/roadmap.md)) | 7 | 26 | S04E01–S04E26 | Intermediate → Advanced |
 | 5 | [Deep Learning & Neural Networks](season-05-deep-learning/README.md) ([roadmap](season-05-deep-learning/roadmap.md)) | 11 | 36 | S05E01–S05E36 | Intermediate → Advanced |
@@ -69,7 +69,7 @@ S1 → S2 → S3 → S4 → S5 → S6        → S7 → S8 → S9 → S10   → 
 | 13 | [AI Infrastructure & Cloud Engineering](season-13-ai-infrastructure/README.md) ([roadmap](season-13-ai-infrastructure/roadmap.md)) | 6 | 26 | S13E01–S13E26 | Advanced |
 | 14 | [Production AI Systems, Security & Governance](season-14-production-ai-systems/README.md) ([roadmap](season-14-production-ai-systems/roadmap.md)) | 5 | 24 | S14E01–S14E24 | Advanced |
 | 15 | [AI for DevOps & Intelligent Operations](season-15-ai-for-devops/README.md) ([roadmap](season-15-ai-for-devops/roadmap.md)) | 10 | 41 | S15E01–S15E41 | Advanced specialization |
-| | **Total** | **95** | **387** | | |
+| | **Total** | **96** | **389** | | |
 
 ## How to Use This Repository
 

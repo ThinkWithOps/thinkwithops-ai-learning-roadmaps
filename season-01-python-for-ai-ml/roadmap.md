@@ -2,14 +2,10 @@
 
 [← Season 1 overview](README.md) · [All seasons](../README.md)
 
-**6 modules · 27 episodes · 116 topics · 321 subtopics · Level: Foundational → Intermediate**
+**6 modules · 27 episodes · 116 topics · 328 subtopics · Level: Foundational → Intermediate**
 
 ## Table of Contents
 
-- [Season Purpose and Scope](#season-purpose-and-scope)
-- [Learning Objectives](#learning-objectives)
-- [Prerequisites and Expected Knowledge](#prerequisites-and-expected-knowledge)
-- [Module Map](#module-map)
 - [Module 1 — Python Foundations for ML Engineers](#s01-module-1)
 - [Module 2 — Numerical and Data Computing](#s01-module-2)
 - [Module 3 — Engineering Practice for AI Projects](#s01-module-3)
@@ -249,6 +245,7 @@ Episode-level prerequisites are listed with every episode below.
 - Reading a traceback from the bottom up
 - `pdb` and IDE debuggers; breakpoints and post-mortem
 - Reducing a failure to a minimal reproduction
+- The `warnings` module: reading `FutureWarning`/`DeprecationWarning` from ML libraries and turning warnings into errors in tests
 
 </details>
 
@@ -325,6 +322,7 @@ Episode-level prerequisites are listed with every episode below.
 
 - Contiguous memory, dtype, shape and strides
 - C-order vs Fortran-order and cache behavior
+- Memory-mapped arrays (`np.memmap`) for data larger than RAM
 
 **Topic 2 — Views, Copies, and Indexing**
 
@@ -349,6 +347,7 @@ Episode-level prerequisites are listed with every episode below.
 - Linear algebra routines (`@`, `solve`, `svd`) and BLAS
 - Random generators and reproducibility
 - `einsum` as a shape-explicit tool
+- SciPy as the companion library: sparse matrices, statistics and distance routines (overview)
 
 </details>
 
@@ -393,7 +392,7 @@ Episode-level prerequisites are listed with every episode below.
 
 - Memory footprint and dtype downcasting; categorical dtype
 - Chunked processing
-- When to leave Pandas (columnar engines, SQL)
+- When to leave Pandas: Polars and DuckDB (lazy, columnar engines) and SQL databases
 
 </details>
 
@@ -496,6 +495,7 @@ Episode-level prerequisites are listed with every episode below.
 
 - Joins (inner, left, anti, semi)
 - Aggregation, `GROUP BY`, `HAVING`, subqueries and CTEs
+- Querying from Python: connections, parameterized queries (never string-formatted SQL) and SQLAlchemy at overview level
 
 **Topic 3 — Window Functions**
 
@@ -519,7 +519,7 @@ Episode-level prerequisites are listed with every episode below.
 **Important concepts**
 
 - *Commands / APIs / Code:* `SELECT … OVER (PARTITION BY …)`, `EXPLAIN ANALYZE`, `pandas.read_sql`, SQLite/PostgreSQL
-- *Mechanisms & failure scenarios:* Join fan-out inflating labels, future data leaking into features, full-table scans in nightly jobs.
+- *Mechanisms & failure scenarios:* Join fan-out inflating labels, future data leaking into features, full-table scans in nightly jobs, SQL injection from string-formatted queries.
 
 ### S01E11 — Data Formats and Pipelines: CSV, JSON, Parquet, and Arrow
 
@@ -541,7 +541,7 @@ Episode-level prerequisites are listed with every episode below.
 
 - JSON/YAML configs; Avro/Protobuf at overview level
 - Schema evolution and compatibility
-- Python pickle risks
+- Python pickle risks, and why untrusted model checkpoints can execute code (safetensors as the safer weight format)
 
 **Topic 3 — A Small Data Pipeline**
 
@@ -598,6 +598,7 @@ Episode-level prerequisites are listed with every episode below.
 - Direct vs transitive dependencies
 - Lock files and hashes
 - Resolver conflicts and how to read them
+- Supply-chain hygiene: vulnerability scanning (`pip-audit`), typosquatting, hash checking and trusted indexes
 
 **Topic 3 — ML-Specific Dependency Problems**
 
@@ -719,6 +720,7 @@ Episode-level prerequisites are listed with every episode below.
 - Wall time vs CPU time
 - Profilers (`cProfile`, line profilers) and memory profilers
 - Reading a flame graph
+- Speeding up a hot loop: vectorize first, then Numba or native extensions (overview)
 
 **Topic 2 — The GIL and Concurrency Models**
 
@@ -731,6 +733,7 @@ Episode-level prerequisites are listed with every episode below.
 
 - Process pools, shared memory and serialization cost
 - Parallel data loading and batch processing
+- Process start methods: fork vs spawn, and why DataLoader workers behave differently on Windows, macOS and Linux
 
 **Topic 4 — Async and Rate Limits**
 
@@ -877,7 +880,7 @@ Episode-level prerequisites are listed with every episode below.
 
 **Depth:** Foundational  
 **Learning objective:** Read and write everyday Python with confidence, covering types, operators, control flow and functions, so that later episodes on data, ML libraries and services can focus on concepts instead of syntax.  
-**Prerequisites:**   
+**Prerequisites:** None  
 **Expected outcome:** Write and read short Python programs with correct control flow and functions, and explain the errors a beginner script produces.
 
 <details>
@@ -919,7 +922,6 @@ Episode-level prerequisites are listed with every episode below.
 
 - *Commands / APIs / Code:* `python`, `type()`, `isinstance`, `len`, `range`, `enumerate`, `zip`, `sorted`, `match`, `help()`
 - *Mechanisms & failure scenarios:* Floating-point sums that do not equal what the learner expects, `is` used where `==` was meant, a list modified while it is being looped over, off-by-one slices, integer vs float division mistakes, built-in names such as `list` or `sum` accidentally shadowed, indentation errors.
-
 
 ### S01E20 — Everyday Python for ML Code: Text, Files, Paths, Dates and Lambdas
 
@@ -1023,7 +1025,6 @@ Episode-level prerequisites are listed with every episode below.
 - *Commands / APIs / Code:* `property`, `functools.wraps`/`partial`/`singledispatch`, `__call__`, `__or__`, `typing.Protocol`/`Annotated`/`TypeVar`, `inspect`
 - *Mechanisms & failure scenarios:* Decorators erasing a function's name and signature, properties that run expensive code on every access, operator overloading that surprises readers, framework "magic" that fails with unreadable type errors, hooks that swallow exceptions or run in an unexpected order.
 
-
 ### S01E22 — Algorithms Every ML Engineer Uses: Heaps, Binary Search, Graphs, Recursion and Dynamic Programming
 
 **Depth:** Intermediate  
@@ -1071,7 +1072,6 @@ Episode-level prerequisites are listed with every episode below.
 - *Commands / APIs / Code:* `heapq.nlargest`, `bisect`, `collections.deque`, `functools.lru_cache`, `difflib`, `networkx` (illustrative)
 - *Mechanisms & failure scenarios:* Recursion depth errors on deeply nested data, sorting a whole list to get the top few items, quadratic duplicate checks, a cycle in a dependency graph that stops a pipeline from ever finishing, unhashable keys, memory blow-up from dynamic-programming tables.
 
-
 ### S01E23 — Async Python for APIs and LLM Streaming: Async Iterators, Cancellation, Timeouts and Task Groups
 
 **Depth:** Intermediate  
@@ -1113,7 +1113,6 @@ Episode-level prerequisites are listed with every episode below.
 - *Commands / APIs / Code:* `async def`/`await`, `asyncio.TaskGroup`, `asyncio.timeout`, `asyncio.Queue`, `asyncio.to_thread`, `contextvars`, `pytest-asyncio`
 - *Mechanisms & failure scenarios:* A blocking call inside an async function freezing the whole service, tasks cancelled silently with half-written state, an unbounded queue growing until memory runs out, a forgotten `await` that never runs the work, request ids lost across tasks, one task's exception hiding the errors of the others.
 
-
 ### S01E24 — Calling Web APIs from Python: HTTP Clients, Retries, Pagination, Streaming and Secrets
 
 **Depth:** Intermediate  
@@ -1154,7 +1153,6 @@ Episode-level prerequisites are listed with every episode below.
 
 - *Commands / APIs / Code:* `httpx.Client`/`AsyncClient`, `httpx.Timeout`, `response.raise_for_status`, `tenacity` or a hand-written backoff loop, `httpx.MockTransport`, `os.environ`
 - *Mechanisms & failure scenarios:* Requests that hang forever without a timeout, retry storms that amplify an outage, retrying non-idempotent calls and creating duplicates, pagination that silently skips or repeats items, API keys committed or logged, tests that depend on a live service.
-
 
 ### S01E25 — Code Quality and Packaging: Formatting, Linting, Type Checking, Pre-commit and Wheels
 
@@ -1248,7 +1246,6 @@ Episode-level prerequisites are listed with every episode below.
 
 - *Commands / APIs / Code:* `pandas.read_csv`, `DataFrame.info`/`describe`/`groupby`/`merge`, NumPy vectorized operations, Matplotlib plots
 - *Mechanisms & failure scenarios:* Wrong data types hiding numbers stored as text, averages distorted by outliers, a join that silently duplicates rows, a chart that hides skew, conclusions drawn from a sample that does not represent the full data.
-
 
 ### S01E27 — Building an ETL Pipeline for ML Data: An End-to-End Python Project
 

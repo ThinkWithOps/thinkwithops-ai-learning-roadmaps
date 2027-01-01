@@ -7,7 +7,7 @@
 | **Modules** | 6 |
 | **Episodes** | 27 (S01E01–S01E27) |
 | **Topics (video chapters)** | 116 |
-| **Subtopics** | 321 |
+| **Subtopics** | 328 |
 | **Level** | Foundational → Intermediate |
 | **Full reference** | [roadmap.md](roadmap.md) |
 

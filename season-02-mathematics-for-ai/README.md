@@ -4,10 +4,10 @@
 
 | | |
 |---|---|
-| **Modules** | 6 |
-| **Episodes** | 19 (S02E01–S02E19) |
-| **Topics (video chapters)** | 72 |
-| **Subtopics** | 196 |
+| **Modules** | 7 |
+| **Episodes** | 21 (S02E01–S02E21) |
+| **Topics (video chapters)** | 81 |
+| **Subtopics** | 237 |
 | **Level** | Foundational → Intermediate |
 | **Full reference** | [roadmap.md](roadmap.md) |
 
@@ -24,7 +24,8 @@ Teach only the mathematics that later seasons use, visually and with code, alway
 | 3 | [Probability: Reasoning Under Uncertainty](roadmap.md#s02-module-3) | S02E10–S02E13 | 4 |
 | 4 | [Statistics: Evidence and Experiments](roadmap.md#s02-module-4) | S02E14–S02E16 | 3 |
 | 5 | [Information Theory and Numerical Computing](roadmap.md#s02-module-5) | S02E17–S02E18 | 2 |
-| 6 | [Projects](roadmap.md#s02-module-6) | S02E19 | 1 |
+| 6 | [Bayesian Inference and Sampling](roadmap.md#s02-module-6) | S02E19–S02E20 | 2 |
+| 7 | [Projects](roadmap.md#s02-module-7) | S02E21 | 1 |
 
 ## Learning Outcomes
 
@@ -35,7 +36,8 @@ One outcome per module, taken from the closing episode of that module. Every epi
 - **Module 3 — Probability: Reasoning Under Uncertainty** (closing episode S02E13, Maximum Likelihood and Why Loss Functions Look the Way They Do): Justify the loss function for a given prediction task from its noise assumptions.
 - **Module 4 — Statistics: Evidence and Experiments** (closing episode S02E16, Correlation, Causation, Bias, and Statistical Traps): Spot confounding and selection effects in an ML dataset.
 - **Module 5 — Information Theory and Numerical Computing** (closing episode S02E18, Numerical Precision: Floating Point, Overflow, and Stable Softmax): Explain and fix a NaN-from-softmax failure and choose precisions with understanding.
-- **Module 6 — Projects** (closing episode S02E19, Finding Patterns Before Modeling: An Exploratory Data Analysis Project): Produce an evidence-based EDA report that separates supported patterns from noise and sets up later modeling.
+- **Module 6 — Bayesian Inference and Sampling** (closing episode S02E20, Sampling Methods: Importance Sampling, MCMC, and Sampling from Models): Implement rejection, importance and Metropolis–Hastings sampling and judge whether the samples are trustworthy.
+- **Module 7 — Projects** (closing episode S02E21, Finding Patterns Before Modeling: An Exploratory Data Analysis Project): Produce an evidence-based EDA report that separates supported patterns from noise and sets up later modeling.
 
 ## Prerequisites
 
@@ -54,7 +56,8 @@ Work through the modules in order; episodes inside each module build on one anot
 3. [Probability: Reasoning Under Uncertainty](roadmap.md#s02-module-3) — S02E10–S02E13
 4. [Statistics: Evidence and Experiments](roadmap.md#s02-module-4) — S02E14–S02E16
 5. [Information Theory and Numerical Computing](roadmap.md#s02-module-5) — S02E17–S02E18
-6. [Projects](roadmap.md#s02-module-6) — S02E19
+6. [Bayesian Inference and Sampling](roadmap.md#s02-module-6) — S02E19–S02E20
+7. [Projects](roadmap.md#s02-module-7) — S02E21
 
 ## YouTube Playlist
 
